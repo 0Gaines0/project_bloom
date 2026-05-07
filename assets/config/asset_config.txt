@@ -1,0 +1,3 @@
+TEXTURE TEST_TILESET tiles/test_tileset.png
+TEXTURE PLAYER_IDLE player/idle.png
+ANIMATION PLAYER_IDLE 8 10 1 

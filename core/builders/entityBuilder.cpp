@@ -1,0 +1,40 @@
+#include "entityBuilder.h"
+#include <SFML/Graphics/Color.hpp>
+#include <SFML/Graphics/Rect.hpp>
+#include <memory>
+#include "../components/components.h"
+#include "../constants/gameConstants.h"
+
+EntityBuilder::EntityBuilder()
+{
+
+}
+
+EntityBuilder::EntityBuilder(Assets& assets)
+{
+	this->assets = assets;
+}
+
+void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
+{
+	auto pos = Vector2(300, 621);
+	auto velocity = Vector2(1.0,1.0);
+	auto scale = Vector2(characterConstants::PLAYER_SCALE,characterConstants::PLAYER_SCALE);
+	float angle = 0;
+	e->addComponent<CTransform>(pos, velocity, scale, angle);
+	e->addComponent<CInput>();
+
+	auto animation = this->configureAnimation(animationConstants::PLAYER_IDLE, e->getComponent<CTransform>()); 
+	e->addComponent<CAnimation>(*animation, true);
+	e->addComponent<CState>();
+	e->getComponent<CState>().state = animationConstants::PLAYER_IDLE;
+}
+
+std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string animationName, const CTransform& transform)
+{
+	auto animation = this->assets.getAnimation(animationName);
+	animation->sprite().setPosition(transform.position.x, transform.position.y);
+	animation->sprite().setScale(transform.scale.x, transform.scale.y);
+	return animation;
+}
+

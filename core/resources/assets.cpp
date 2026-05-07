@@ -1,0 +1,105 @@
+#include "assets.h"
+#include "animation.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+
+Assets::Assets()
+{
+
+}
+
+Assets::Assets(const std::string& topLevelPath)
+{
+	this->basePath = topLevelPath;
+	this->io = FileIO(this->basePath + "config/asset_config.txt");
+}
+
+void Assets::loadAllTextures()
+{
+	std::vector<std::string> splitVec;
+	for (auto line : this->io.getConfigData())
+	{
+		this->splitOnSpace(splitVec, line);
+		if (this->contains(line, "TEXTURE"))
+		{
+			this->addTexture(splitVec[1], splitVec[2]);
+		}
+		else if (this->contains(line, "ANIMATION"))
+		{
+			this->addAnimation(splitVec[1], Animation(splitVec[1], this->getTexture(splitVec[1]), std::stoi(splitVec[2]), std::stoi(splitVec[3]), std::stoi(splitVec[4])));
+		}
+		else 
+		{
+		}
+		std::cout << "LOADED " << splitVec[0] << ": " << splitVec[1] << std::endl;
+	}
+}
+
+bool Assets::contains(const std::string& fullStr, const std::string& subStr)
+{
+	return fullStr.find(subStr) != std::string::npos;
+}
+
+void Assets::splitOnSpace(std::vector<std::string>& splitVec, const std::string& str)
+{
+	splitVec.clear();
+	std::string temp;
+	std::stringstream stream(str);
+	while (std::getline(stream, temp, ' '))
+	{
+		splitVec.push_back(temp);
+	}
+}
+
+void Assets::addTexture(const std::string& name, const std::string& subPath)
+{
+	auto texture = std::make_shared<sf::Texture>();
+	if (!texture->loadFromFile(this->basePath + subPath))
+	{
+		std::cout << "ERROR: Could not load texture..." << std::endl;
+	}
+	texture->setSmooth(true);
+	std::string upperName = name;
+	std::transform(upperName.begin(), upperName.end(), upperName.begin(), ::toupper);
+
+	this->textures.insert({upperName, texture});
+}
+
+std::shared_ptr<Animation> Assets::addAnimation(const std::string& name, Animation animation)
+{
+	std::string upperName = name;
+	std::transform(upperName.begin(), upperName.end(), upperName.begin(), ::toupper);
+	auto ptr = std::make_shared<Animation>(animation);
+	this->animations.insert({upperName, ptr});
+	return ptr;
+}
+
+std::map<std::string, std::shared_ptr<sf::Texture>> Assets::getTextures() const
+{
+	return this->textures;
+}
+
+std::shared_ptr<sf::Texture> Assets::getTexture(const std::string& name)
+{
+	auto iterator = this->textures.find(name);
+	return iterator->second;
+}
+
+std::map<std::string, std::shared_ptr<Animation>> Assets::getAnimations() const
+{
+	return this->animations;
+}
+
+std::shared_ptr<Animation> Assets::getAnimation(const std::string& name)
+{
+	auto iterator = this->animations.find(name);
+	return iterator->second;
+}
+
+

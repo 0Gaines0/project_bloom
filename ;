@@ -1,0 +1,37 @@
+#pragma once
+
+#include <string>
+
+namespace characterConstants
+{
+const std::string PLAYER_ENTITY_TYPE = "PLAYER";
+const std::string PLAYER_IDLE = "PLAYER_IDLE";
+const std::string PLAYER_WALK_STATE = "PLAYER_WALK";
+const std::string PLAYER_WALK_LEFT = "PLAYER_WALK_LEFT";
+const std::string PLAYER_WALK_RIGHT = "PLAYER_WALK_RIGHT";
+const std::string PLAYER_WALK_UP = "PLAYER_WALK_UP";
+const std::string PLAYER_WALK_DOWN = "PLAYER_WALK_DOWN";
+const std::string PLAYER_ATTACK_ONE = "PLAYER_ATTACK_ONE";
+const std::string PLAYER_INTERACT = "PLAYER_INTERACT";
+constexpr float PLAYER_SCALE = 0.5f;
+}
+
+namespace actionConstants
+{
+	const std::string CLOSE_GAME_ACT = "CLOSE_GAME";
+	const std::string START_ACT = "START";
+	const std::string END_ACT = "END";
+	
+}
+
+namespace tileConstants
+{
+	const std::string TILESET_TEXTURE + "BASE_TILESET";
+	constexpr int TILE_SIZE = 16;
+	constexpr int DOOR_CLOSED_LEFT = 8;
+	constexpr int DOOR_OPENED_LEFT = 10;
+	constexpr int DOOR_CLOSED_RIGHT = 9;
+	constexpr int DOOR_OPENED_RIGHT = 11;
+	constexpr int TORCH_OFF = 12;
+	constexpr int TORCH_ON = 13;
+}

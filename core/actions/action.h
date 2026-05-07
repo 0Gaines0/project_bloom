@@ -1,0 +1,16 @@
+#pragma once
+
+#include <string>
+class Action
+{
+	private:
+		std::string m_name;
+		std::string m_type;
+	
+	public:
+		Action();
+		Action(const std::string& name, const std::string& type);
+
+		std::string& name();
+		std::string& type();
+};

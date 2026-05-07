@@ -1,0 +1,121 @@
+#include "gameEngine.h"
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/VideoMode.hpp>
+#include <iostream>
+#include <memory>
+#include <string>
+#include "../constants/windowConstants.h"
+#include "../scenes/testScene.h"
+
+
+GameEngine::GameEngine()
+{
+	this->init();
+}
+
+void GameEngine::init()
+{
+	this->m_currentFrame = 0;
+	this->m_window.create(sf::VideoMode(WINDOW_WIDTH, WINDOW_HEIGHT), WINDOW_TITLE);
+	this->m_window.setFramerateLimit(FRAME_RATE_LIMIT);
+	this->assets = Assets("assets/");	
+	this->assets.loadAllTextures();
+	this->configureScenes();
+}
+
+
+void GameEngine::run()
+{
+	this->running = true;
+	while (this->isRunning())
+	{
+		this->m_currentFrame++;
+		this->m_window.setMouseCursorVisible(false);
+		this->update();
+	}
+}
+
+bool GameEngine::isRunning()
+{
+	return this->m_window.isOpen();
+}
+
+void GameEngine::update()
+{
+		this->sUserInput();
+		this->currentScene()->update();
+}
+
+void GameEngine::quit()
+{
+
+}
+
+void GameEngine::changeScene(const std::string& sceneName, std::shared_ptr<Scene> scene, bool endCurrentScene)
+{
+	this->m_currentScene = sceneName;
+	scene->init();
+}
+
+std::shared_ptr<Scene> GameEngine::currentScene()
+{
+	return this->scenes[this->m_currentScene];
+}
+
+
+Assets& GameEngine::getAssets()
+{
+	return this->assets;
+}
+
+sf::RenderWindow& GameEngine::window()
+{
+	return this->m_window;
+}
+
+void GameEngine::sUserInput()
+{
+	sf::Event event;
+	while (this->m_window.pollEvent(event))
+	{
+		if (event.type == sf::Event::KeyPressed || event.type == sf::Event::KeyReleased)
+		{
+			if (this->currentScene()->getActionMap().find(event.key.code) == this->currentScene()->getActionMap().end())
+			{
+				continue;
+			}
+			else 
+			{
+				const std::string actionType = (event.type == sf::Event::KeyPressed) ? "START" : "END";
+				this->currentScene()->doAction(Action(this->currentScene()->getActionMap().at(event.key.code), actionType));
+			}
+
+		}
+		this->handleCloseWindow(event);
+
+	}
+
+}
+
+void GameEngine::handleCloseWindow(const sf::Event& event)
+{
+	if (event.type == sf::Event::Closed)
+	{
+		this->m_window.close();
+	}
+}
+
+
+void GameEngine::configureScenes()
+{
+	this->scenes.insert({"TEST_SCENE", std::make_shared<TestScene>(this, "assets/maps/base_map.tmj")});
+	this->changeScene("TEST_SCENE", this->scenes.at("TEST_SCENE"), false);
+}
+
+int GameEngine::currentFrame()
+{
+	return this->m_currentFrame;
+}
+
+
