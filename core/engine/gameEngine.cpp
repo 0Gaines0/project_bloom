@@ -6,7 +6,8 @@
 #include <memory>
 #include <string>
 #include "../constants/windowConstants.h"
-#include "../scenes/testScene.h"
+#include "../scenes/gameScene.h"
+#include "../constants/gameConstants.h"
 
 
 GameEngine::GameEngine()
@@ -79,7 +80,7 @@ void GameEngine::sUserInput()
 	sf::Event event;
 	while (this->m_window.pollEvent(event))
 	{
-		if (event.type == sf::Event::KeyPressed || event.type == sf::Event::KeyReleased)
+		if (event.type == sf::Event::KeyPressed || event.type == sf::Event::KeyReleased || event.type == sf::Event::MouseButtonPressed || event.type == sf::Event::MouseButtonReleased)
 		{
 			if (this->currentScene()->getActionMap().find(event.key.code) == this->currentScene()->getActionMap().end())
 			{
@@ -87,7 +88,7 @@ void GameEngine::sUserInput()
 			}
 			else 
 			{
-				const std::string actionType = (event.type == sf::Event::KeyPressed) ? "START" : "END";
+				const std::string actionType = (event.type == sf::Event::KeyPressed || event.type == sf::Event::MouseButtonPressed) ? "START": "END";	
 				this->currentScene()->doAction(Action(this->currentScene()->getActionMap().at(event.key.code), actionType));
 			}
 
@@ -109,8 +110,8 @@ void GameEngine::handleCloseWindow(const sf::Event& event)
 
 void GameEngine::configureScenes()
 {
-	this->scenes.insert({"TEST_SCENE", std::make_shared<TestScene>(this, "assets/maps/base_map.tmj")});
-	this->changeScene("TEST_SCENE", this->scenes.at("TEST_SCENE"), false);
+	this->scenes.insert({sceneConstants::GAME_SCENE, std::make_shared<GameScene>(this, levelConstants::BASE_CHUNK_PATH)});
+	this->changeScene(sceneConstants::GAME_SCENE, this->scenes.at(sceneConstants::GAME_SCENE), false);
 }
 
 int GameEngine::currentFrame()

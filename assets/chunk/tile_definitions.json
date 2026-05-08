@@ -1,0 +1,35 @@
+{
+  "0": {
+    "name": "empty",
+    "type": "empty",
+    "growthState": "dead",
+    "walkable": false,
+    "restorable": false,
+    "tilesetIndex": "-1"
+  },
+  "1": {
+    "name": "grass",
+    "type": "grass",
+    "growthState": "alive",
+    "walkable": true,
+    "restorable": false,
+    "tilesetIndex": "0"
+  },
+  "2": {
+    "name": "dirt",
+    "type": "dirt",
+    "growthState": "dead",
+    "walkable": true,
+    "restorable": true,
+    "tilesetIndex": "1"
+  },
+  "3": {
+    "name": "stone",
+    "type": "stone",
+    "growthState": "dead",
+    "walkable": true,
+    "restorable": true,
+    "tilesetIndex": "3"
+  }
+  
+}

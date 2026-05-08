@@ -10,7 +10,6 @@ namespace animationConstants
 namespace characterConstants
 {
 	constexpr float PLAYER_SCALE = 2.0f;
-	constexpr float PLAYER_MOVE_SPEED = 1.5f;
 }
 
 namespace actionConstants
@@ -23,13 +22,24 @@ namespace actionConstants
 
 namespace tileConstants
 {
-	const std::string TILESET_TEXTURE = "TEST_TILESET";
-	constexpr int PLATFORM_TILESET_SIZE = 16;
+	const std::string TILESET_TEXTURE = "TILESET";
+	constexpr int TILE_SIZE = 64;
 }
 
 namespace entityTypeConstants {
 const std::string PLAYER_ENTITY_TYPE = "PLAYER";
 }
+
+namespace sceneConstants {
+	const std::string TEST_SCENE = "TEST_SCENE";
+	const std::string GAME_SCENE = "GAME_SCENE";
+}
+
+namespace levelConstants {
+	const std::string BASE_CHUNK_PATH = "assets/chunk/chunk_0_0.txt";
+}
+
+
 
 
 

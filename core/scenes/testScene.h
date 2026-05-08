@@ -30,7 +30,7 @@ class TestScene : public Scene
 		void init() override;
 		void update() override;
 		void sDoAction(Action& action) override;
-		void sRender() override;
+		void render() override;
 
 };
 

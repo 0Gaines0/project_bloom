@@ -34,12 +34,12 @@ void TestScene::update()
 {
 	this->entityManager().update();
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets());
-	this->sRender();
+	this->render();
 }
 
 
 
-void TestScene::sRender()
+void TestScene::render()
 {
 	sf::RenderWindow &win = this->engine()->window();
 	win.clear();
