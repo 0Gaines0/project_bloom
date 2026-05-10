@@ -4,15 +4,27 @@
 #include "../engine/gameEngine.h"
 #include "../world/world.h"
 #include "../world/worldRenderer.h"
+#include "../systems/animationSystem.h"
+#include "../systems/shadowSystem.h"
+#include "../systems/cameraSystem.h"
+#include <memory>
+#include "SFML/Graphics/View.hpp"
 
 class GameScene : public Scene
 {
 	private:
-		std::string startChunkPath;
+		sf::View m_cameraView;
+
+		std::shared_ptr<Entity> player;
 		
 		World m_world;
-		
+		std::string startChunkPath;
+
 		WorldRenderer worldRenderer;
+
+		AnimationSystem animationSystem;
+		ShadowSystem shadowSystem;
+		CameraSystem cameraSystem;
 
 		void startAction(Action& action);
 		void endAction(Action& action);

@@ -7,9 +7,16 @@ namespace animationConstants
 	const std::string PLAYER_IDLE = "PLAYER_IDLE";
 }
 
+namespace textureConstants {
+	const std::string PLAYER_SHADOW = "PLAYER_SHADOW";
+	constexpr int PLAYER_SHADOW_OFFSET_X = -24;
+	constexpr float PLAYER_SHADOW_ALPHA = .65;
+
+}
+
 namespace characterConstants
 {
-	constexpr float PLAYER_SCALE = 2.0f;
+	constexpr float PLAYER_SCALE = 1.5f;
 }
 
 namespace actionConstants

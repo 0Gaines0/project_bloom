@@ -4,3 +4,4 @@
 #include "cAnimation.h"
 #include "cInput.h"
 #include "cState.h"
+#include "cShadow.h"

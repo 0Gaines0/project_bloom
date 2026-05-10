@@ -16,6 +16,9 @@ GameScene::~GameScene()
 
 void GameScene::init()
 {
+	this->player = this->entityManager().addEntity(entityTypeConstants::PLAYER_ENTITY_TYPE);
+	this->entityBuilder().buildPlayer(this->player);
+	this->cameraSystem.init(this->m_cameraView);
 	this->configureActions();
 }
 
@@ -23,6 +26,9 @@ void GameScene::init()
 
 void GameScene::update()
 {
+	this->entityManager().update();
+	this->animationSystem.update(this->entityManager(), this->engine()->getAssets());
+	this->cameraSystem.update(this->m_cameraView, this->player);
 	this->render();
 }
 
@@ -31,7 +37,13 @@ void GameScene::render()
 	sf::RenderWindow &window = this->engine()->window();
 	window.clear();
 
+	window.setView(this->m_cameraView);
+
 	this->worldRenderer.draw(window, this->engine()->getAssets());
+	this->animationSystem.draw(window, this->entityManager());
+	this->shadowSystem.draw(window, this->entityManager(), this->engine()->getAssets());
+
+	window.setView(window.getDefaultView());
 
 	window.display();
 }

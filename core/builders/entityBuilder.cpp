@@ -17,7 +17,7 @@ EntityBuilder::EntityBuilder(Assets& assets)
 
 void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 {
-	auto pos = Vector2(300, 621);
+	auto pos = Vector2(100, 100);
 	auto velocity = Vector2(1.0,1.0);
 	auto scale = Vector2(characterConstants::PLAYER_SCALE,characterConstants::PLAYER_SCALE);
 	float angle = 0;
@@ -28,6 +28,8 @@ void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 	e->addComponent<CAnimation>(*animation, true);
 	e->addComponent<CState>();
 	e->getComponent<CState>().state = animationConstants::PLAYER_IDLE;
+
+	e->addComponent<CShadow>(textureConstants::PLAYER_SHADOW,Vector2(textureConstants::PLAYER_SHADOW_OFFSET_X,0),characterConstants::PLAYER_SCALE, textureConstants::PLAYER_SHADOW_ALPHA);
 }
 
 std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string animationName, const CTransform& transform)

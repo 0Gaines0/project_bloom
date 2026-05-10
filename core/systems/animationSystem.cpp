@@ -1,6 +1,7 @@
 #include "animationSystem.h"
 #include "../components/components.h"
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <iostream>
 
 AnimationSystem::AnimationSystem()
 {

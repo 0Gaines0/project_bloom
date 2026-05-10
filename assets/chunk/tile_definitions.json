@@ -1,13 +1,5 @@
 {
   "0": {
-    "name": "empty",
-    "type": "empty",
-    "growthState": "dead",
-    "walkable": false,
-    "restorable": false,
-    "tilesetIndex": "-1"
-  },
-  "1": {
     "name": "grass",
     "type": "grass",
     "growthState": "alive",
@@ -15,7 +7,7 @@
     "restorable": false,
     "tilesetIndex": "0"
   },
-  "2": {
+  "1": {
     "name": "dirt",
     "type": "dirt",
     "growthState": "dead",
@@ -23,13 +15,12 @@
     "restorable": true,
     "tilesetIndex": "1"
   },
-  "3": {
+  "2": {
     "name": "stone",
     "type": "stone",
     "growthState": "dead",
     "walkable": true,
-    "restorable": true,
-    "tilesetIndex": "3"
+    "restorable": false,
+    "tilesetIndex": "2"
   }
-  
 }

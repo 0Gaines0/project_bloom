@@ -6,7 +6,10 @@ enum TileType
 	EMPTY,
 	DEFAULT_GRASS,
 	DEFAULT_DIRT,
-	DEFAULT_STONE
+	DEFAULT_STONE,
+	RESTORING_GRASS_STAGE_ONE,
+	GROWING_PLOT_TOP_LEFT_EMPTY,
+	GROWING_PLOT_TOP_MID_EMPTY
 };
 
 enum GrowthState
@@ -21,6 +24,11 @@ namespace TileStrConstants {
 	const std::string DIRT = "dirt";
 	const std::string STONE = "stone";
 	const std::string EMPTY = "empty";
+	
+	const std::string RESTORING_GRASS_STAGE_ONE = "grass_growing_stage_one";
+	const std::string GROWING_PLOT_TOP_LEFT_EMPTY = "growing_plot_top_left_empty"; 
+	const std::string GROWING_PLOT_TOP_MID_EMPTY = "growing_plot_top_mid_empty";
+
 
 	const std::string ALIVE = "alive";
 	const std::string DEAD = "dead";
