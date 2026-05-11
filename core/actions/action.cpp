@@ -21,3 +21,13 @@ std::string& Action::type()
 {
 	return this->m_type;
 }
+
+const std::string& Action::name() const
+{
+	return this->m_name;
+}
+
+const std::string& Action::type() const
+{
+	return this->m_type;
+}

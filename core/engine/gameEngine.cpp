@@ -1,7 +1,9 @@
 #include "gameEngine.h"
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/System/Clock.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/VideoMode.hpp>
+#include <ctime>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -29,11 +31,14 @@ void GameEngine::init()
 void GameEngine::run()
 {
 	this->running = true;
+	sf::Clock clock;
+	float deltaTime;
 	while (this->isRunning())
 	{
+		deltaTime = clock.restart().asSeconds();
 		this->m_currentFrame++;
 		this->m_window.setMouseCursorVisible(false);
-		this->update();
+		this->update(deltaTime);
 	}
 }
 
@@ -42,10 +47,10 @@ bool GameEngine::isRunning()
 	return this->m_window.isOpen();
 }
 
-void GameEngine::update()
+void GameEngine::update(float deltaTime)
 {
 		this->sUserInput();
-		this->currentScene()->update();
+		this->currentScene()->update(deltaTime);
 }
 
 void GameEngine::quit()

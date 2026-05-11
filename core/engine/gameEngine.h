@@ -33,7 +33,7 @@ class GameEngine
 		GameEngine();
 
 		void run();
-		void update();
+		void update(float dt);
 		void quit();
 		
 		void changeScene(const std::string& sceneName, std::shared_ptr<Scene> scene, bool endCurrentScene);

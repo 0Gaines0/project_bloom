@@ -12,7 +12,7 @@ class AnimationSystem
 		virtual ~AnimationSystem();
 
 
-		void update(EntityManager& entityManager, Assets& assets);
+		void update(EntityManager& entityManager, Assets& assets, float deltaTime);
 		void draw(sf::RenderWindow& win, EntityManager& entityManager);
 
 

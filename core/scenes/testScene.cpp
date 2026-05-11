@@ -30,10 +30,10 @@ void TestScene::init()
 }
 
 
-void TestScene::update()
+void TestScene::update(float deltaTime)
 {
 	this->entityManager().update();
-	this->animationSystem.update(this->entityManager(), this->engine()->getAssets());
+	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->render();
 }
 

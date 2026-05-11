@@ -28,7 +28,7 @@ class TestScene : public Scene
 		~TestScene();
 
 		void init() override;
-		void update() override;
+		void update(float deltaTime) override;
 		void sDoAction(Action& action) override;
 		void render() override;
 

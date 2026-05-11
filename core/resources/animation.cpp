@@ -22,6 +22,7 @@ Animation::Animation(const std::string& name, std::shared_ptr<sf::Texture> text,
 	this->m_sprite.setTextureRect(sf::IntRect(std::floor(this->currentFrame) * this->m_size.x, 0, this->m_size.x, this->m_size.y));
 	this->m_frameIndex = 0;
 	this->m_repeat = repeat;
+	this->m_elapsedTime = 0.f;
 }
 
 bool Animation::repeat() const
@@ -40,14 +41,18 @@ void Animation::reset()
 	this->m_frameIndex = 0;
 }
 
-void Animation::update() 
+void Animation::update(float deltaTime) 
 {
-	if (!this->m_repeat && this->m_frameIndex >= this->frameCount - 1)
+	if (!this->m_repeat &&
+		this->m_frameIndex >= this->frameCount - 1)
 	{
 		return;
 	}
-	this->currentFrame++;
-	this->m_frameIndex = (this->currentFrame / this->speed);
+
+	this->m_elapsedTime += deltaTime;
+
+	this->m_frameIndex =
+		static_cast<int>(this->m_elapsedTime * this->speed);
 	if (this->m_repeat)
 	{
 		this->m_frameIndex %= this->frameCount;
@@ -56,8 +61,15 @@ void Animation::update()
 	{
 		this->m_frameIndex = this->frameCount - 1;
 	}
-	sf::IntRect rect((int)std::floor(this->m_frameIndex * m_size.x), 0, (int)m_size.x, (int)m_size.y);
-    	this->m_sprite.setTextureRect(rect);
+
+	sf::IntRect rect(
+		static_cast<int>(std::floor(this->m_frameIndex * m_size.x)),
+		0,
+		static_cast<int>(m_size.x),
+		static_cast<int>(m_size.y)
+	);
+
+	this->m_sprite.setTextureRect(rect);
 }
 
 bool Animation::finished() const

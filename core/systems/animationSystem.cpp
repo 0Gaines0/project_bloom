@@ -11,7 +11,7 @@ AnimationSystem::~AnimationSystem()
 {
 }
 
-void AnimationSystem::update(EntityManager& entityManager, Assets& assets)
+void AnimationSystem::update(EntityManager& entityManager, Assets& assets, float deltaTime)
 {
 	for (auto e : entityManager.getEntitiesOfType<CAnimation>())
 	{
@@ -23,7 +23,7 @@ void AnimationSystem::update(EntityManager& entityManager, Assets& assets)
 			eAnimation.setAnimation(*assets.getAnimation(cState.state));
 		}
 		eAnimation.transform(cTransform);
-		eAnimation.animation.update();	
+		eAnimation.animation.update(deltaTime);	
 	}	
 }
 

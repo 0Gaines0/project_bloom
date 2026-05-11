@@ -18,6 +18,7 @@ class Animation
 		int m_frameIndex;
 		Vector2 m_size;
 		std::string m_name;
+		float m_elapsedTime;
 		
 		float animationFrame;
 		bool m_repeat;
@@ -32,7 +33,7 @@ class Animation
 		bool finished() const;
 		int frameIndex() const;
 
-		void update();
+		void update(float deltaTime);
 		bool hasEnded();
 		const std::string& name() const;
 		Vector2& size();

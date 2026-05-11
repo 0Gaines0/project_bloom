@@ -13,4 +13,7 @@ class Action
 
 		std::string& name();
 		std::string& type();
+
+		const std::string& name() const;
+		const std::string& type() const;
 };

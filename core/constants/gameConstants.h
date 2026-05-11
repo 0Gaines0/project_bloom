@@ -2,6 +2,11 @@
 
 #include <string>
 
+namespace movementConstants
+{
+	constexpr float PLAYER_MOVE_SPEED = 45;
+};
+
 namespace animationConstants
 {
 	const std::string PLAYER_IDLE = "PLAYER_IDLE";
@@ -24,6 +29,11 @@ namespace actionConstants
 	const std::string CLOSE_GAME_ACT = "CLOSE_GAME";
 	const std::string START_ACT = "START";
 	const std::string END_ACT = "END";
+
+	const std::string MOVE_UP_ACT = "MOVE_UP";
+	const std::string MOVE_DOWN_ACT = "MOVE_DOWN";
+	const std::string MOVE_LEFT_ACT = "MOVE_LEFT";
+	const std::string MOVE_RIGHT_ACT = "MOVE_RIGHT";
 	
 }
 

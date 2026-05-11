@@ -9,10 +9,7 @@ class CInput : public IComponent
 		bool down;
 		bool left;
 		bool right;
-		bool canJump;
-		bool attack;
-		bool isRunning;
-		bool defending;
+		bool running;
 
 
 		CInput();

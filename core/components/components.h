@@ -5,3 +5,4 @@
 #include "cInput.h"
 #include "cState.h"
 #include "cShadow.h"
+#include "cVelocity.h"

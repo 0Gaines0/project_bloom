@@ -7,6 +7,9 @@
 #include "../systems/animationSystem.h"
 #include "../systems/shadowSystem.h"
 #include "../systems/cameraSystem.h"
+#include "../systems/playerControlSystem.h"
+#include "../systems/movementSystem.h"
+#include "../systems/inputSystem.h"
 #include <memory>
 #include "SFML/Graphics/View.hpp"
 
@@ -25,6 +28,9 @@ class GameScene : public Scene
 		AnimationSystem animationSystem;
 		ShadowSystem shadowSystem;
 		CameraSystem cameraSystem;
+		PlayerControlSystem playerControlSystem;
+		MovementSystem movementSystem;
+		InputSystem inputSystem;
 
 		void startAction(Action& action);
 		void endAction(Action& action);
@@ -36,7 +42,7 @@ class GameScene : public Scene
 		~GameScene();
 
 		void init() override;
-		void update() override;
+		void update(float deltaTime) override;
 		void sDoAction(Action &action) override;
 		void render() override;
 };
