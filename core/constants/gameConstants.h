@@ -4,12 +4,13 @@
 
 namespace movementConstants
 {
-	constexpr float PLAYER_MOVE_SPEED = 45;
+	constexpr float PLAYER_MOVE_SPEED = 140.0f;
 };
 
 namespace animationConstants
 {
 	const std::string PLAYER_IDLE = "PLAYER_IDLE";
+	const std::string PLAYER_WALK = "PLAYER_WALK";
 }
 
 namespace textureConstants {

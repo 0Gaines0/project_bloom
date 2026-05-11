@@ -29,6 +29,11 @@ void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 	e->addComponent<CState>();
 	e->getComponent<CState>().state = animationConstants::PLAYER_IDLE;
 
+	e->addComponent<CAnimationStates>();
+	CAnimationStates& states = e->getComponent<CAnimationStates>();
+	states.idle = animationConstants::PLAYER_IDLE;
+	states.walk = animationConstants::PLAYER_WALK;
+
 	e->addComponent<CShadow>(textureConstants::PLAYER_SHADOW,Vector2(textureConstants::PLAYER_SHADOW_OFFSET_X,0),characterConstants::PLAYER_SCALE, textureConstants::PLAYER_SHADOW_ALPHA);
 	e->addComponent<CInput>();
 	e->addComponent<CVelocity>();

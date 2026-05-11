@@ -2,3 +2,5 @@ TEXTURE TILESET tiles/tilemap.png
 TEXTURE PLAYER_SHADOW player/player_shadow.png
 TEXTURE PLAYER_IDLE player/player_idle.png
 ANIMATION PLAYER_IDLE 2 4 1 
+TEXTURE PLAYER_WALK player/player_walk.png
+ANIMATION PLAYER_WALK 3 6 1

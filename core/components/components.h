@@ -6,3 +6,4 @@
 #include "cState.h"
 #include "cShadow.h"
 #include "cVelocity.h"
+#include "cAnimationStates.h"
