@@ -1,4 +1,5 @@
 #include "inputSystem.h"
+#include <iostream>
 #include <memory>
 #include "../components/cInput.h"
 #include "../constants/gameConstants.h"
@@ -28,5 +29,13 @@ void InputSystem::handleAction(const Action& action, std::shared_ptr<Entity> act
 	if (action.name() == actionConstants::MOVE_DOWN_ACT)
 	{
 		input.down = isPressed;
+	}
+	if (action.name() == actionConstants::SELECT_ACT)
+	{
+		input.selectedPressed = isPressed;
+	}
+	if (action.name() == actionConstants::INTERACTION_ACT)
+	{
+		input.interactPressed = isPressed;
 	}
 }

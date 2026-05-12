@@ -7,4 +7,6 @@ CInput::CInput()
 	this->left = false;
 	this->right = false;
 	this->running = false;
+	this->selectedPressed = false;
+	this->interactPressed = false;
 }

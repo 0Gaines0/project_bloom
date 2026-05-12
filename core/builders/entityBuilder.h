@@ -17,7 +17,7 @@ class EntityBuilder
 		EntityBuilder();
 		EntityBuilder(Assets& assets);
 		void buildPlayer(std::shared_ptr<Entity> e);
-
+		void buildMouse(std::shared_ptr<Entity> e);
 
 
 };

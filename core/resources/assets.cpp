@@ -64,7 +64,7 @@ void Assets::addTexture(const std::string& name, const std::string& subPath)
 	{
 		std::cout << "ERROR: Could not load texture..." << std::endl;
 	}
-	texture->setSmooth(true);
+	texture->setSmooth(false);
 	std::string upperName = name;
 	std::transform(upperName.begin(), upperName.end(), upperName.begin(), ::toupper);
 

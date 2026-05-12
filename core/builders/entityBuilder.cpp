@@ -1,9 +1,11 @@
 #include "entityBuilder.h"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Rect.hpp>
+#include <SFML/System/Vector2.hpp>
 #include <memory>
 #include "../components/components.h"
 #include "../constants/gameConstants.h"
+#include "../util/util.h"
 
 EntityBuilder::EntityBuilder()
 {
@@ -17,7 +19,7 @@ EntityBuilder::EntityBuilder(Assets& assets)
 
 void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 {
-	auto pos = Vector2(100, 100);
+	auto pos = util::tileToWorldCenter(Vector2(16,16));
 	auto velocity = Vector2(1.0,1.0);
 	auto scale = Vector2(characterConstants::PLAYER_SCALE,characterConstants::PLAYER_SCALE);
 	float angle = 0;
@@ -47,3 +49,17 @@ std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string a
 	return animation;
 }
 
+void EntityBuilder::buildMouse(std::shared_ptr<Entity> e)
+{
+	auto pos = Vector2(0,0);
+	auto velocity = Vector2(1.0,1.0);
+	auto scale = Vector2(1,1);
+	float angle = 0;
+
+	e->addComponent<CTransform>(pos,velocity,scale,angle);
+	std::string animationStr = animationConstants::MOUSE_HOVER;
+	auto animation = this->configureAnimation(animationStr, e->getComponent<CTransform>()); 
+	e->addComponent<CAnimation>(*animation, true);
+	e->addComponent<CState>();
+	e->getComponent<CState>().state = animationStr;
+}

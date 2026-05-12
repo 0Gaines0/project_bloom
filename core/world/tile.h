@@ -1,19 +1,32 @@
 #pragma once
+
 #include "tileDefinition.h"
-#include "worldEnums.h"
 
 class Tile 
 {
-	private:
-		const TileDefinition* m_definition;
-		GrowthState m_growthState;
+private:
+	const TileDefinition* m_definition = nullptr;
 
-	public:
-		Tile();
-		Tile(const TileDefinition* definition, GrowthState state);
-		~Tile();
+	bool m_tilled = false;
+	bool m_watered = false;
+	bool m_occupied = false;
 
-		const TileDefinition* definition() const;
-		GrowthState growthState();
+public:
+	Tile();
+	Tile(const TileDefinition* definition);
+	~Tile();
 
+	const TileDefinition* definition() const;
+
+	bool tilled() const;
+	bool watered() const;
+	bool occupied() const;
+
+	void setTilled(bool value);
+	void setWatered(bool value);
+	void setOccupied(bool value);
+
+	bool walkable() const;
+	bool tillable() const;
+	bool buildable() const;
 };

@@ -85,20 +85,52 @@ void GameEngine::sUserInput()
 	sf::Event event;
 	while (this->m_window.pollEvent(event))
 	{
-		if (event.type == sf::Event::KeyPressed || event.type == sf::Event::KeyReleased || event.type == sf::Event::MouseButtonPressed || event.type == sf::Event::MouseButtonReleased)
-		{
-			if (this->currentScene()->getActionMap().find(event.key.code) == this->currentScene()->getActionMap().end())
-			{
-				continue;
-			}
-			else 
-			{
-				const std::string actionType = (event.type == sf::Event::KeyPressed || event.type == sf::Event::MouseButtonPressed) ? "START": "END";	
-				this->currentScene()->doAction(Action(this->currentScene()->getActionMap().at(event.key.code), actionType));
-			}
+	if (
+	event.type == sf::Event::KeyPressed ||
+	event.type == sf::Event::KeyReleased ||
+	event.type == sf::Event::MouseButtonPressed ||
+	event.type == sf::Event::MouseButtonReleased
+)
+{
+	int inputCode = -1;
 
-		}
-		this->handleCloseWindow(event);
+	if (
+		event.type == sf::Event::KeyPressed ||
+		event.type == sf::Event::KeyReleased
+	)
+	{
+		inputCode = event.key.code;
+	}
+	else
+	{
+		inputCode = event.mouseButton.button + engineConstants::MOUSE_EVENT_OFFSET;
+	}
+
+	if (
+		this->currentScene()->getActionMap().find(inputCode) ==
+		this->currentScene()->getActionMap().end()
+	)
+	{
+		continue;
+	}
+
+	const std::string actionType =
+		(
+			event.type == sf::Event::KeyPressed ||
+			event.type == sf::Event::MouseButtonPressed
+		)
+		? "START"
+		: "END";
+
+	this->currentScene()->doAction(
+			Action(
+				this->currentScene()->getActionMap().at(inputCode),
+				actionType
+			)
+		);
+	}
+
+	this->handleCloseWindow(event);	
 
 	}
 

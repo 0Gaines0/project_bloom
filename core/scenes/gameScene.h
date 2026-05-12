@@ -10,8 +10,11 @@
 #include "../systems/playerControlSystem.h"
 #include "../systems/movementSystem.h"
 #include "../systems/inputSystem.h"
+#include "../systems/selectionSystem.h"
 #include <memory>
 #include "SFML/Graphics/View.hpp"
+#include "../systems/mouseSystem.h"
+#include "../systems/interactionSystem.h"
 
 class GameScene : public Scene
 {
@@ -19,6 +22,7 @@ class GameScene : public Scene
 		sf::View m_cameraView;
 
 		std::shared_ptr<Entity> player;
+		std::shared_ptr<Entity> mouse;
 		
 		World m_world;
 		std::string startChunkPath;
@@ -31,6 +35,9 @@ class GameScene : public Scene
 		PlayerControlSystem playerControlSystem;
 		MovementSystem movementSystem;
 		InputSystem inputSystem;
+		MouseSystem mouseSystem;
+		SelectionSystem selectionSystem;
+		InteractionSystem interactionSystem;
 
 		void startAction(Action& action);
 		void endAction(Action& action);

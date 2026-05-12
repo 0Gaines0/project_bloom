@@ -2,25 +2,33 @@
   "0": {
     "name": "grass",
     "type": "grass",
-    "growthState": "alive",
     "walkable": true,
-    "restorable": false,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
     "tilesetIndex": "0"
   },
+
   "1": {
     "name": "dirt",
     "type": "dirt",
-    "growthState": "dead",
     "walkable": true,
-    "restorable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
     "tilesetIndex": "1"
   },
+
   "2": {
     "name": "stone",
     "type": "stone",
-    "growthState": "dead",
     "walkable": true,
-    "restorable": false,
+    "tillable": false,
+    "buildable": false,
+    "blocksMovement": false,
+    "blocksPlacement": true,
     "tilesetIndex": "2"
   }
 }

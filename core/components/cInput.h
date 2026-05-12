@@ -10,6 +10,8 @@ class CInput : public IComponent
 		bool left;
 		bool right;
 		bool running;
+		bool selectedPressed;
+		bool interactPressed;
 
 
 		CInput();

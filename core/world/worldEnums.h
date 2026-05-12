@@ -25,9 +25,6 @@ namespace TileStrConstants {
 	const std::string STONE = "stone";
 	const std::string EMPTY = "empty";
 	
-	const std::string RESTORING_GRASS_STAGE_ONE = "grass_growing_stage_one";
-	const std::string GROWING_PLOT_TOP_LEFT_EMPTY = "growing_plot_top_left_empty"; 
-	const std::string GROWING_PLOT_TOP_MID_EMPTY = "growing_plot_top_mid_empty";
 
 
 	const std::string ALIVE = "alive";
@@ -36,9 +33,11 @@ namespace TileStrConstants {
 
 namespace DefinitionJsonStr {
 	const std::string TYPE = "type";
-	const std::string GROWTH_STATE = "growthState";
 	const std::string WALKABLE = "walkable";
-	const std::string RESTORABLE = "restorable";
+	const std::string TILLABLE = "tillable";
+	const std::string BUILDABLE = "buildable";
+	const std::string BLOCKS_MOVEMENT = "blocksMovement";
+	const std::string BLOCKS_PLACEMENT = "blocksPlacement";
 	const std::string TILESET_INDEX = "tilesetIndex";
 }
 

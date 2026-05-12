@@ -51,7 +51,7 @@ Chunk ChunkLoader::loadChunk(const std::string& chunkPath)
 		continue;
 	}
 
-	Tile tile(tileDefinition, tileDefinition->growthState());
+	Tile tile(tileDefinition);
 	tiles.push_back(tile);
 }
 

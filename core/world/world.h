@@ -21,4 +21,6 @@ class World
 		std::unordered_map<ChunkCoord, Chunk, ChunkCoordHash>& chunks();
 		const std::unordered_map<ChunkCoord, Chunk, ChunkCoordHash>& chunks() const;
 
+		Tile* tileAt(const Vector2& selectedTile);
+
 };

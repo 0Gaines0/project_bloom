@@ -2,6 +2,8 @@
 #include "scene.h"
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
+#include <iostream>
 #include "../constants/gameConstants.h"
 #include "../components/cInput.h"
 
@@ -20,6 +22,7 @@ void GameScene::init()
 	this->player = this->entityManager().addEntity(entityTypeConstants::PLAYER_ENTITY_TYPE);
 	this->entityBuilder().buildPlayer(this->player);
 	this->cameraSystem.init(this->m_cameraView);
+	this->mouseSystem.init(this->entityManager(), this->entityBuilder(), this->mouse);
 	this->configureActions();
 }
 
@@ -28,7 +31,10 @@ void GameScene::init()
 void GameScene::update(float deltaTime)
 {
 	this->entityManager().update();
+	this->mouseSystem.update(this->engine()->window(), this->m_cameraView, this->mouse);
 	this->playerControlSystem.update(this->player);
+	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
+	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world);
 	this->movementSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->cameraSystem.update(this->m_cameraView, this->player);
@@ -43,8 +49,8 @@ void GameScene::render()
 	window.setView(this->m_cameraView);
 
 	this->worldRenderer.draw(window, this->engine()->getAssets());
-	this->animationSystem.draw(window, this->entityManager());
 	this->shadowSystem.draw(window, this->entityManager(), this->engine()->getAssets());
+	this->animationSystem.draw(window, this->entityManager());
 
 	window.setView(window.getDefaultView());
 
@@ -61,6 +67,8 @@ void GameScene::configureActions()
 	this->registerAction(sf::Keyboard::S, actionConstants::MOVE_DOWN_ACT);
 	this->registerAction(sf::Keyboard::D, actionConstants::MOVE_RIGHT_ACT);
 	this->registerAction(sf::Keyboard::A, actionConstants::MOVE_LEFT_ACT);
+	this->registerAction(sf::Mouse::Button::Left + engineConstants::MOUSE_EVENT_OFFSET, actionConstants::SELECT_ACT);
+	this->registerAction(sf::Keyboard::E, actionConstants::INTERACTION_ACT);
 
 }
 
