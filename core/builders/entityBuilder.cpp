@@ -59,7 +59,9 @@ void EntityBuilder::buildMouse(std::shared_ptr<Entity> e)
 	e->addComponent<CTransform>(pos,velocity,scale,angle);
 	std::string animationStr = animationConstants::MOUSE_HOVER;
 	auto animation = this->configureAnimation(animationStr, e->getComponent<CTransform>()); 
-	e->addComponent<CAnimation>(*animation, true);
+
+	e->addComponent<CAnimation>(*animation, animation->repeat());
 	e->addComponent<CState>();
 	e->getComponent<CState>().state = animationStr;
+
 }
