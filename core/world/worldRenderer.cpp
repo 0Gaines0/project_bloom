@@ -44,6 +44,7 @@ void WorldRenderer::draw(sf::RenderWindow& win, Assets& asset)
 				int tilesetX = tileSetIndex % tilesetColumns;
 				int tilesetY = tileSetIndex / tilesetColumns;
 				
+				
 				sprite.setTextureRect(sf::IntRect(
 							tilesetX * tileSize,
 							tilesetY * tileSize,
