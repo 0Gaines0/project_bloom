@@ -64,6 +64,8 @@ namespace tileConstants
 
 
 	constexpr int TILLED_SOIL_A_DEFAULT = 36;
+	constexpr int TILLED_SOIL_B_DEFAULT = 41;
+
 
 	
 }

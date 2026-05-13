@@ -1,4 +1,5 @@
 #include "tile.h"
+#include "tileDefinition.h"
 
 Tile::Tile()
 	:
@@ -85,4 +86,9 @@ bool Tile::buildable() const
 	}
 
 	return this->m_definition->buildable();
+}
+
+void Tile::setDefinition(const TileDefinition* def)
+{
+	this->m_definition = def;
 }

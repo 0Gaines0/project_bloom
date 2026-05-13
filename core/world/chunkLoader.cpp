@@ -19,7 +19,7 @@ ChunkLoader::ChunkLoader()
 ChunkLoader::~ChunkLoader()
 {}
 
-Chunk ChunkLoader::loadChunk(const std::string& chunkPath)
+Chunk ChunkLoader::loadChunk(const TileDefinitionRegistry& tileDefinitionRegistry, const std::string& chunkPath)
 {
 	std::ifstream file(chunkPath);
 	std::string fileName = std::filesystem::path(chunkPath).stem().string();
@@ -54,7 +54,7 @@ Chunk ChunkLoader::loadChunk(const std::string& chunkPath)
 
 			tileId = this->fetchTileIndex(tileId);
 
-			auto* tileDefinition = this->tileDefinitionRegistry.definitionFromId(tileId);
+			auto* tileDefinition = tileDefinitionRegistry.definitionFromId(tileId);
 
 			if (!tileDefinition)
 			{

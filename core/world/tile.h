@@ -17,6 +17,7 @@ public:
 	~Tile();
 
 	const TileDefinition* definition() const;
+	void setDefinition(const TileDefinition* def);
 
 	bool tilled() const;
 	bool watered() const;
@@ -29,4 +30,5 @@ public:
 	bool walkable() const;
 	bool tillable() const;
 	bool buildable() const;
+
 };

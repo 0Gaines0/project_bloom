@@ -7,7 +7,6 @@
 class ChunkLoader
 {
 	private:
-		TileDefinitionRegistry tileDefinitionRegistry;
 		TileDefinitionLoader tileDefinitionLoader;
 
 		int weightedRandom(const std::vector<int>& values, const std::vector<int>& weights);
@@ -20,5 +19,5 @@ class ChunkLoader
 		ChunkLoader();
 		~ChunkLoader();
 
-		Chunk loadChunk(const std::string& chunkPath);
+		Chunk loadChunk(const TileDefinitionRegistry& tileDefinitionRegistry, const std::string& chunkPath);
 };

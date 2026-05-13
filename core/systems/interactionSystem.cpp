@@ -12,7 +12,10 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 		if (tile && tile->tillable() && !tile->tilled())
 		{
 			tile->setTilled(true);
+			world.refreshTilesAround(tile, selectedTile);
 		}
 		input.interactPressed = false;
 	}
 }
+
+
