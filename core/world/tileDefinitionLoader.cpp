@@ -42,8 +42,9 @@ void TileDefinitionLoader::loadTileDefinitions(TileDefinitionRegistry& definitio
 		bool buildable = definition[DefinitionJsonStr::BUILDABLE].get<bool>();
 		bool blocksMovement = definition[DefinitionJsonStr::BLOCKS_MOVEMENT].get<bool>();
 		bool blocksPlacement = definition[DefinitionJsonStr::BLOCKS_PLACEMENT].get<bool>();
+		bool plantable = definition[DefinitionJsonStr::PLANTABLE].get<bool>();
 		int tilesetIndex = std::stoi(definition[DefinitionJsonStr::TILESET_INDEX].get<std::string>());
-		TileDefinition tileDefinition(tileId, type, walkable, tillable, buildable, blocksMovement, blocksPlacement, tilesetIndex);
+		TileDefinition tileDefinition(tileId, type, walkable, tillable, buildable, blocksMovement, blocksPlacement, plantable, tilesetIndex);
 
 		definitionRegistry.registerTileDefinition(tileDefinition);
 	}

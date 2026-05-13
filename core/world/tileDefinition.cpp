@@ -8,6 +8,7 @@ TileDefinition::TileDefinition(
 	bool buildable,
 	bool blocksMovement,
 	bool blocksPlacement,
+	bool plantable,
 	int tilesetIndex
 )
 	:
@@ -18,6 +19,7 @@ TileDefinition::TileDefinition(
 	m_buildable(buildable),
 	m_blocksMovement(blocksMovement),
 	m_blocksPlacement(blocksPlacement),
+	m_plantable(plantable),
 	m_tilesetIndex(tilesetIndex)
 {
 }
@@ -60,4 +62,9 @@ bool TileDefinition::blocksPlacement() const
 int TileDefinition::tilesetIndex() const
 {
 	return this->m_tilesetIndex;
+}
+
+bool TileDefinition::plantable() const
+{
+	return this->m_plantable;
 }

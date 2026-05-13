@@ -21,6 +21,8 @@ private:
 
 	int m_tilesetIndex;
 
+	bool m_plantable;
+
 public:
 	TileDefinition(
 		int id,
@@ -30,6 +32,7 @@ public:
 		bool buildable,
 		bool blocksMovement,
 		bool blocksPlacement,
+		bool plantable,
 		int tilesetIndex
 	);
 
@@ -48,4 +51,6 @@ public:
 	bool blocksPlacement() const;
 
 	int tilesetIndex() const;
+
+	bool plantable() const;
 };

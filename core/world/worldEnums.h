@@ -39,6 +39,7 @@ namespace DefinitionJsonStr {
 	const std::string BLOCKS_MOVEMENT = "blocksMovement";
 	const std::string BLOCKS_PLACEMENT = "blocksPlacement";
 	const std::string TILESET_INDEX = "tilesetIndex";
+	const std::string PLANTABLE = "plantable";
 }
 
 namespace FilePaths {

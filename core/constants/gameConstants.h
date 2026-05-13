@@ -45,7 +45,6 @@ namespace tileConstants
 {
 	const std::string TILESET_TEXTURE = "TILESET";
 	constexpr int TILE_SIZE = 32;
-	constexpr int TILLED_SOIL_TILESET_INDEX = 3;
 	
 	constexpr int GRASS_A_DEFAULT = 0;
 	const std::vector<int> GRASS_A_VARIANTS = {0,1,2,3,4};
@@ -64,6 +63,7 @@ namespace tileConstants
 	const std::vector<int> DIRT_B_DISTRIBUTION = {45,25,15,10,5};
 
 
+	constexpr int TILLED_SOIL_A_DEFAULT = 36;
 
 	
 }
