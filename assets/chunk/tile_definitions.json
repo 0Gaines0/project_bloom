@@ -58,7 +58,7 @@
     "buildable": true,
     "blocksMovement": false,
     "blocksPlacement": false,
-    "tilesetIndex": "8"
+    "tilesetIndex": "5"
   },
   "6": {
     "name": "grass_b_1",
@@ -68,7 +68,7 @@
     "buildable": true,
     "blocksMovement": false,
     "blocksPlacement": false,
-    "tilesetIndex": "9"
+    "tilesetIndex": "6"
   },
   "7": {
     "name": "grass_b_2",
@@ -78,7 +78,7 @@
     "buildable": true,
     "blocksMovement": false,
     "blocksPlacement": false,
-    "tilesetIndex": "10"
+    "tilesetIndex": "7"
   },
   "8": {
     "name": "grass_b_3",
@@ -88,7 +88,7 @@
     "buildable": true,
     "blocksMovement": false,
     "blocksPlacement": false,
-    "tilesetIndex": "11"
+    "tilesetIndex": "8"
   },
   "9": {
     "name": "grass_b_4",
@@ -98,6 +98,6 @@
     "buildable": true,
     "blocksMovement": false,
     "blocksPlacement": false,
-    "tilesetIndex": "12"
+    "tilesetIndex": "9"
   }
 }

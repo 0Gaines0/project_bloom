@@ -3,6 +3,7 @@
 #include "worldEnums.h"
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <cstdlib>
 #include <iostream>
 #include "../constants/gameConstants.h"
 
@@ -40,9 +41,13 @@ void WorldRenderer::draw(sf::RenderWindow& win, Assets& asset)
 					continue;
 				}
 				int tileSetIndex = definition->tilesetIndex();
-				if (tile.tilled())
+				if (tileSetIndex == tileConstants::GRASS_A_DEFAULT)
 				{
-					tileSetIndex = tileConstants::TILLED_SOIL_TILESET_INDEX;
+					tileSetIndex = this->weightedRandom(tileConstants::GRASS_A_VARIANTS, tileConstants::GRASS_A_DISTRIBUTION);
+				}
+				else if (tileSetIndex == tileConstants::GRASS_B_DEFAULT)
+				{
+					tileSetIndex = this->weightedRandom(tileConstants::GRASS_B_VARIANTS, tileConstants::GRASS_B_DISTRIBUTION);
 				}
 				int tilesetX = tileSetIndex % tilesetColumns;
 				int tilesetY = tileSetIndex / tilesetColumns;
@@ -68,4 +73,31 @@ void WorldRenderer::draw(sf::RenderWindow& win, Assets& asset)
 		}
 	}
 	
+}
+
+
+int WorldRenderer::weightedRandom(const std::vector<int>& values, const std::vector<int>& weights)
+{
+	int totalWeight = 0;
+
+	for (int weight : weights)
+	{
+		totalWeight += weight;
+	}
+
+	int randomValue = rand() % totalWeight;
+
+	int cumulativeWeight = 0;
+
+	for (size_t i = 0; i < values.size(); i++)
+	{
+		cumulativeWeight += weights[i];
+
+		if (randomValue < cumulativeWeight)
+		{
+			return values[i];
+		}
+	}
+
+	return values[0];
 }

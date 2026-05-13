@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 namespace movementConstants
 {
@@ -45,6 +46,14 @@ namespace tileConstants
 	const std::string TILESET_TEXTURE = "TILESET";
 	constexpr int TILE_SIZE = 32;
 	constexpr int TILLED_SOIL_TILESET_INDEX = 3;
+	constexpr int GRASS_A_DEFAULT = 0;
+	constexpr int GRASS_B_DEFAULT = 5;
+	
+	const std::vector<int> GRASS_A_VARIANTS = {0,1,2,3,4};
+	const std::vector<int> GRASS_A_DISTRIBUTION = {45,25,15,10,5};
+
+	const std::vector<int> GRASS_B_VARIANTS = {5,6,7,8,9};
+	const std::vector<int> GRASS_B_DISTRIBUTION = {45,25,15,10,5};
 }
 
 namespace entityTypeConstants {
