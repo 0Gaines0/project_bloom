@@ -7,6 +7,7 @@
 #include <iostream>
 #include <vector>
 #include <filesystem>
+#include "../constants/gameConstants.h"
 
 ChunkLoader::ChunkLoader()
 {
@@ -42,6 +43,14 @@ Chunk ChunkLoader::loadChunk(const std::string& chunkPath)
 	}
 
 	int tileId = currentCharacter - '0';
+	if (tileId == tileConstants::GRASS_A_DEFAULT)
+	{
+		tileId = this->weightedRandom(tileConstants::GRASS_A_VARIANTS, tileConstants::GRASS_A_DISTRIBUTION);
+	}
+	else if (tileId == tileConstants::GRASS_B_DEFAULT)
+	{
+		tileId = this->weightedRandom(tileConstants::GRASS_B_VARIANTS, tileConstants::GRASS_B_DISTRIBUTION);
+	}
 
 	auto* tileDefinition = this->tileDefinitionRegistry.definitionFromId(tileId);
 
@@ -57,4 +66,31 @@ Chunk ChunkLoader::loadChunk(const std::string& chunkPath)
 
 	return Chunk(ChunkConstants::HEIGHT, ChunkConstants::WIDTH, Vector2(chunkX, chunkY), std::move(tiles));
 
+}
+
+int ChunkLoader::weightedRandom(const std::vector<int>& values,
+                                const std::vector<int>& weights)
+{
+	int totalWeight = 0;
+
+	for (int weight : weights)
+	{
+		totalWeight += weight;
+	}
+
+	int randomValue = rand() % totalWeight;
+
+	int cumulativeWeight = 0;
+
+	for (size_t i = 0; i < values.size(); i++)
+	{
+		cumulativeWeight += weights[i];
+
+		if (randomValue < cumulativeWeight)
+		{
+			return values[i];
+		}
+	}
+
+	return values[0];
 }

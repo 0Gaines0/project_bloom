@@ -10,6 +10,9 @@ class ChunkLoader
 		TileDefinitionRegistry tileDefinitionRegistry;
 		TileDefinitionLoader tileDefinitionLoader;
 
+		int weightedRandom(const std::vector<int>& values, const std::vector<int>& weights);
+
+
 		std::vector<Tile>& loadTiles();
 	public:
 		ChunkLoader();
