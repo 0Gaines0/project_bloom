@@ -1,6 +1,6 @@
 {
   "0": {
-    "name": "grass",
+    "name": "grass_a_0",
     "type": "grass",
     "walkable": true,
     "tillable": true,
@@ -9,10 +9,9 @@
     "blocksPlacement": false,
     "tilesetIndex": "0"
   },
-
   "1": {
-    "name": "dirt",
-    "type": "dirt",
+    "name": "grass_a_1",
+    "type": "grass",
     "walkable": true,
     "tillable": true,
     "buildable": true,
@@ -20,15 +19,85 @@
     "blocksPlacement": false,
     "tilesetIndex": "1"
   },
-
   "2": {
-    "name": "stone",
-    "type": "stone",
+    "name": "grass_a_2",
+    "type": "grass",
     "walkable": true,
-    "tillable": false,
-    "buildable": false,
+    "tillable": true,
+    "buildable": true,
     "blocksMovement": false,
-    "blocksPlacement": true,
+    "blocksPlacement": false,
     "tilesetIndex": "2"
+  },
+  "3": {
+    "name": "grass_a_3",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "3"
+  },
+  "4": {
+    "name": "grass_a_4",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "4"
+  },
+
+  "5": {
+    "name": "grass_b_0",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "8"
+  },
+  "6": {
+    "name": "grass_b_1",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "9"
+  },
+  "7": {
+    "name": "grass_b_2",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "10"
+  },
+  "8": {
+    "name": "grass_b_3",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "11"
+  },
+  "9": {
+    "name": "grass_b_4",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "12"
   }
 }
