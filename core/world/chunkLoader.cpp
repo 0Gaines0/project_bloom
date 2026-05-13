@@ -5,6 +5,8 @@
 #include <cstdio>
 #include <fstream>
 #include <iostream>
+#include <sstream>
+#include <string>
 #include <vector>
 #include <filesystem>
 #include "../constants/gameConstants.h"
@@ -21,51 +23,76 @@ Chunk ChunkLoader::loadChunk(const std::string& chunkPath)
 {
 	std::ifstream file(chunkPath);
 	std::string fileName = std::filesystem::path(chunkPath).stem().string();
+
 	int chunkX = 0;
 	int chunkY = 0;
+
 	sscanf(fileName.c_str(), "chunk_%d_%d", &chunkX, &chunkY);
+
 	if (!file)
 	{
 		std::cout << "UNABLE TO OPEN FILE PATH: " << chunkPath << std::endl;
+		return Chunk(ChunkConstants::WIDTH, ChunkConstants::HEIGHT, Vector2(chunkX, chunkY), {});
 	}
-
-	std::vector<Tile> tiles;
-	char currentCharacter;
 	
-	while (file.get(currentCharacter))
-{
-	if (currentCharacter == ',' ||
-		currentCharacter == '\n' ||
-		currentCharacter == '\r' ||
-		currentCharacter == ' ')
+	std::vector<Tile> tiles;
+	std::string line;
+
+	while (std::getline(file, line))
 	{
-		continue;
+		std::stringstream ss(line);
+		std::string token;
+
+		while (std::getline(ss, token, ','))
+		{
+			if (token.empty())
+			{
+				continue;
+			}
+
+			int tileId = std::stoi(token);
+
+			tileId = this->fetchTileIndex(tileId);
+
+			auto* tileDefinition = this->tileDefinitionRegistry.definitionFromId(tileId);
+
+			if (!tileDefinition)
+			{
+				std::cout << "NO TILE DEFINITION FOR ID: "
+				          << tileId << std::endl;
+				continue;
+			}
+			Tile tile(tileDefinition);
+			tiles.push_back(tile);
+
+		}
 	}
 
-	int tileId = currentCharacter - '0';
+	return Chunk(ChunkConstants::WIDTH, ChunkConstants::HEIGHT, Vector2(chunkX,chunkY), std::move(tiles));
+
+}
+
+
+int ChunkLoader::fetchTileIndex(int tileId)
+{
+	int resultId = tileId;
 	if (tileId == tileConstants::GRASS_A_DEFAULT)
 	{
-		tileId = this->weightedRandom(tileConstants::GRASS_A_VARIANTS, tileConstants::GRASS_A_DISTRIBUTION);
+		resultId = this->weightedRandom(tileConstants::GRASS_A_VARIANTS, tileConstants::GRASS_A_DISTRIBUTION);
 	}
 	else if (tileId == tileConstants::GRASS_B_DEFAULT)
 	{
-		tileId = this->weightedRandom(tileConstants::GRASS_B_VARIANTS, tileConstants::GRASS_B_DISTRIBUTION);
+		resultId = this->weightedRandom(tileConstants::GRASS_B_VARIANTS, tileConstants::GRASS_B_DISTRIBUTION);
 	}
-
-	auto* tileDefinition = this->tileDefinitionRegistry.definitionFromId(tileId);
-
-	if (!tileDefinition)
+	else if (tileId == tileConstants::DIRT_A_DEFAULT)
 	{
-		std::cout << "NO TILE DEFINITION FOR ID: " << tileId << std::endl;
-		continue;
+		resultId = this->weightedRandom(tileConstants::DIRT_A_VARIANTS, tileConstants::DIRT_A_DISTRIBUTION);
 	}
-
-	Tile tile(tileDefinition);
-	tiles.push_back(tile);
-}
-
-	return Chunk(ChunkConstants::HEIGHT, ChunkConstants::WIDTH, Vector2(chunkX, chunkY), std::move(tiles));
-
+	else if (tileId == tileConstants::DIRT_B_DEFAULT)
+	{
+		resultId = this->weightedRandom(tileConstants::DIRT_B_VARIANTS, tileConstants::DIRT_B_DISTRIBUTION);
+	}
+	return resultId;
 }
 
 int ChunkLoader::weightedRandom(const std::vector<int>& values,

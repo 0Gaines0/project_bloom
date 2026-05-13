@@ -12,6 +12,8 @@ class ChunkLoader
 
 		int weightedRandom(const std::vector<int>& values, const std::vector<int>& weights);
 
+		int fetchTileIndex(int tileId);
+
 
 		std::vector<Tile>& loadTiles();
 	public:

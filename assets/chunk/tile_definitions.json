@@ -9,6 +9,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "0"
   },
+
   "1": {
     "name": "grass_a_1",
     "type": "grass",
@@ -19,6 +20,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "1"
   },
+
   "2": {
     "name": "grass_a_2",
     "type": "grass",
@@ -29,6 +31,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "2"
   },
+
   "3": {
     "name": "grass_a_3",
     "type": "grass",
@@ -39,6 +42,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "3"
   },
+
   "4": {
     "name": "grass_a_4",
     "type": "grass",
@@ -60,6 +64,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "5"
   },
+
   "6": {
     "name": "grass_b_1",
     "type": "grass",
@@ -70,6 +75,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "6"
   },
+
   "7": {
     "name": "grass_b_2",
     "type": "grass",
@@ -80,6 +86,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "7"
   },
+
   "8": {
     "name": "grass_b_3",
     "type": "grass",
@@ -90,6 +97,7 @@
     "blocksPlacement": false,
     "tilesetIndex": "8"
   },
+
   "9": {
     "name": "grass_b_4",
     "type": "grass",
@@ -99,5 +107,110 @@
     "blocksMovement": false,
     "blocksPlacement": false,
     "tilesetIndex": "9"
+  },
+
+  "10": {
+    "name": "dirt_a_0",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "10"
+  },
+
+  "11": {
+    "name": "dirt_a_1",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "11"
+  },
+
+  "12": {
+    "name": "dirt_a_2",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "12"
+  },
+
+  "13": {
+    "name": "dirt_a_3",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "13"
+  },
+
+  "14": {
+    "name": "dirt_a_4",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "14"
+  },
+  "15": {
+    "name": "dirt_b_0",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "15"
+  },
+  "16": {
+    "name": "dirt_b_1",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "16"
+  },
+  "17": {
+    "name": "dirt_b_2",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "17"
+  },
+  "18": {
+    "name": "dirt_b_3",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "18"
+  },
+  "19": {
+    "name": "dirt_b_4",
+    "type": "dirt",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "19"
   }
 }
