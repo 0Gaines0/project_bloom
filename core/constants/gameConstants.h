@@ -41,6 +41,48 @@ namespace actionConstants
 	const std::string INTERACTION_ACT = "INTERACTION_ACT";	
 }
 
+
+namespace entityTypeConstants {
+const std::string PLAYER_ENTITY_TYPE = "PLAYER";
+const std::string MOUSE_ENTITY_TYPE = "MOUSE";
+}
+
+namespace sceneConstants {
+	const std::string TEST_SCENE = "TEST_SCENE";
+	const std::string GAME_SCENE = "GAME_SCENE";
+}
+
+namespace levelConstants {
+	const std::string BASE_CHUNK_PATH = "assets/chunk/chunk_0_0.txt";
+}
+
+
+namespace engineConstants
+{
+	constexpr int MOUSE_EVENT_OFFSET = 1000;
+}
+
+
+namespace tileMaskConstants
+{
+	constexpr int TOP    = 1; // 0001
+	constexpr int RIGHT  = 2; // 0010
+	constexpr int BOTTOM_AND_LEFT = 3;
+	constexpr int BOTTOM = 4; // 0100
+	constexpr int TOP_AND_BOTTOM = 5;
+	constexpr int TOP_AND_LEFT = 6;
+	constexpr int LEFT   = 8; // 1000
+	constexpr int BOTTOM_AND_RIGHT = 9;
+	
+	constexpr int TOP_AND_RIGHT = 12;
+	constexpr int TOP_LEFT     = 16;  // 00010000
+	constexpr int TOP_RIGHT    = 32;  // 00100000
+	constexpr int BOTTOM_RIGHT = 64;  // 01000000
+	constexpr int TOP_LEFT_AND_BOTTOM_LEFT = 96;
+	constexpr int BOTTOM_LEFT  = 128; // 10000000
+	constexpr int TOP_RIGHT_AND_BOTTOM_RIGHT = 144;
+}
+
 namespace tileConstants
 {
 	const std::string TILESET_TEXTURE = "TILESET";
@@ -86,28 +128,28 @@ namespace tileConstants
 	constexpr int GRASS_TILLED_TOP_RIGHT_B = 51;
 	constexpr int GRASS_TILLED_BOTTOM_RIGHT_B = 52;
 	constexpr int GRASS_TILLED_BOTTOM_LEFT_B = 53;
+
+	constexpr int GRASS_TILLED_TOP_BOTTOM_A = 54;
+	constexpr int GRASS_TILLED_TOP_BOTTOM_B = 55;
+	constexpr int GRASS_TILLED_TOP_AND_RIGHT_A = 56;
+	constexpr int GRASS_TILLED_TOP_AND_RIGHT_B = 57;
+
+	constexpr int GRASS_TILLED_BOTTOM_AND_LEFT_A = 58;
+	constexpr int GRASS_TILLED_BOTTOM_AND_LEFT_B = 59;
+
+	constexpr int GRASS_TILLED_BOTTOM_AND_RIGHT_A = 60;
+	constexpr int GRASS_TILLED_BOTTOM_AND_RIGHT_B = 61;
+
+	constexpr int GRASS_TILLED_TOP_AND_LEFT_A = 62;
+	constexpr int GRASS_TILLED_TOP_AND_LEFT_B = 63;
+
+	constexpr int GRASS_TILLED_TOP_LEFT_AND_BOTTOM_LEFT_A = 64;
+	constexpr int GRASS_TILLED_TOP_LEFT_AND_BOTTOM_LEFT_B = 65;
+	constexpr int GRASS_TILLED_TOP_RIGHT_AND_BOTTOM_RIGHT_A = 66;
+	constexpr int GRASS_TILLED_TOP_RIGHT_AND_BOTTOM_RIGHT_B = 67;
+
+
 }
-
-namespace entityTypeConstants {
-const std::string PLAYER_ENTITY_TYPE = "PLAYER";
-const std::string MOUSE_ENTITY_TYPE = "MOUSE";
-}
-
-namespace sceneConstants {
-	const std::string TEST_SCENE = "TEST_SCENE";
-	const std::string GAME_SCENE = "GAME_SCENE";
-}
-
-namespace levelConstants {
-	const std::string BASE_CHUNK_PATH = "assets/chunk/chunk_0_0.txt";
-}
-
-
-namespace engineConstants
-{
-	constexpr int MOUSE_EVENT_OFFSET = 1000;
-}
-
 
 
 

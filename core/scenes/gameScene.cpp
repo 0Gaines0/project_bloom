@@ -9,6 +9,7 @@
 
 GameScene::GameScene(GameEngine* gameEngine, const std::string& chunkPath) : Scene(gameEngine), startChunkPath(chunkPath), worldRenderer(this->m_world)
 {
+	this->engine()->window().setMouseCursorVisible(false);
 	this->m_world.addChunk(this->startChunkPath);
 }
 

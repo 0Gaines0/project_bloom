@@ -113,60 +113,86 @@ void World::applyTilledTransitions(const Vector2& centeredCoord)
 				continue;
 			}
 
-			bool useB = (static_cast<int>(coord.x + coord.y) % 2 == 0);
+			int mask = 0;
 
-			int transitionId = -1;
+			bool tilledBottom =this->isTilled(Vector2(coord.x, coord.y - 1)); 
 
-			if (this->isTilled(Vector2(coord.x, coord.y - 1)))
+			if (tilledBottom)
 			{
-				transitionId = useB ? tileConstants::GRASS_TILLED_BOTTOM_B
-				                    : tileConstants::GRASS_TILLED_BOTTOM_A;
+				mask |= tileMaskConstants::BOTTOM;
 			}
-			else if (this->isTilled(Vector2(coord.x + 1, coord.y)))
+			if (this->isTilled(Vector2(coord.x, coord.y + 1)))
 			{
-				transitionId = useB ? tileConstants::GRASS_TILLED_LEFT_B
-				                    : tileConstants::GRASS_TILLED_LEFT_A;
-			}
-			else if (this->isTilled(Vector2(coord.x, coord.y + 1)))
-			{
-				transitionId = useB ? tileConstants::GRASS_TILLED_TOP_B
-				                    : tileConstants::GRASS_TILLED_TOP_A;
-			}
-			else if (this->isTilled(Vector2(coord.x - 1, coord.y)))
-			{
-				transitionId = useB ? tileConstants::GRASS_TILLED_RIGHT_B
-				                    : tileConstants::GRASS_TILLED_RIGHT_A;
+				mask |= tileMaskConstants::TOP;
 			}
 
-			else if (this->isTilled(Vector2(coord.x - 1, coord.y - 1)))
+			if (this->isTilled(Vector2(coord.x + 1, coord.y)))
 			{
-				//CHANGED
-				transitionId = useB ? tileConstants::GRASS_TILLED_BOTTOM_RIGHT_B
-				                    : tileConstants::GRASS_TILLED_BOTTOM_RIGHT_A;
+				mask |= tileMaskConstants::LEFT;
 			}
-			else if (this->isTilled(Vector2(coord.x + 1, coord.y - 1)))
+			if (this->isTilled(Vector2(coord.x - 1, coord.y)))
 			{
-				transitionId = useB ? tileConstants::GRASS_TILLED_BOTTOM_LEFT_B
-				                    : tileConstants::GRASS_TILLED_BOTTOM_LEFT_A;
-			}
-			else if (this->isTilled(Vector2(coord.x + 1, coord.y + 1)))
-			{
-				transitionId = useB ? tileConstants::GRASS_TILLED_TOP_LEFT_B
-				                    : tileConstants::GRASS_TILLED_TOP_LEFT_A;
-			}
-			else if (this->isTilled(Vector2(coord.x - 1, coord.y + 1)))
-			{
-				transitionId = useB ? tileConstants::GRASS_TILLED_TOP_RIGHT_B
-				                    : tileConstants::GRASS_TILLED_TOP_RIGHT_A;
+				mask |= tileMaskConstants::RIGHT;
 			}
 
-			if (transitionId == -1)
+			if (this->isTilled(Vector2(coord.x + 1, coord.y + 1)))
+			{
+				mask |= tileMaskConstants::TOP_LEFT;
+			}
+			if (this->isTilled(Vector2(coord.x - 1, coord.y + 1)))
+			{
+				mask |= tileMaskConstants::TOP_RIGHT;
+			}
+			if (this->isTilled(Vector2(coord.x - 1, coord.y - 1)))
+			{
+				mask |= tileMaskConstants::BOTTOM_RIGHT;
+			}
+			if (this->isTilled(Vector2(coord.x + 1, coord.y - 1)))
+			{
+				mask |= tileMaskConstants::BOTTOM_LEFT;
+			}
+
+			if (mask == 0)
 			{
 				continue;
 			}
 
+			bool useB = static_cast<int>(coord.x + coord.y) % 2 == 0;
+
+			const auto& lookup = useB ? this->TILLED_MASK_B
+			                          : this->TILLED_MASK_A;
+
+			int cardinalMask =
+				mask & (
+					tileMaskConstants::TOP |
+					tileMaskConstants::RIGHT |
+					tileMaskConstants::BOTTOM |
+					tileMaskConstants::LEFT
+				);
+
+			int diagonalMask =
+				mask & (
+					tileMaskConstants::TOP_LEFT |
+					tileMaskConstants::TOP_RIGHT |
+					tileMaskConstants::BOTTOM_RIGHT |
+					tileMaskConstants::BOTTOM_LEFT
+				);
+
+
+			int lookupMask = cardinalMask != 0 ? cardinalMask : diagonalMask;
+
+			auto it = lookup.find(lookupMask);
+
+			std::cout << "Mask: " << mask << std::endl;
+
+			if (it == lookup.end())
+			{
+				std::cout << "mask not found, mask: " << mask << std::endl;
+				continue;
+			}
+
 			const TileDefinition* definition =
-				this->tileDefinitionRegistry.definitionFromId(transitionId);
+				this->tileDefinitionRegistry.definitionFromId(it->second);
 
 			if (!definition)
 			{
@@ -174,7 +200,9 @@ void World::applyTilledTransitions(const Vector2& centeredCoord)
 			}
 
 			tile->setDefinition(definition);
+		
 		}
+
 	}
 }
 

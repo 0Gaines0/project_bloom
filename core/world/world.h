@@ -17,39 +17,49 @@ class World
 
 		void refreshTileVisual(Tile* tile, const Vector2& coord);
 		void applyTilledTransitions(const Vector2& centerCoord);
+	
 
-		const std::vector<Vector2> CARDINAL_OFFSETS = {
-			Vector2(0, -1), // top
-			Vector2(1, 0),  // right
-			Vector2(0, 1),  // bottom
-			Vector2(-1, 0),  // left
-			Vector2 (-1,-1), // top left
-			Vector2 (1,-1), // top right
-			Vector2 (-1,1), // bottom left
-			Vector2(1,1)	// bottom right
-		};
+const std::unordered_map<int, int> TILLED_MASK_A = {
+	{ tileMaskConstants::TOP,          tileConstants::GRASS_TILLED_TOP_A },
+	{ tileMaskConstants::RIGHT,        tileConstants::GRASS_TILLED_RIGHT_A },
+	{ tileMaskConstants::BOTTOM,       tileConstants::GRASS_TILLED_BOTTOM_A },
+	{ tileMaskConstants::LEFT,         tileConstants::GRASS_TILLED_LEFT_A },
 
-		const std::unordered_map<Vector2, int, Vector2Hash> TILLED_EDGE_A = {
-			{ Vector2(0, -1), tileConstants::GRASS_TILLED_TOP_A },
-			{ Vector2(1, 0),  tileConstants::GRASS_TILLED_RIGHT_A   },
-			{ Vector2(0, 1),  tileConstants::GRASS_TILLED_BOTTOM_A    },
-			{ Vector2(-1, 0), tileConstants::GRASS_TILLED_LEFT_A  },
-			{ Vector2(-1,-1), tileConstants::GRASS_TILLED_TOP_LEFT_A },
-			{ Vector2(1,-1), tileConstants::GRASS_TILLED_TOP_RIGHT_A },
-			{ Vector2(-1,1), tileConstants::GRASS_TILLED_BOTTOM_LEFT_A },
-			{ Vector2(1,1), tileConstants::GRASS_TILLED_BOTTOM_RIGHT_A }
-		};
+	{ tileMaskConstants::TOP_LEFT,     tileConstants::GRASS_TILLED_TOP_LEFT_A },
+	{ tileMaskConstants::TOP_RIGHT,    tileConstants::GRASS_TILLED_TOP_RIGHT_A },
+	{ tileMaskConstants::BOTTOM_RIGHT, tileConstants::GRASS_TILLED_BOTTOM_RIGHT_A },
+	{ tileMaskConstants::BOTTOM_LEFT,  tileConstants::GRASS_TILLED_BOTTOM_LEFT_A },
+	{ tileMaskConstants::TOP_AND_BOTTOM, tileConstants::GRASS_TILLED_TOP_BOTTOM_A },
+	{ tileMaskConstants::TOP_AND_RIGHT, tileConstants::GRASS_TILLED_TOP_AND_RIGHT_A },
+	{ tileMaskConstants::BOTTOM_AND_LEFT, tileConstants::GRASS_TILLED_BOTTOM_AND_LEFT_A},
+	{ tileMaskConstants::BOTTOM_AND_RIGHT, tileConstants::GRASS_TILLED_BOTTOM_AND_RIGHT_A },
+	{ tileMaskConstants::TOP_AND_LEFT, tileConstants::GRASS_TILLED_TOP_AND_LEFT_A },
+	{ tileMaskConstants::TOP_LEFT_AND_BOTTOM_LEFT, tileConstants::GRASS_TILLED_TOP_LEFT_AND_BOTTOM_LEFT_A },
+	{ tileMaskConstants::TOP_RIGHT_AND_BOTTOM_RIGHT, tileConstants::GRASS_TILLED_TOP_RIGHT_AND_BOTTOM_RIGHT_A}
+};
 
-		const std::unordered_map<Vector2, int, Vector2Hash> TILLED_EDGE_B = {
-			{ Vector2(0, -1), tileConstants::GRASS_TILLED_TOP_B },
-			{ Vector2(1, 0),  tileConstants::GRASS_TILLED_RIGHT_B   },
-			{ Vector2(0, 1),  tileConstants::GRASS_TILLED_BOTTOM_B    },
-			{ Vector2(-1, 0), tileConstants::GRASS_TILLED_LEFT_B  },
-			{ Vector2(-1,-1), tileConstants::GRASS_TILLED_TOP_LEFT_B },
-			{ Vector2(1,-1), tileConstants::GRASS_TILLED_TOP_RIGHT_B },
-			{ Vector2(-1,1), tileConstants::GRASS_TILLED_BOTTOM_LEFT_B },
-			{ Vector2(1,1), tileConstants::GRASS_TILLED_BOTTOM_RIGHT_B }
-		};
+const std::unordered_map<int, int> TILLED_MASK_B = {
+	{ tileMaskConstants::TOP,          tileConstants::GRASS_TILLED_TOP_B },
+	{ tileMaskConstants::RIGHT,        tileConstants::GRASS_TILLED_RIGHT_B },
+	{ tileMaskConstants::BOTTOM,       tileConstants::GRASS_TILLED_BOTTOM_B },
+	{ tileMaskConstants::LEFT,         tileConstants::GRASS_TILLED_LEFT_B },
+
+	{ tileMaskConstants::TOP_LEFT,     tileConstants::GRASS_TILLED_TOP_LEFT_B },
+	{ tileMaskConstants::TOP_RIGHT,    tileConstants::GRASS_TILLED_TOP_RIGHT_B },
+	{ tileMaskConstants::BOTTOM_RIGHT, tileConstants::GRASS_TILLED_BOTTOM_RIGHT_B },
+	{ tileMaskConstants::BOTTOM_LEFT,  tileConstants::GRASS_TILLED_BOTTOM_LEFT_B },
+	{ tileMaskConstants::TOP_AND_BOTTOM, tileConstants::GRASS_TILLED_TOP_BOTTOM_B },
+	{ tileMaskConstants::TOP_AND_RIGHT, tileConstants::GRASS_TILLED_TOP_AND_RIGHT_B },
+	{ tileMaskConstants::BOTTOM_AND_LEFT, tileConstants::GRASS_TILLED_BOTTOM_AND_LEFT_B },
+	{ tileMaskConstants::BOTTOM_AND_RIGHT, tileConstants::GRASS_TILLED_BOTTOM_AND_RIGHT_B },
+	{ tileMaskConstants::TOP_AND_LEFT, tileConstants::GRASS_TILLED_TOP_AND_LEFT_B },
+	{ tileMaskConstants::TOP_LEFT_AND_BOTTOM_LEFT, tileConstants::GRASS_TILLED_TOP_LEFT_AND_BOTTOM_LEFT_B },
+	{ tileMaskConstants::TOP_RIGHT_AND_BOTTOM_RIGHT, tileConstants::GRASS_TILLED_TOP_RIGHT_AND_BOTTOM_RIGHT_B}
+
+
+
+
+};	
 
 		bool isTilled(const Vector2& coord);
 
