@@ -51,6 +51,8 @@ class World
 			{ Vector2(1,1), tileConstants::GRASS_TILLED_BOTTOM_RIGHT_B }
 		};
 
+		bool isTilled(const Vector2& coord);
+
 	public:
 		World();
 		~World();
@@ -61,6 +63,6 @@ class World
 
 		Tile* tileAt(const Vector2& selectedTile);
 
-		void refreshTilesAround(Tile* tile, const Vector2& selectedTile);
+		void refreshTilesArea(const Vector2& selectedTile);
 
 };
