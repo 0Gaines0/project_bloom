@@ -16,7 +16,7 @@ class ChunkLoader
 
 		std::vector<Tile>& loadTiles();
 	public:
-		ChunkLoader();
+		ChunkLoader(TileDefinitionRegistry& tileDefinitionRegistry);
 		~ChunkLoader();
 
 		Chunk loadChunk(const TileDefinitionRegistry& tileDefinitionRegistry, const std::string& chunkPath);

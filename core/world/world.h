@@ -12,8 +12,8 @@ class World
 {
 	private:
 		std::unordered_map<ChunkCoord, Chunk, ChunkCoordHash> m_chunkMap;
-		ChunkLoader chunkLoader;
 		TileDefinitionRegistry tileDefinitionRegistry;
+		ChunkLoader chunkLoader;
 
 		void refreshTileVisual(Tile* tile, const Vector2& coord);
 

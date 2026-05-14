@@ -1,10 +1,11 @@
 #include "world.h"
+#include "chunkLoader.h"
 #include "tileDefinition.h"
 #include "worldEnums.h"
 #include <iostream>
 #include "../constants/gameConstants.h"
 
-World::World()
+World::World() : chunkLoader(this->tileDefinitionRegistry)
 {
 }
 

@@ -1,5 +1,6 @@
 #include "chunkLoader.h"
 #include "chunk.h"
+#include "tileDefinitionRegistry.h"
 #include "worldEnums.h"
 #include <algorithm>
 #include <cstdio>
@@ -11,9 +12,9 @@
 #include <filesystem>
 #include "../constants/gameConstants.h"
 
-ChunkLoader::ChunkLoader()
+ChunkLoader::ChunkLoader(TileDefinitionRegistry& tileDefinitionRegistry)
 {
-	this->tileDefinitionLoader.loadTileDefinitions(this->tileDefinitionRegistry, FilePaths::TILE_DEFINITIONS_PATH);
+	this->tileDefinitionLoader.loadTileDefinitions(tileDefinitionRegistry, FilePaths::TILE_DEFINITIONS_PATH);
 }
 
 ChunkLoader::~ChunkLoader()
