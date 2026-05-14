@@ -41,10 +41,6 @@ void WorldRenderer::draw(sf::RenderWindow& win, Assets& asset)
 					continue;
 				}
 				int tileSetIndex = definition->tilesetIndex();
-				if (tile.tilled())
-				{
-					tileSetIndex = tileConstants::TILLED_SOIL_A_DEFAULT;
-				}
 				int tilesetX = tileSetIndex % tilesetColumns;
 				int tilesetY = tileSetIndex / tilesetColumns;
 				

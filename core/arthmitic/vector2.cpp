@@ -101,22 +101,39 @@ float Vector2::dist(const Vector2& obj)
 	return std::sqrt(xResult + yResult);
 }
 
+bool Vector2::operator==(const Vector2& obj) const
+{
+	return this->x == obj.x && this->y == obj.y;
+}
 
+bool Vector2::operator!=(const Vector2& obj) const
+{
+	return !(*this == obj);
+}
 
+Vector2 Vector2::operator+(const Vector2& obj) const
+{
+	return Vector2(this->x + obj.x, this->y + obj.y);
+}
 
+Vector2 Vector2::operator-(const Vector2& obj) const
+{
+	return Vector2(this->x - obj.x, this->y - obj.y);
+}
 
+Vector2 Vector2::operator*(float val) const
+{
+	return Vector2(this->x * val, this->y * val);
+}
 
+Vector2 Vector2::operator/(float val) const
+{
+	return Vector2(this->x / val, this->y / val);
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+float Vector2::dist(const Vector2& obj) const
+{
+	float xResult = std::pow(this->x - obj.x, SQUARED);
+	float yResult = std::pow(this->y - obj.y, SQUARED);
+	return std::sqrt(xResult + yResult);
+}

@@ -58,13 +58,8 @@ Tile* World::tileAt(const Vector2& selectedTile)
 
 void World::refreshTilesAround(Tile* tile, const Vector2& selectedTile)
 {
-	for (int y = -1; y <= 1; y++)
-	{
-		for (int x = -1; x <= 1; x++)
-		{
-			Vector2 coord(selectedTile.x + x, selectedTile.y + y);
-		}
-	}
+	this->refreshTileVisual(tile, selectedTile);
+	this->applyTilledTransitions(selectedTile);
 }
 
 void World::refreshTileVisual(Tile* tile, const Vector2& coord)
@@ -78,10 +73,11 @@ void World::refreshTileVisual(Tile* tile, const Vector2& coord)
 		return;
 	}
 
-	int tileId = tileConstants::TILLED_SOIL_A_DEFAULT; 
+	int tileId = tileConstants::TILLED_SOIL_A_DEFAULT;
 
-	bool useB = static_cast<int>(coord.x + coord.y) % 2 != 0;
-
+	int coordTotal = static_cast<int>(coord.x + coord.y);
+	int coordIdx = coordTotal % 2;
+	bool useB = coordIdx != 0;
 	if (useB)
 	{
 		tileId = tileConstants::TILLED_SOIL_B_DEFAULT;
@@ -90,4 +86,37 @@ void World::refreshTileVisual(Tile* tile, const Vector2& coord)
 	tile->setDefinition(def);
 
 
+}
+
+void World::applyTilledTransitions(const Vector2& centeredCoord)
+{
+	for (const auto& offset : this->CARDINAL_OFFSETS)
+	{
+		Vector2 neighborCoord(centeredCoord.x + offset.x, centeredCoord.y + offset.y);
+
+		Tile* neighbor = this->tileAt(neighborCoord);
+
+		if (!neighbor)
+		{
+			continue;
+		}
+
+		if (neighbor->tilled())
+		{
+			continue;
+		}
+
+		bool useB = (static_cast<int> (neighborCoord.x + neighborCoord.y) % 2 != 0);
+
+		int transitionId = useB ? this->TILLED_EDGE_A.at(offset) : this->TILLED_EDGE_B.at(offset);
+
+		const TileDefinition* definition = this->tileDefinitionRegistry.definitionFromId(transitionId);
+
+		if (!definition)
+		{
+			continue;
+		}
+
+		neighbor->setDefinition(definition);
+	}
 }

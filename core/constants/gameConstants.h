@@ -67,7 +67,25 @@ namespace tileConstants
 	constexpr int TILLED_SOIL_B_DEFAULT = 41;
 
 
+	constexpr int GRASS_TILLED_TOP_A = 37;
+	constexpr int GRASS_TILLED_RIGHT_A = 38;
+	constexpr int GRASS_TILLED_BOTTOM_A = 39;
+	constexpr int GRASS_TILLED_LEFT_A = 40;
 	
+	constexpr int GRASS_TILLED_TOP_B = 42;
+	constexpr int GRASS_TILLED_RIGHT_B = 43;
+	constexpr int GRASS_TILLED_BOTTOM_B = 44;
+	constexpr int GRASS_TILLED_LEFT_B = 45;
+
+	constexpr int GRASS_TILLED_TOP_LEFT_A = 46;
+	constexpr int GRASS_TILLED_TOP_RIGHT_A = 47;
+	constexpr int GRASS_TILLED_BOTTOM_RIGHT_A = 48;
+	constexpr int GRASS_TILLED_BOTTOM_LEFT_A = 49;
+
+	constexpr int GRASS_TILLED_TOP_LEFT_B = 50;
+	constexpr int GRASS_TILLED_TOP_RIGHT_B = 51;
+	constexpr int GRASS_TILLED_BOTTOM_RIGHT_B = 52;
+	constexpr int GRASS_TILLED_BOTTOM_LEFT_B = 53;
 }
 
 namespace entityTypeConstants {
