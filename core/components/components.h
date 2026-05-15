@@ -7,3 +7,4 @@
 #include "cShadow.h"
 #include "cVelocity.h"
 #include "cAnimationStates.h"
+#include "cInventory.h"

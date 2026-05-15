@@ -24,7 +24,9 @@ void GameScene::init()
 	this->entityBuilder().buildPlayer(this->player);
 	this->cameraSystem.init(this->m_cameraView);
 	this->mouseSystem.init(this->entityManager(), this->entityBuilder(), this->mouse);
+	this->m_itemData.load();
 	this->configureActions();
+
 }
 
 #pragma region "Core Loop"

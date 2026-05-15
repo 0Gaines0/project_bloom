@@ -15,6 +15,7 @@
 #include "SFML/Graphics/View.hpp"
 #include "../systems/mouseSystem.h"
 #include "../systems/interactionSystem.h"
+#include "../item/itemData.h"
 
 class GameScene : public Scene
 {
@@ -25,8 +26,9 @@ class GameScene : public Scene
 		std::shared_ptr<Entity> mouse;
 		
 		World m_world;
-		std::string startChunkPath;
+		ItemData m_itemData;
 
+		std::string startChunkPath;
 		WorldRenderer worldRenderer;
 
 		AnimationSystem animationSystem;
