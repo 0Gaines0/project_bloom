@@ -762,7 +762,162 @@
     "blocksPlacement": false,
     "tilesetIndex": "67",
     "plantable": false
+  },
+  "68": {
+    "name": "grass_tilled_dirt_right_and_left_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "68",
+    "plantable": false
+  },
+  "69": {
+    "name": "grass_tilled_dirt_right_and_left_b",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "69",
+    "plantable": false
+  },
+  "70": {
+    "name": "grass_tilled_dirt_top_and_left_and_bottom_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "70",
+    "plantable": false
+  },
+  "71": {
+    "name": "grass_tilled_dirt_top_and_left_and_bottom_b",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "71",
+    "plantable": false
+  },
+  "72": {
+    "name": "grass_tilled_dirt_all_sides_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "72",
+    "plantable": false
+  },
+  "73": {
+    "name": "grass_tilled_dirt_all_sides_b",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "73",
+    "plantable": false
+  },
+  "74": {
+    "name": "grass_tilled_dirt_top_left_and_bottom_left_and_bottom_right_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "74",
+    "plantable": false
+  },
+  "75": {
+    "name": "grass_tilled_dirt_top_left_and_bottom_left_and_bottom_right_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "75",
+    "plantable": false
+  },
+  "76": {
+    "name": "grass_tilled_dirt_all_corners_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "76",
+    "plantable": false
+  },
+  "77": {
+    "name": "grass_tilled_dirt_all_corners_b",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "77",
+    "plantable": false
+  },
+  "78": {
+    "name": "grass_tilled_dirt_bottom_corners_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "78",
+    "plantable": false
+  },
+  "79": {
+    "name": "grass_tilled_dirt_bottom_corners_b",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "79",
+    "plantable": false
+  },
+  "80": {
+    "name": "grass_tilled_dirt_top_corners_a",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "80",
+    "plantable": false
+  },
+  "81": {
+    "name": "grass_tilled_dirt_top_corners_b",
+    "type": "grass",
+    "walkable": true,
+    "tillable": true,
+    "buildable": true,
+    "blocksMovement": false,
+    "blocksPlacement": false,
+    "tilesetIndex": "81",
+    "plantable": false
   }
+
 
 
   

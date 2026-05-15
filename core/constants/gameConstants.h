@@ -65,22 +65,31 @@ namespace engineConstants
 
 namespace tileMaskConstants
 {
-	constexpr int TOP    = 1; // 0001
-	constexpr int RIGHT  = 2; // 0010
+	constexpr int TOP    = 1; 
+	constexpr int RIGHT  = 2; 
 	constexpr int BOTTOM_AND_LEFT = 3;
-	constexpr int BOTTOM = 4; // 0100
+	constexpr int BOTTOM = 4; 
 	constexpr int TOP_AND_BOTTOM = 5;
 	constexpr int TOP_AND_LEFT = 6;
-	constexpr int LEFT   = 8; // 1000
+	constexpr int TOP_AND_LEFT_AND_BOTTOM = 7;
+	constexpr int LEFT   = 8; 
 	constexpr int BOTTOM_AND_RIGHT = 9;
-	
+	constexpr int RIGHT_AND_LEFT = 10;
 	constexpr int TOP_AND_RIGHT = 12;
-	constexpr int TOP_LEFT     = 16;  // 00010000
-	constexpr int TOP_RIGHT    = 32;  // 00100000
-	constexpr int BOTTOM_RIGHT = 64;  // 01000000
+	constexpr int ALL_CARDINAL_SIDES = 15;
+
+
+	constexpr int TOP_LEFT     = 16;  
+	constexpr int TOP_RIGHT    = 32;  
+	constexpr int BOTTOM_CORNERS = 48;
+	constexpr int BOTTOM_RIGHT = 64;  
 	constexpr int TOP_LEFT_AND_BOTTOM_LEFT = 96;
-	constexpr int BOTTOM_LEFT  = 128; // 10000000
+	const int TOP_AND_BOTTOM_LEFT_AND_BOTTOM_RIGHT = 112;
+	constexpr int BOTTOM_LEFT  = 128; 
+	constexpr int TOP_CORNERS = 192;
 	constexpr int TOP_RIGHT_AND_BOTTOM_RIGHT = 144;
+	constexpr int ALL_CORNERS = 240;
+	constexpr int ALL_SIDES = 255;
 }
 
 namespace tileConstants
@@ -149,7 +158,26 @@ namespace tileConstants
 	constexpr int GRASS_TILLED_TOP_RIGHT_AND_BOTTOM_RIGHT_B = 67;
 
 
+	constexpr int GRASS_TILLED_RIGHT_AND_LEFT_A = 68;
+	constexpr int GRASS_TILLED_RIGHT_AND_LEFT_B = 69;
+	constexpr int GRASS_TILLED_TOP_AND_LEFT_AND_BOTTOM_A = 70;
+	constexpr int GRASS_TILLED_TOP_AND_LEFT_AND_BOTTOM_B = 71;
+	constexpr int GRASS_TILLED_ALL_SIDES_A  = 72;
+	constexpr int GRASS_TILLED_ALL_SIDES_B = 73;
+
+	constexpr int TOP_AND_BOTTOM_LEFT_AND_BOTTOM_RIGHT_A = 74;
+	constexpr int TOP_AND_BOTTOM_LEFT_AND_BOTTOM_RIGHT_B = 75;
+
+	constexpr int ALL_CORNERS_A = 76;
+	constexpr int ALL_CORNERS_B = 77;
+
+	constexpr int BOTTOM_CORNERS_A = 78;
+	constexpr int BOTTOM_CORNERS_B = 79;
+
+	constexpr int TOP_CORNERS_A = 80;
+	constexpr int TOP_CORNERS_B = 81;
 }
+
 
 
 

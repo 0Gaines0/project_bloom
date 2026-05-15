@@ -183,11 +183,11 @@ void World::applyTilledTransitions(const Vector2& centeredCoord)
 
 			auto it = lookup.find(lookupMask);
 
-			std::cout << "Mask: " << mask << std::endl;
+			//std::cout << "Mask: " << mask << std::endl;
 
 			if (it == lookup.end())
 			{
-				std::cout << "mask not found, mask: " << mask << std::endl;
+				//std::cout << "mask not found, mask: " << mask << std::endl;
 				continue;
 			}
 
@@ -204,6 +204,7 @@ void World::applyTilledTransitions(const Vector2& centeredCoord)
 		}
 
 	}
+	//std::cout << " ------------ " << std::endl;
 }
 
 bool World::isTilled(const Vector2& coord)

@@ -26,7 +26,7 @@ void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 	e->addComponent<CTransform>(pos, velocity, scale, angle);
 	e->addComponent<CInput>();
 
-	auto animation = this->configureAnimation(animationConstants::PLAYER_IDLE, e->getComponent<CTransform>()); 
+	auto animation = this->configureAnimation(animationConstants::PLAYER_IDLE, e->getComponent<CTransform>(), AnimationMode::LOOPING); 
 	e->addComponent<CAnimation>(*animation, true);
 	e->addComponent<CState>();
 	e->getComponent<CState>().state = animationConstants::PLAYER_IDLE;
@@ -41,9 +41,10 @@ void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 	e->addComponent<CVelocity>();
 }
 
-std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string animationName, const CTransform& transform)
+std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string animationName, const CTransform& transform, const AnimationMode mode)
 {
 	auto animation = this->assets.getAnimation(animationName);
+	animation->setMode(mode);
 	animation->sprite().setPosition(transform.position.x, transform.position.y);
 	animation->sprite().setScale(transform.scale.x, transform.scale.y);
 	return animation;
@@ -58,7 +59,7 @@ void EntityBuilder::buildMouse(std::shared_ptr<Entity> e)
 
 	e->addComponent<CTransform>(pos,velocity,scale,angle);
 	std::string animationStr = animationConstants::MOUSE_HOVER;
-	auto animation = this->configureAnimation(animationStr, e->getComponent<CTransform>()); 
+	auto animation = this->configureAnimation(animationStr, e->getComponent<CTransform>(), AnimationMode::LOOPING); 
 
 	e->addComponent<CAnimation>(*animation, animation->repeat());
 	e->addComponent<CState>();

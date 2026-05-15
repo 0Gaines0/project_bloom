@@ -6,6 +6,13 @@
 #include <string>
 #include "../arthmitic/vector2.h"
 
+enum class AnimationMode
+{
+	LOOPING,
+	ONESHOT,
+	MANUAL
+};
+
 class Animation
 {
 	private:
@@ -22,6 +29,8 @@ class Animation
 		
 		float animationFrame;
 		bool m_repeat;
+
+		AnimationMode m_mode = AnimationMode::LOOPING;
 	public:
 		Animation();
 		Animation(const std::string& name, std::shared_ptr<sf::Texture> texture, int frames, int speed, bool repeat);
@@ -32,6 +41,7 @@ class Animation
 		void setRepeat(bool repeat);
 		bool finished() const;
 		int frameIndex() const;
+		void setFrame(int framesIndex);
 
 		void update(float deltaTime);
 		bool hasEnded();
@@ -39,4 +49,7 @@ class Animation
 		Vector2& size();
 		sf::Sprite& sprite();
 		const int getCurrentFrame() const;
+
+		const AnimationMode mode() const;
+		void setMode(AnimationMode mode);
 };

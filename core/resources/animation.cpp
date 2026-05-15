@@ -39,37 +39,35 @@ void Animation::reset()
 {
 	this->currentFrame = 0;
 	this->m_frameIndex = 0;
+	this->m_elapsedTime = 0;
+	this->setFrame(0);
 }
 
 void Animation::update(float deltaTime) 
 {
-	if (!this->m_repeat &&
-		this->m_frameIndex >= this->frameCount - 1)
+	if (this->mode() == AnimationMode::MANUAL)
+	{
+		return;
+	}
+
+	if (this->mode() == AnimationMode::ONESHOT && this->frameIndex() >= this->frameCount - 1)
 	{
 		return;
 	}
 
 	this->m_elapsedTime += deltaTime;
 
-	this->m_frameIndex =
-		static_cast<int>(this->m_elapsedTime * this->speed);
-	if (this->m_repeat)
-	{
-		this->m_frameIndex %= this->frameCount;
-	}
-	else if (this->m_frameIndex >= this->frameCount)
-	{
-		this->m_frameIndex = this->frameCount - 1;
-	}
+	int nextFrame = static_cast<int>(this->m_elapsedTime * this->speed);
 
-	sf::IntRect rect(
-		static_cast<int>(std::floor(this->m_frameIndex * m_size.x)),
-		0,
-		static_cast<int>(m_size.x),
-		static_cast<int>(m_size.y)
-	);
-
-	this->m_sprite.setTextureRect(rect);
+	if (this->mode() == AnimationMode::LOOPING)
+	{
+		nextFrame %= this->frameCount;
+	}
+	else if (this->mode() == AnimationMode::ONESHOT && nextFrame >= this->frameCount)
+	{
+		nextFrame = this->frameCount - 1;
+	}
+	this->setFrame(nextFrame);
 }
 
 bool Animation::finished() const
@@ -105,4 +103,40 @@ sf::Sprite& Animation::sprite()
 const int Animation::getCurrentFrame() const
 {
 	return this->currentFrame;
+}
+
+const AnimationMode Animation::mode() const
+{
+	return this->m_mode;
+}
+
+void Animation::setMode(AnimationMode mode)
+{
+	this->m_mode = mode;
+}
+
+void Animation::setFrame(int frameIndex)
+{
+	if (frameIndex < 0)
+	{
+		frameIndex = 0;
+	}
+
+	if (frameIndex >= this->frameCount)
+	{
+		frameIndex = this->frameCount - 1;
+	}
+
+	this->m_frameIndex = frameIndex;
+	this->currentFrame = frameIndex;
+
+	
+	sf::IntRect rect(
+		static_cast<int>(std::floor(this->m_frameIndex * this->m_size.x)),
+		0,
+		static_cast<int>(this->m_size.x),
+		static_cast<int>(this->m_size.y)
+	);
+
+	this->m_sprite.setTextureRect(rect);
 }
