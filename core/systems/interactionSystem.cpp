@@ -53,8 +53,26 @@ bool InteractionSystem::tryPickUp(const Vector2& selectedTile, EntityManager& ma
 		{
 			CPickup& ePickup = e->getComponent<CPickup>();
 			CInventory& playerInventory = actor->getComponent<CInventory>(); 
-			playerInventory.items.insert({ePickup.itemId, ePickup.quantity});
-			playerInventory.hotbarSlots.push_back(ePickup.itemId);
+			playerInventory.items[ePickup.itemId] += ePickup.quantity;
+
+			bool alreadyInHotbar =
+			std::find(
+				playerInventory.hotbarSlots.begin(),
+				playerInventory.hotbarSlots.end(),
+				ePickup.itemId
+			) != playerInventory.hotbarSlots.end();
+
+			if (!alreadyInHotbar)
+			{
+				for (std::string& slot : playerInventory.hotbarSlots)
+				{
+					if (slot.empty())
+					{
+						slot = ePickup.itemId;
+						break;
+					}
+				}
+			}
 			
 			e->deactivate();
 

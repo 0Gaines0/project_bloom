@@ -3,6 +3,7 @@
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/System/Vector2.hpp>
+#include <iostream>
 #include <string>
 #include "../constants/windowConstants.h"
 #include "SFML/Graphics/RectangleShape.hpp"
@@ -43,6 +44,7 @@ void InventorySystem::draw(sf::RenderWindow& win, CInventory& playerInventory, c
 
 			if (itemDef)
 			{
+				std::cout << "TEST" << std::endl;
 				auto* texture = assets.getTexture(itemDef->spriteKey()).get();
 				sf::Sprite icon;
 				icon.setTexture(*texture);
