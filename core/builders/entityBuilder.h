@@ -4,6 +4,7 @@
 #include "../entity.h"
 #include "../resources/assets.h"
 #include "../components/cTransform.h"
+#include "../world/world.h"
 
 class EntityBuilder
 {
@@ -19,5 +20,6 @@ class EntityBuilder
 		void buildPlayer(std::shared_ptr<Entity> e);
 		void buildMouse(std::shared_ptr<Entity> e);
 
+		void buildSeed(std::shared_ptr<Entity> e, const std::string& seedType);
 
 };

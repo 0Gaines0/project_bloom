@@ -15,6 +15,7 @@ namespace animationConstants
 	const std::string MOUSE_HOVER = "MOUSE_HOVER";
 
 	const std::string CARROT_GROWTH = "CARROT_GROWTH";
+	const std::string CARROT_SEED = "CARROT_SEED";
 }
 
 namespace textureConstants {
@@ -22,11 +23,17 @@ namespace textureConstants {
 	constexpr int PLAYER_SHADOW_OFFSET_X = -24;
 	constexpr float PLAYER_SHADOW_ALPHA = .65;
 
+
+
 }
 
 namespace plantConstants {
 	const std::string CARROT = "CARROT";
 
+}
+
+namespace itemConstants {
+	const std::string CARROT_SEED_ID = "1";
 }
 
 namespace characterConstants
@@ -53,6 +60,7 @@ namespace entityTypeConstants {
 const std::string PLAYER_ENTITY_TYPE = "PLAYER";
 const std::string MOUSE_ENTITY_TYPE = "MOUSE";
 const std::string PLANT_ENTITY_TYPE = "PLANT";
+const std::string SEED_ENTITY_TYPE = "SEED";
 }
 
 namespace sceneConstants {

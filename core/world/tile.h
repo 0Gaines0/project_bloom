@@ -1,6 +1,7 @@
 #pragma once
 
 #include "tileDefinition.h"
+#include <cstddef>
 
 class Tile 
 {
@@ -10,6 +11,8 @@ private:
 	bool m_tilled = false;
 	bool m_watered = false;
 	bool m_occupied = false;
+
+	size_t m_occupyingEntityId = -1;
 
 public:
 	Tile();
@@ -31,4 +34,8 @@ public:
 	bool tillable() const;
 	bool buildable() const;
 
+
+	const size_t getOccupyingEntityId() const;
+	void setOccupyingEntityId(size_t id);
+	void clearOccupyingEntity();
 };

@@ -24,6 +24,8 @@ class GameScene : public Scene
 
 		std::shared_ptr<Entity> player;
 		std::shared_ptr<Entity> mouse;
+
+		std::shared_ptr<Entity> tempSeed;
 		
 		World m_world;
 		ItemData m_itemData;

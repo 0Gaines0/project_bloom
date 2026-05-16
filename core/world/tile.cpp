@@ -92,3 +92,21 @@ void Tile::setDefinition(const TileDefinition* def)
 {
 	this->m_definition = def;
 }
+
+
+const size_t Tile::getOccupyingEntityId() const
+{
+	return this->m_occupyingEntityId;
+}
+
+void Tile::setOccupyingEntityId(size_t id)
+{
+	this->m_occupyingEntityId = id;
+	this->m_occupied = true;
+}
+
+void Tile::clearOccupyingEntity()
+{
+	this->m_occupied = false;
+	this->m_occupyingEntityId = -1;
+}

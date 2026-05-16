@@ -27,6 +27,9 @@ void GameScene::init()
 	this->m_itemData.load();
 	this->configureActions();
 
+	this->tempSeed = this->entityManager().addEntity(entityTypeConstants::SEED_ENTITY_TYPE);
+	this->entityBuilder().buildSeed(this->tempSeed, animationConstants::CARROT_SEED);
+
 }
 
 #pragma region "Core Loop"
@@ -37,7 +40,7 @@ void GameScene::update(float deltaTime)
 	this->mouseSystem.update(this->engine()->window(), this->m_cameraView, this->mouse);
 	this->playerControlSystem.update(this->player);
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
-	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world);
+	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager());
 	this->movementSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->cameraSystem.update(this->m_cameraView, this->player);

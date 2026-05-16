@@ -66,3 +66,20 @@ void EntityBuilder::buildMouse(std::shared_ptr<Entity> e)
 	e->getComponent<CState>().state = animationStr;
 
 }
+
+void EntityBuilder::buildSeed(std::shared_ptr<Entity> e, const std::string& seedType)
+{
+	Vector2 plantCoordPos (17,17);
+	auto pos = util::tileToWorldCenter(plantCoordPos);
+	auto velocity = Vector2(0,0);
+	auto scale = Vector2(1,1);
+	float angle = 0;
+	e->addComponent<CTransform>(pos, velocity, scale, angle);
+
+	auto animation = this->configureAnimation(seedType, e->getComponent<CTransform>(), AnimationMode::LOOPING);
+	e->addComponent<CAnimation>(*animation, animation->repeat());
+	e->addComponent<CState>();
+	e->getComponent<CState>().state = seedType;
+
+	e->addComponent<CPickup>(itemConstants::CARROT_SEED_ID,1);
+}
