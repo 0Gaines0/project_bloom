@@ -2,4 +2,5 @@
 
 CInventory::CInventory()
 {
+	this->hotbarSlots = {"","","","","","","",""};
 }

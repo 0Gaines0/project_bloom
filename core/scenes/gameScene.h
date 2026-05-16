@@ -16,6 +16,7 @@
 #include "../systems/mouseSystem.h"
 #include "../systems/interactionSystem.h"
 #include "../item/itemData.h"
+#include "../systems/inventorySystem.h"
 
 class GameScene : public Scene
 {
@@ -42,6 +43,7 @@ class GameScene : public Scene
 		MouseSystem mouseSystem;
 		SelectionSystem selectionSystem;
 		InteractionSystem interactionSystem;
+		InventorySystem inventorySystem;
 
 		void startAction(Action& action);
 		void endAction(Action& action);

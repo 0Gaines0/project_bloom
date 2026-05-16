@@ -33,9 +33,10 @@ void ItemDefinitionLoader::loadItemDefinitions(ItemDefinitionRegistry& itemDefin
 		const std::string displayName = definition[itemDefinitionKeyConstants::DISPLAY_NAME].get<std::string>();
 		ItemType type = this->fetchItemType(definition[itemDefinitionKeyConstants::TYPE].get<std::string>());
 		int maxStack = definition[itemDefinitionKeyConstants::MAX_STACK].get<int>();
+		const std::string spriteKey = definition[itemDefinitionKeyConstants::SPRITE_KEY].get<std::string>();
 		int tilesetIndex = definition[itemDefinitionKeyConstants::TILESET_INDEX].get<int>();
 
-		ItemDefinition currItem(itemId, name, displayName, type, maxStack, tilesetIndex);
+		ItemDefinition currItem(itemId, name, displayName, type, maxStack, spriteKey, tilesetIndex);
 
 		itemDefinitionRegistry.registerItemDefinition(currItem);
 

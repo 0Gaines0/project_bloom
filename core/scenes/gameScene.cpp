@@ -40,7 +40,7 @@ void GameScene::update(float deltaTime)
 	this->mouseSystem.update(this->engine()->window(), this->m_cameraView, this->mouse);
 	this->playerControlSystem.update(this->player);
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
-	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager());
+	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player);
 	this->movementSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->cameraSystem.update(this->m_cameraView, this->player);
@@ -59,6 +59,8 @@ void GameScene::render()
 	this->animationSystem.draw(window, this->entityManager());
 
 	window.setView(window.getDefaultView());
+
+	inventorySystem.draw(window, this->player->getComponent<CInventory>(), this->m_itemData.items(), this->engine()->getAssets());
 
 	window.display();
 }

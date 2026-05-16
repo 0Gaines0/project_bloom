@@ -8,6 +8,7 @@ namespace itemDefinitionKeyConstants
 	const std::string TYPE = "type";
 	const std::string MAX_STACK = "maxStack";
 	const std::string TILESET_INDEX = "tilesetIndex";
+	const std::string SPRITE_KEY = "spriteKey";
 
 };
 

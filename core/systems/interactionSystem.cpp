@@ -1,30 +1,33 @@
 #include "interactionSystem.h"
 #include <iostream>
+#include <memory>
 #include "../components/cPickup.h"
 #include "../components/cTransform.h"
 #include "../util/util.h"
+#include "../components/cInventory.h"
 
 InteractionSystem::InteractionSystem()
 {}
 
-void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager)
+void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor)
 {
 	if (!input.interactPressed)
 	{
 		return;
 	}
 
-	if (tryPickUp(selectedTile, manager))
+	if (tryPickUp(selectedTile, manager, actor))
 	{
+		this->resetInteract(input);
 		return;
 	}
 
 	if (tryTill(selectedTile, world))
 	{
+		this->resetInteract(input);
 		return;
 	}
 
-	input.interactPressed = false;
 }
 
 bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world)
@@ -39,7 +42,7 @@ bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world)
 	return false;
 }
 
-bool InteractionSystem::tryPickUp(const Vector2& selectedTile, EntityManager& manager)
+bool InteractionSystem::tryPickUp(const Vector2& selectedTile, EntityManager& manager, std::shared_ptr<Entity> actor)
 {
 	for (auto& e : manager.getEntitiesOfType<CPickup>())
 	{
@@ -48,10 +51,22 @@ bool InteractionSystem::tryPickUp(const Vector2& selectedTile, EntityManager& ma
 
 		if (selectedTile == entityTile)
 		{
-			std::cout << "ITEM FOUND" << std::endl;
+			CPickup& ePickup = e->getComponent<CPickup>();
+			CInventory& playerInventory = actor->getComponent<CInventory>(); 
+			playerInventory.items.insert({ePickup.itemId, ePickup.quantity});
+			playerInventory.hotbarSlots.push_back(ePickup.itemId);
+			
+			e->deactivate();
+
 			return true;
 		}
 	}
 
 	return false;
+}
+
+
+void InteractionSystem::resetInteract(CInput& input)
+{
+	input.interactPressed = false;
 }

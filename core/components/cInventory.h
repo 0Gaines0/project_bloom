@@ -3,6 +3,7 @@
 #include "iComponent.h"
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 class CInventory : public IComponent
 {
@@ -10,4 +11,5 @@ class CInventory : public IComponent
 		CInventory();
 
 		std::unordered_map<std::string, int> items;
+		std::vector<std::string> hotbarSlots;
 };

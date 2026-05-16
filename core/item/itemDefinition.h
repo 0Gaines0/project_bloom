@@ -17,10 +17,11 @@ class ItemDefinition
 		std::string m_displayName;
 		ItemType m_type;
 		int m_maxStack;
+		std::string m_spriteKey;
 		int m_tilesetIndex;
 
 	public:
-		ItemDefinition(const int id, const std::string& name, const std::string& displayName, ItemType type, int maxStack, int tilesetIdx);
+		ItemDefinition(const int id, const std::string& name, const std::string& displayName, ItemType type, int maxStack, const std::string& spriteKey, int tilesetIdx);
 
 		const int id() const;
 		const std::string& name() const;
@@ -28,5 +29,6 @@ class ItemDefinition
 		int maxStack() const;
 		int tilesetIndex() const;
 		const std::string& displayName() const;
+		const std::string& spriteKey() const;
 
 };
