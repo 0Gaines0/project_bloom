@@ -38,4 +38,12 @@ void InputSystem::handleAction(const Action& action, std::shared_ptr<Entity> act
 	{
 		input.interactPressed = isPressed;
 	}
+	if (action.name() == actionConstants::SCROLL_WHEEL_UP_ACT)
+	{
+		input.hotbarNextPressed = isPressed;
+	}
+	if (action.name() == actionConstants::SCROLL_WHEEL_DOWN_ACT) 
+	{
+		input.hotbarLastPressed = isPressed;
+	}
 }

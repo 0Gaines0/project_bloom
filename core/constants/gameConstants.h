@@ -36,6 +36,11 @@ namespace itemConstants {
 	const std::string CARROT_SEED_ID = "0";
 }
 
+namespace hotbarConstants {
+	constexpr int TOTAL_SLOT_COUNT = 8;
+
+}
+
 namespace characterConstants
 {
 	constexpr float PLAYER_SCALE = 1.5f;
@@ -53,6 +58,9 @@ namespace actionConstants
 	const std::string MOVE_RIGHT_ACT = "MOVE_RIGHT";
 	const std::string SELECT_ACT = "SELECT_ACT";
 	const std::string INTERACTION_ACT = "INTERACTION_ACT";	
+
+	const std::string SCROLL_WHEEL_UP_ACT = "SCROLL_WHEEL_UP_ACT";
+	const std::string SCROLL_WHEEL_DOWN_ACT = "SCROLL_WHEEL_DOWN_ACT";
 }
 
 

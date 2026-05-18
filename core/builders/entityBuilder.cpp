@@ -40,6 +40,7 @@ void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 	e->addComponent<CInput>();
 	e->addComponent<CVelocity>();
 	e->addComponent<CInventory>();
+	e->addComponent<CEquippedItem>();
 }
 
 std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string animationName, const CTransform& transform, const AnimationMode mode)

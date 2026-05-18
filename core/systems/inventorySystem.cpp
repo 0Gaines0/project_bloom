@@ -7,14 +7,15 @@
 #include <string>
 #include "../constants/windowConstants.h"
 #include "SFML/Graphics/RectangleShape.hpp"
+#include "../constants/gameConstants.h"
 
 InventorySystem::InventorySystem()
 {
 }
 
-void InventorySystem::draw(sf::RenderWindow& win, CInventory& playerInventory, const ItemDefinitionRegistry& itemRegistry, Assets& assets)
+void InventorySystem::draw(sf::RenderWindow& win, const ItemDefinitionRegistry& itemRegistry, Assets& assets, CInventory& playerInventory, CEquippedItem& equippedItem)
 {
-	const int slotCount = 8;
+	const int slotCount = hotbarConstants::TOTAL_SLOT_COUNT;
 	const float slotSize = 32.f;
 	const float slotGap = 8.f;
 
@@ -31,27 +32,54 @@ void InventorySystem::draw(sf::RenderWindow& win, CInventory& playerInventory, c
 	slot.setOutlineThickness(1.f);
 
 	for (int i = 0; i < slotCount; i++)
+{
+	float x = startX + i * (slotSize + slotGap);
+	slot.setPosition(x, y);
+
+	if (i == equippedItem.selectedSlot)
 	{
-		float x = startX + i * (slotSize + slotGap);
-		slot.setPosition(x, y);
-		
-		win.draw(slot);
+		slot.setFillColor(sf::Color(95, 95, 95));
+		slot.setOutlineColor(sf::Color(230, 220, 180));
+		slot.setOutlineThickness(2.f);
+	}
+	else
+	{
+		slot.setFillColor(sf::Color(80, 80, 80));
+		slot.setOutlineColor(sf::Color(180, 180, 180));
+		slot.setOutlineThickness(1.f);
+	}
 
-		std::string itemId = playerInventory.hotbarSlots[i];
-		if (!itemId.empty() && playerInventory.items[itemId] > 0)
+	win.draw(slot);
+
+	if (i >= playerInventory.hotbarSlots.size())
+	{
+		continue;
+	}
+
+	std::string itemId = playerInventory.hotbarSlots[i];
+
+	if (!itemId.empty() && playerInventory.items[itemId] > 0)
+	{
+		const ItemDefinition* itemDef =
+			itemRegistry.definitionFromId(std::stoi(itemId));
+
+		if (itemDef)
 		{
-			const ItemDefinition* itemDef = itemRegistry.definitionFromId(std::stoi(itemId));
+			auto* texture = assets.getTexture(itemDef->spriteKey()).get();
 
-			if (itemDef)
-			{
-				auto* texture = assets.getTexture(itemDef->spriteKey()).get();
-				sf::Sprite icon;
-				icon.setTexture(*texture);
+			sf::Sprite icon;
+			icon.setTexture(*texture);
 
-				icon.setPosition(x,y);
-				win.draw(icon);
-				
-			}
+			auto bounds = icon.getLocalBounds();
+			icon.setOrigin(bounds.width / 2.f, bounds.height / 2.f);
+
+			icon.setPosition(
+				x + slotSize / 2.f,
+				y + slotSize / 2.f
+			);
+
+			win.draw(icon);
 		}
 	}
+}
 }

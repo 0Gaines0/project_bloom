@@ -17,6 +17,7 @@
 #include "../systems/interactionSystem.h"
 #include "../item/itemData.h"
 #include "../systems/inventorySystem.h"
+#include "../systems/hotbarSystem.h"
 
 class GameScene : public Scene
 {
@@ -44,6 +45,7 @@ class GameScene : public Scene
 		SelectionSystem selectionSystem;
 		InteractionSystem interactionSystem;
 		InventorySystem inventorySystem;
+		HotbarSystem hotbarSystem;
 
 		void startAction(Action& action);
 		void endAction(Action& action);

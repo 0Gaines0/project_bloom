@@ -9,4 +9,7 @@ CInput::CInput()
 	this->running = false;
 	this->selectedPressed = false;
 	this->interactPressed = false;
+	this->hotbarNextPressed = false;
+	this->hotbarLastPressed = false;
+	this->hotbarDirectSystem = -1;
 }

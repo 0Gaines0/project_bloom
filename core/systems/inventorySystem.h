@@ -3,6 +3,7 @@
 #include "SFML/Graphics/RenderWindow.hpp"
 #include "../item/itemDefinitionRegistry.h"
 #include "../resources/assets.h"
+#include "../components/cEquippedItem.h"
 
 class InventorySystem
 {
@@ -10,6 +11,6 @@ class InventorySystem
 	public:
 		InventorySystem();
 
-		void draw(sf::RenderWindow& win, CInventory& playerInventory, const ItemDefinitionRegistry& itemRegistry, Assets& asset);
+		void draw(sf::RenderWindow& win, const ItemDefinitionRegistry& itemRegistry, Assets& assets, CInventory& inventory, CEquippedItem& equippedItem);
 
 };

@@ -1,6 +1,7 @@
 #include "gameScene.h"
 #include "scene.h"
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Window/Event.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <iostream>
@@ -39,6 +40,7 @@ void GameScene::update(float deltaTime)
 	this->entityManager().update();
 	this->mouseSystem.update(this->engine()->window(), this->m_cameraView, this->mouse);
 	this->playerControlSystem.update(this->player);
+	this->hotbarSystem.update(this->player->getComponent<CInput>(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
 	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player);
 	this->movementSystem.update(this->entityManager(), deltaTime);
@@ -60,7 +62,7 @@ void GameScene::render()
 
 	window.setView(window.getDefaultView());
 
-	inventorySystem.draw(window, this->player->getComponent<CInventory>(), this->m_itemData.items(), this->engine()->getAssets());
+	inventorySystem.draw(window, this->m_itemData.items(), this->engine()->getAssets(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
 
 	window.display();
 }
@@ -75,9 +77,10 @@ void GameScene::configureActions()
 	this->registerAction(sf::Keyboard::S, actionConstants::MOVE_DOWN_ACT);
 	this->registerAction(sf::Keyboard::D, actionConstants::MOVE_RIGHT_ACT);
 	this->registerAction(sf::Keyboard::A, actionConstants::MOVE_LEFT_ACT);
-	this->registerAction(sf::Mouse::Button::Left + engineConstants::MOUSE_EVENT_OFFSET, actionConstants::SELECT_ACT);
 	this->registerAction(sf::Keyboard::E, actionConstants::INTERACTION_ACT);
 
+
+	this->registerAction(sf::Mouse::Button::Left + engineConstants::MOUSE_EVENT_OFFSET, actionConstants::SELECT_ACT);
 }
 
 void GameScene::sDoAction(Action& action)

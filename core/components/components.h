@@ -9,3 +9,4 @@
 #include "cAnimationStates.h"
 #include "cInventory.h"
 #include "cPickup.h"
+#include "cEquippedItem.h"

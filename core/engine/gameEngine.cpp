@@ -85,6 +85,25 @@ void GameEngine::sUserInput()
 	sf::Event event;
 	while (this->m_window.pollEvent(event))
 	{
+
+		if (event.type == sf::Event::MouseWheelScrolled)
+		{
+			if (event.mouseWheelScroll.delta > 0)
+			{
+				this->currentScene()->doAction(
+					Action(actionConstants::SCROLL_WHEEL_UP_ACT, actionConstants::START_ACT)
+				);
+			}
+			else if (event.mouseWheelScroll.delta < 0)
+			{
+				this->currentScene()->doAction(
+					Action(actionConstants::SCROLL_WHEEL_DOWN_ACT, actionConstants::START_ACT)
+				);
+			}
+
+			continue;
+		}
+
 	if (
 	event.type == sf::Event::KeyPressed ||
 	event.type == sf::Event::KeyReleased ||

@@ -13,6 +13,10 @@ class CInput : public IComponent
 		bool selectedPressed;
 		bool interactPressed;
 
+		bool hotbarNextPressed;
+		bool hotbarLastPressed;
+		int hotbarDirectSystem;
+
 
 		CInput();
 
