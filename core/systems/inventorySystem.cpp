@@ -44,7 +44,6 @@ void InventorySystem::draw(sf::RenderWindow& win, CInventory& playerInventory, c
 
 			if (itemDef)
 			{
-				std::cout << "TEST" << std::endl;
 				auto* texture = assets.getTexture(itemDef->spriteKey()).get();
 				sf::Sprite icon;
 				icon.setTexture(*texture);

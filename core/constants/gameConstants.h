@@ -33,7 +33,7 @@ namespace plantConstants {
 }
 
 namespace itemConstants {
-	const std::string CARROT_SEED_ID = "1";
+	const std::string CARROT_SEED_ID = "0";
 }
 
 namespace characterConstants
