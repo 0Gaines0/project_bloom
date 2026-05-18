@@ -18,6 +18,7 @@
 #include "../item/itemData.h"
 #include "../systems/inventorySystem.h"
 #include "../systems/hotbarSystem.h"
+#include "../systems/heldItemSystem.h"
 
 class GameScene : public Scene
 {
@@ -46,6 +47,7 @@ class GameScene : public Scene
 		InteractionSystem interactionSystem;
 		InventorySystem inventorySystem;
 		HotbarSystem hotbarSystem;
+		HeldItemSystem heldItemSystem;
 
 		void startAction(Action& action);
 		void endAction(Action& action);

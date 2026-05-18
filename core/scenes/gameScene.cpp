@@ -59,6 +59,7 @@ void GameScene::render()
 	this->worldRenderer.draw(window, this->engine()->getAssets());
 	this->shadowSystem.draw(window, this->entityManager(), this->engine()->getAssets());
 	this->animationSystem.draw(window, this->entityManager());
+	this->heldItemSystem.draw(window, this->m_itemData.items(), this->engine()->getAssets(), this->player);
 
 	window.setView(window.getDefaultView());
 
