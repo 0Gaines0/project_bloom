@@ -69,6 +69,7 @@ const std::string PLAYER_ENTITY_TYPE = "PLAYER";
 const std::string MOUSE_ENTITY_TYPE = "MOUSE";
 const std::string PLANT_ENTITY_TYPE = "PLANT";
 const std::string SEED_ENTITY_TYPE = "SEED";
+const std::string CROP_ENTITY_TYPE = "CROP";
 }
 
 namespace sceneConstants {

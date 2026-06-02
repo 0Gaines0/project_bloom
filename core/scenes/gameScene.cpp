@@ -25,7 +25,7 @@ void GameScene::init()
 	this->entityBuilder().buildPlayer(this->player);
 	this->cameraSystem.init(this->m_cameraView);
 	this->mouseSystem.init(this->entityManager(), this->entityBuilder(), this->mouse);
-	this->m_itemData.load();
+	this->m_gameData.load();
 	this->configureActions();
 
 	this->tempSeed = this->entityManager().addEntity(entityTypeConstants::SEED_ENTITY_TYPE);
@@ -42,7 +42,7 @@ void GameScene::update(float deltaTime)
 	this->playerControlSystem.update(this->player);
 	this->hotbarSystem.update(this->player->getComponent<CInput>(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
-	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player);
+	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder());
 	this->movementSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->cameraSystem.update(this->m_cameraView, this->player);
@@ -59,11 +59,11 @@ void GameScene::render()
 	this->worldRenderer.draw(window, this->engine()->getAssets());
 	this->shadowSystem.draw(window, this->entityManager(), this->engine()->getAssets());
 	this->animationSystem.draw(window, this->entityManager());
-	this->heldItemSystem.draw(window, this->m_itemData.items(), this->engine()->getAssets(), this->player);
+	this->heldItemSystem.draw(window, this->m_gameData.items(), this->engine()->getAssets(), this->player);
 
 	window.setView(window.getDefaultView());
 
-	inventorySystem.draw(window, this->m_itemData.items(), this->engine()->getAssets(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
+	inventorySystem.draw(window, this->m_gameData.items(), this->engine()->getAssets(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
 
 	window.display();
 }

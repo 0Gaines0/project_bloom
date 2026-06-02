@@ -1,6 +1,7 @@
 #include "itemDefinition.h"
+#include <string>
 
-ItemDefinition::ItemDefinition(const int id, const std::string& name, const std::string& displayName,ItemType type, int maxStack, const std::string& spriteKey, int tilesetIdx)
+ItemDefinition::ItemDefinition(const int id, const std::string& name, const std::string& displayName,ItemType type, int maxStack, const std::string& spriteKey, const std::string& plantId,  int tilesetIdx)
 {
 	this->m_id = id;
 	this->m_name = name;
@@ -9,6 +10,7 @@ ItemDefinition::ItemDefinition(const int id, const std::string& name, const std:
 	this->m_maxStack = maxStack;
 	this->m_spriteKey = spriteKey;
 	this->m_tilesetIndex = tilesetIdx;
+	this->m_plantId = plantId;
 }
 
 const int ItemDefinition::id() const
@@ -44,4 +46,10 @@ const std::string& ItemDefinition::displayName() const
 const std::string& ItemDefinition::spriteKey() const
 {
 	return this->m_spriteKey;
+}
+
+
+const std::string& ItemDefinition::plantId() const
+{
+	return this->m_plantId;
 }

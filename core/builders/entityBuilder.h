@@ -5,6 +5,8 @@
 #include "../resources/assets.h"
 #include "../components/cTransform.h"
 #include "../world/world.h"
+#include "../item/itemDefinitionRegistry.h"
+#include "../item/plantDefinitionRegistry.h"
 
 class EntityBuilder
 {
@@ -22,4 +24,5 @@ class EntityBuilder
 
 		void buildSeed(std::shared_ptr<Entity> e, const std::string& seedType);
 
+		void buildCrop(const Vector2& position, const std::string& cropId, std::shared_ptr<Entity> e, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry);
 };

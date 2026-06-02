@@ -15,7 +15,7 @@
 #include "SFML/Graphics/View.hpp"
 #include "../systems/mouseSystem.h"
 #include "../systems/interactionSystem.h"
-#include "../item/itemData.h"
+#include "../item/gameData.h"
 #include "../systems/inventorySystem.h"
 #include "../systems/hotbarSystem.h"
 #include "../systems/heldItemSystem.h"
@@ -31,7 +31,7 @@ class GameScene : public Scene
 		std::shared_ptr<Entity> tempSeed;
 		
 		World m_world;
-		ItemData m_itemData;
+		GameData m_gameData;
 
 		std::string startChunkPath;
 		WorldRenderer worldRenderer;

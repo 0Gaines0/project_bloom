@@ -5,6 +5,9 @@
 #include "../world/world.h"
 #include "../managers/entityManager.h"
 #include <memory>
+#include "../item/itemDefinitionRegistry.h"
+#include "../item/plantDefinitionRegistry.h"
+#include "../builders/entityBuilder.h"
 
 
 class InteractionSystem
@@ -13,9 +16,11 @@ class InteractionSystem
 		bool tryTill(const Vector2& selectedTile, World& world);
 		bool tryPickUp(const Vector2& selectedTile, EntityManager& manager, std::shared_ptr<Entity> actor);
 
+		bool tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry, EntityBuilder& builder,  EntityManager& manager);
+
 		void resetInteract(CInput& input);
 	public:
 		InteractionSystem();
 
-		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor);
+		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder);
 };

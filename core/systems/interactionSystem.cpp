@@ -1,28 +1,36 @@
 #include "interactionSystem.h"
 #include <iostream>
 #include <memory>
+#include <string>
 #include "../components/cPickup.h"
 #include "../components/cTransform.h"
 #include "../util/util.h"
 #include "../components/cInventory.h"
+#include "../components/cEquippedItem.h"
 
 InteractionSystem::InteractionSystem()
 {}
 
-void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor)
+void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder)
 {
 	if (!input.interactPressed)
 	{
 		return;
 	}
 
-	if (tryPickUp(selectedTile, manager, actor))
+	if (this->tryPickUp(selectedTile, manager, actor))
 	{
 		this->resetInteract(input);
 		return;
 	}
 
-	if (tryTill(selectedTile, world))
+	if (this->tryTill(selectedTile, world))
+	{
+		this->resetInteract(input);
+		return;
+	}
+
+	if (this->tryPlant(selectedTile, world, actor, itemRegistry, plantRegistry, builder, manager))
 	{
 		this->resetInteract(input);
 		return;
@@ -81,6 +89,71 @@ bool InteractionSystem::tryPickUp(const Vector2& selectedTile, EntityManager& ma
 	}
 
 	return false;
+}
+
+
+bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, EntityManager& manager)
+{
+	auto* tile = world.tileAt(selectedTile);
+	if (!tile)
+	{
+		return false;
+	}
+	if (!tile->tilled() || tile->occupied())
+	{
+		return false;
+	}
+
+	CInventory& cInventory = actor->getComponent<CInventory>();
+	CEquippedItem& equipped = actor->getComponent<CEquippedItem>();
+
+	if (equipped.itemId.empty())
+	{
+		return false;
+	}
+
+	if (cInventory.items[equipped.itemId] <= 0)
+	{
+		return false;
+	}
+
+	const ItemDefinition* itemDef =
+	itemRegistry.definitionFromId(
+		std::stoi(equipped.itemId)
+	);
+
+	if (!itemDef || itemDef->type() != ItemType::Seed)
+	{
+		std::cout << "TEST" << std::endl;
+		return false;
+	}
+
+
+	const PlantDefinition* plantDef =
+	plantRegistry.definitionFromId(
+			itemDef->plantId()
+	);
+
+	if (!plantDef)
+	{
+		return false;
+	}
+
+	std::shared_ptr<Entity> crop = manager.addEntity(entityTypeConstants::CROP_ENTITY_TYPE);
+	builder.buildCrop(selectedTile, itemDef->plantId(), crop, itemRegistry, plantRegistry);
+
+		if (!crop)
+	{
+		return false;
+	}
+
+	cInventory.items[equipped.itemId]--;
+
+	tile->setOccupied(true);
+	tile->setOccupyingEntityId(crop->id());
+
+	return true;
+
 }
 
 

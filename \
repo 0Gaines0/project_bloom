@@ -1,0 +1,11 @@
+{
+	"0" : {
+		"name": "carrot_seed",
+		"display_name": "Carrot Seed",
+		"type": "seed",
+		"maxStack": 16,
+		"tilesetIndex": 0,
+		"spriteKey": "CARROT_SEED"
+	}
+
+}

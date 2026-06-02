@@ -5,7 +5,8 @@
 		"type": "seed",
 		"maxStack": 16,
 		"tilesetIndex": 0,
-		"spriteKey": "CARROT_SEED"
+		"spriteKey": "CARROT_SEED",
+		"plantId": "carrot"
 	}
 
 }

@@ -3,6 +3,7 @@
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/System/Vector2.hpp>
 #include <memory>
+#include <string>
 #include "../components/components.h"
 #include "../constants/gameConstants.h"
 #include "../util/util.h"
@@ -84,4 +85,39 @@ void EntityBuilder::buildSeed(std::shared_ptr<Entity> e, const std::string& seed
 	e->getComponent<CState>().state = seedType;
 
 	e->addComponent<CPickup>(itemConstants::CARROT_SEED_ID,1);
+}
+
+
+void EntityBuilder::buildCrop(const Vector2& position, const std::string& cropId, std::shared_ptr<Entity> e, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry)
+{
+	const PlantDefinition* plantDef =
+		plantRegistry.definitionFromId(cropId);
+
+	if (!plantDef)
+	{
+		return;
+	}
+
+	Vector2 pos = util::tileToWorldCenter(position);
+	Vector2 velocity(0, 0);
+	Vector2 scale(1, 1);
+	float angle = 0.f;
+
+	e->addComponent<CTransform>(position, velocity, scale, angle);
+
+	auto animation = this->configureAnimation(
+		plantDef->animationKey(),
+		e->getComponent<CTransform>(),
+		AnimationMode::MANUAL
+	);
+
+	e->addComponent<CAnimation>(*animation, animation->repeat());
+	e->getComponent<CAnimation>().animation.setFrame(0);
+
+	e->addComponent<CCropGrowth>(
+		cropId,
+		plantDef->finalStage(),
+		plantDef->timePerStage()
+	);
+
 }
