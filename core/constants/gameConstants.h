@@ -30,6 +30,8 @@ namespace textureConstants {
 namespace plantConstants {
 	const std::string CARROT = "CARROT";
 
+	constexpr float Y_COORD_DRAW_OFFSET = -10;
+
 }
 
 namespace itemConstants {

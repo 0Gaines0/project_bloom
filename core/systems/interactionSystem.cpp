@@ -124,7 +124,6 @@ bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std:
 
 	if (!itemDef || itemDef->type() != ItemType::Seed)
 	{
-		std::cout << "TEST" << std::endl;
 		return false;
 	}
 
@@ -142,7 +141,7 @@ bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std:
 	std::shared_ptr<Entity> crop = manager.addEntity(entityTypeConstants::CROP_ENTITY_TYPE);
 	builder.buildCrop(selectedTile, itemDef->plantId(), crop, itemRegistry, plantRegistry);
 
-		if (!crop)
+	if (!crop)
 	{
 		return false;
 	}

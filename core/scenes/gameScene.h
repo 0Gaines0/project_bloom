@@ -19,6 +19,7 @@
 #include "../systems/inventorySystem.h"
 #include "../systems/hotbarSystem.h"
 #include "../systems/heldItemSystem.h"
+#include "../systems/plantGrowthSystem.h"
 
 class GameScene : public Scene
 {
@@ -48,6 +49,7 @@ class GameScene : public Scene
 		InventorySystem inventorySystem;
 		HotbarSystem hotbarSystem;
 		HeldItemSystem heldItemSystem;
+		PlantGrowthSystem plantGrowthSystem;
 
 		void startAction(Action& action);
 		void endAction(Action& action);

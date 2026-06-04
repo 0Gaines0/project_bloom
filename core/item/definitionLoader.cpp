@@ -120,7 +120,7 @@ void DefinitionLoader::loadPlantDefinitions(PlantDefinitionRegistry& plantDefini
 			plantDefinitionRegistry.registerPlantDefinition(
 				currentPlant
 			);
-}
+	}
 }
 
 

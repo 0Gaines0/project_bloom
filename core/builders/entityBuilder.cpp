@@ -2,6 +2,7 @@
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/System/Vector2.hpp>
+#include <iostream>
 #include <memory>
 #include <string>
 #include "../components/components.h"
@@ -84,7 +85,7 @@ void EntityBuilder::buildSeed(std::shared_ptr<Entity> e, const std::string& seed
 	e->addComponent<CState>();
 	e->getComponent<CState>().state = seedType;
 
-	e->addComponent<CPickup>(itemConstants::CARROT_SEED_ID,1);
+	e->addComponent<CPickup>(itemConstants::CARROT_SEED_ID,9);
 }
 
 
@@ -99,11 +100,12 @@ void EntityBuilder::buildCrop(const Vector2& position, const std::string& cropId
 	}
 
 	Vector2 pos = util::tileToWorldCenter(position);
+	pos.y += plantConstants::Y_COORD_DRAW_OFFSET; 
 	Vector2 velocity(0, 0);
 	Vector2 scale(1, 1);
 	float angle = 0.f;
 
-	e->addComponent<CTransform>(position, velocity, scale, angle);
+	e->addComponent<CTransform>(pos, velocity, scale, angle);
 
 	auto animation = this->configureAnimation(
 		plantDef->animationKey(),
@@ -111,8 +113,12 @@ void EntityBuilder::buildCrop(const Vector2& position, const std::string& cropId
 		AnimationMode::MANUAL
 	);
 
+
 	e->addComponent<CAnimation>(*animation, animation->repeat());
 	e->getComponent<CAnimation>().animation.setFrame(0);
+
+	e->addComponent<CState>();
+	e->getComponent<CState>().state = plantDef->animationKey();
 
 	e->addComponent<CCropGrowth>(
 		cropId,

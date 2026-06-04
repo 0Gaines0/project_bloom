@@ -1,6 +1,8 @@
 #include "plantDefinitionRegistry.h"
 #include "plantDefinition.h"
 #include <string>
+#include "iostream"
+
 
 PlantDefinitionRegistry::PlantDefinitionRegistry()
 {}
@@ -11,9 +13,9 @@ void PlantDefinitionRegistry::registerPlantDefinition(const PlantDefinition& def
 }
 
 
-const PlantDefinition* PlantDefinitionRegistry::definitionFromId(const std::string& itemId) const
+const PlantDefinition* PlantDefinitionRegistry::definitionFromId(const std::string& plantId) const
 {
-	auto it = this->m_plantDefinitions.find(itemId);
+	auto it = this->m_plantDefinitions.find(plantId);
 	if (it == this->m_plantDefinitions.end())
 	{
 		return nullptr;

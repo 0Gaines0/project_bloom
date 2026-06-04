@@ -44,6 +44,7 @@ void GameScene::update(float deltaTime)
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
 	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder());
 	this->movementSystem.update(this->entityManager(), deltaTime);
+	this->plantGrowthSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->cameraSystem.update(this->m_cameraView, this->player);
 	this->render();
