@@ -34,6 +34,10 @@ void Assets::loadAllTextures()
 		{
 			this->addAnimation(splitVec[1], Animation(splitVec[1], this->getTexture(splitVec[1]), std::stoi(splitVec[2]), std::stoi(splitVec[3]), std::stoi(splitVec[4])));
 		}
+		else if (this->contains(line, "FONT"))
+		{
+			this->addFont(splitVec[1], splitVec[2]);
+		}
 		else 
 		{
 		}
@@ -103,3 +107,31 @@ std::shared_ptr<Animation> Assets::getAnimation(const std::string& name)
 }
 
 
+void Assets::addFont(const std::string& name, const std::string& subPath)
+{
+	auto font = std::make_shared<sf::Font>();
+
+	if (!font->loadFromFile(this->basePath + subPath))
+	{
+		std::cout << "ERROR: Could not load font: " << name << std::endl;
+	}
+
+	std::string upperName = name;
+	std::transform(upperName.begin(), upperName.end(), upperName.begin(), ::toupper);
+
+	this->fonts.insert({upperName, font});
+}
+
+
+std::shared_ptr<sf::Font> Assets::getFont(const std::string& name)
+{
+	auto it = this->fonts.find(name);
+
+	if (it == this->fonts.end())
+	{
+		std::cout << "FONT NOT FOUND: " << name << std::endl;
+		return nullptr;
+	}
+	
+	return it->second;
+}

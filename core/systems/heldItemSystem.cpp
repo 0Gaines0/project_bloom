@@ -3,11 +3,19 @@
 #include <memory>
 #include "../components/cTransform.h"
 #include "../components/cEquippedItem.h"
+#include "../constants/gameConstants.h"
+#include "../components/cInventory.h"
+#include <SFML/Graphics/Text.hpp>
 
 HeldItemSystem::HeldItemSystem()
 {}
 
 void HeldItemSystem::draw(sf::RenderWindow& win, const ItemDefinitionRegistry& itemRegistry, Assets& assets, std::shared_ptr<Entity> player)
+{
+	this->drawHeldItem(win, itemRegistry, assets, player);
+}
+
+void HeldItemSystem::drawHeldItem(sf::RenderWindow& win, const ItemDefinitionRegistry& itemRegistry, Assets& assets, std::shared_ptr<Entity> player)
 {
 	auto& equipped = player->getComponent<CEquippedItem>();
 	auto& transform = player->getComponent<CTransform>();
@@ -40,3 +48,4 @@ void HeldItemSystem::draw(sf::RenderWindow& win, const ItemDefinitionRegistry& i
 
 	win.draw(itemSprite);
 }
+

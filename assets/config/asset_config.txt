@@ -12,3 +12,4 @@ TEXTURE CARROT_SEED plants/carrot_seed.png
 ANIMATION CARROT_SEED 1 1 1
 TEXTURE CARROT_CROP plants/carrot_crop.png
 ANIMATION CARROT_CROP 1 1 1
+FONT HOTBAR_UI_FONT fonts/pixel_operator.ttf

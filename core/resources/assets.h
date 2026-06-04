@@ -8,12 +8,15 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <SFML/Graphics/Font.hpp>
+
 class Assets
 {
 
 	private:
 		std::map<std::string, std::shared_ptr<sf::Texture>> textures;
 		std::map<std::string, std::shared_ptr<Animation>> animations;
+		std::map<std::string, std::shared_ptr<sf::Font>> fonts;
 		std::string basePath;
 		
 		FileIO io;
@@ -34,6 +37,11 @@ class Assets
 
 		std::map<std::string, std::shared_ptr<sf::Texture>> getTextures() const;
 		std::map<std::string, std::shared_ptr<Animation>> getAnimations() const;
+
+		void addFont(const std::string& name, const std::string& subPath);
+		std::shared_ptr<sf::Font> getFont(const std::string& name);
+
+
 
 
 

@@ -9,7 +9,8 @@
 class HeldItemSystem
 {
 	private:
-
+		void drawHeldItem(sf::RenderWindow& win, const ItemDefinitionRegistry& itemRegistry, Assets& assets, std::shared_ptr<Entity> player);
+		
 	public:
 		HeldItemSystem();
 

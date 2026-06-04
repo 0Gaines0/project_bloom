@@ -3,6 +3,7 @@
 #include "../components/cInput.h"
 #include "../components/cEquippedItem.h"
 #include "../components/cInventory.h"
+#include "../resources/assets.h"
 
 class HotbarSystem
 {

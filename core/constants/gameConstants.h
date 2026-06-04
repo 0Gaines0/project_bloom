@@ -13,10 +13,14 @@ namespace animationConstants
 	const std::string PLAYER_IDLE = "PLAYER_IDLE";
 	const std::string PLAYER_WALK = "PLAYER_WALK";
 	const std::string MOUSE_HOVER = "MOUSE_HOVER";
-
 	const std::string CARROT_GROWTH = "CARROT_GROWTH";
 	const std::string CARROT_SEED = "CARROT_SEED";
 	const std::string CARROT_CROP = "CARROT_CROP";
+}
+
+namespace fontContants
+{
+	const std::string HOTBAR_UI_FONT = "HOTBAR_UI_FONT";
 }
 
 namespace textureConstants {
@@ -51,7 +55,6 @@ namespace actionConstants
 	const std::string CLOSE_GAME_ACT = "CLOSE_GAME";
 	const std::string START_ACT = "START";
 	const std::string END_ACT = "END";
-
 	const std::string MOVE_UP_ACT = "MOVE_UP";
 	const std::string MOVE_DOWN_ACT = "MOVE_DOWN";
 	const std::string MOVE_LEFT_ACT = "MOVE_LEFT";
