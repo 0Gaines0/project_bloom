@@ -18,6 +18,8 @@ class InteractionSystem
 
 		bool tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry, EntityBuilder& builder,  EntityManager& manager);
 
+		bool tryHarvest(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, EntityManager& manager, const PlantDefinitionRegistry& plantRegistry);
+
 		void resetInteract(CInput& input);
 	public:
 		InteractionSystem();

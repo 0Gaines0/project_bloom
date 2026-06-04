@@ -16,15 +16,13 @@ namespace animationConstants
 
 	const std::string CARROT_GROWTH = "CARROT_GROWTH";
 	const std::string CARROT_SEED = "CARROT_SEED";
+	const std::string CARROT_CROP = "CARROT_CROP";
 }
 
 namespace textureConstants {
 	const std::string PLAYER_SHADOW = "PLAYER_SHADOW";
 	constexpr int PLAYER_SHADOW_OFFSET_X = -24;
 	constexpr float PLAYER_SHADOW_ALPHA = .65;
-
-
-
 }
 
 namespace plantConstants {

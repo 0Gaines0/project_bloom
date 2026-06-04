@@ -7,6 +7,7 @@
 #include "../util/util.h"
 #include "../components/cInventory.h"
 #include "../components/cEquippedItem.h"
+#include "../components/cCropGrowth.h"
 
 InteractionSystem::InteractionSystem()
 {}
@@ -31,6 +32,12 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 	}
 
 	if (this->tryPlant(selectedTile, world, actor, itemRegistry, plantRegistry, builder, manager))
+	{
+		this->resetInteract(input);
+		return;
+	}
+
+	if (this->tryHarvest(selectedTile, world, actor, manager, plantRegistry))
 	{
 		this->resetInteract(input);
 		return;
@@ -162,6 +169,65 @@ bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std:
 
 	return true;
 
+}
+
+bool InteractionSystem::tryHarvest(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, EntityManager& manager, const PlantDefinitionRegistry& plantRegistry)
+{
+	auto* tile = world.tileAt(selectedTile);
+	if (!tile || !tile->occupied())
+	{
+		return false;
+	}
+
+	auto crop = manager.getEntityById(tile->getOccupyingEntityId());
+	if (!crop || !crop->hasComponent<CCropGrowth>())
+	{
+		return false;
+	}
+
+	CCropGrowth& growth = crop->getComponent<CCropGrowth>();
+	if (!growth.readyToHarvest)
+	{
+		return false;
+	}
+
+	const PlantDefinition* plantDef = plantRegistry.definitionFromId(growth.cropId);
+	if (!plantDef)
+	{
+		return false;
+	}
+	
+	CInventory& inventory = actor->getComponent<CInventory>();
+
+	const std::string harvestedItemId = plantDef->harvestItemId();
+
+	inventory.items[harvestedItemId] += plantDef->harvestAmount();
+
+			bool alreadyInHotbar =
+			std::find(
+				inventory.hotbarSlots.begin(),
+				inventory.hotbarSlots.end(),
+				harvestedItemId
+			) != inventory.hotbarSlots.end();
+
+			if (!alreadyInHotbar)
+			{
+				for (std::string& slot : inventory.hotbarSlots)
+				{
+					if (slot.empty())
+					{
+						slot = harvestedItemId;
+						break;
+					}
+				}
+			}
+			
+			crop->deactivate();
+
+			tile->setOccupied(false);
+			tile->setOccupyingEntityId(-1);
+
+			return true;
 }
 
 

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <map>
 #include <memory>
 #include <vector>
@@ -30,6 +31,7 @@ class EntityManager
 		std::shared_ptr<Entity> addEntity(const std::string& type);
 		const EntityVec & getEntities();
 		const EntityVec & getEntities(const std::string& type);
+		std::shared_ptr<Entity> getEntityById(size_t id);
 
 		void removeDeadEntities(EntityVec& vec);
 

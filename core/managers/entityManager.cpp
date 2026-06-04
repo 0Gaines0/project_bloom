@@ -38,6 +38,18 @@ const EntityVec & EntityManager::getEntities(const std::string& type)
 	return this->m_entityMap[type];
 }
 
+std::shared_ptr<Entity> EntityManager::getEntityById(size_t id)
+{
+	for (auto& e : this->m_entities)
+	{
+		if (e->id() == id)
+		{
+			return e;
+		}
+	}
+	return nullptr;
+}
+
 std::shared_ptr<Entity> EntityManager::addEntity(const std::string& type)
 {
 	auto e = std::shared_ptr<Entity>(new Entity(this->m_totalEntities, type));

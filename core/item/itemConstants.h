@@ -26,9 +26,12 @@ namespace itemDefinitionKeyConstants
 
 namespace itemNameConstants
 {
-	const std::string CARROT_SEED = "carrot_seed";
-
 	const std::string SEED_STR = "seed";
+	const std::string CROP_STR = "crop";
+
+
+	const std::string CARROT_SEED = "carrot_seed";
+	const std::string CARROT_CROP = "carrot_crop";
 }
 
 

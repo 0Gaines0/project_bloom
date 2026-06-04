@@ -7,6 +7,15 @@
 		"tilesetIndex": 0,
 		"spriteKey": "CARROT_SEED",
 		"plantId": "carrot"
+	},
+	"1" : {
+		"name": "carrot_crop",
+		"display_name": "Carrot Crop",
+		"type": "crop",
+		"maxStack": 32,
+		"tilesetIndex": 1,
+		"spriteKey": "CARROT_CROP",
+		"plantId": ""
 	}
 
 }

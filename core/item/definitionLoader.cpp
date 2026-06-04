@@ -12,7 +12,8 @@
 DefinitionLoader::DefinitionLoader()
 {
 	this->itemTypeMap = {
-		{ itemNameConstants::SEED_STR, ItemType::Seed}
+		{ itemNameConstants::SEED_STR, ItemType::Seed},
+		{ itemNameConstants::CROP_STR, ItemType::Crop }
 	};
 }
 

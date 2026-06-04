@@ -2,7 +2,7 @@
   "carrot": {
     "displayName": "Carrot",
     "animationKey": "CARROT_GROWTH",
-    "harvestItemId": "carrot",
+    "harvestItemId": "1",
     "growthTier": 1,
     "timePerStage": 10.0,
     "finalStage": 3,
