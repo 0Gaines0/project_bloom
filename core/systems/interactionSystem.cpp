@@ -114,6 +114,8 @@ bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std:
 
 	if (cInventory.items[equipped.itemId] <= 0)
 	{
+		cInventory.items.erase(equipped.itemId);
+		equipped.itemId.erase();
 		return false;
 	}
 
@@ -150,6 +152,13 @@ bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std:
 
 	tile->setOccupied(true);
 	tile->setOccupyingEntityId(crop->id());
+
+	if (cInventory.items[equipped.itemId] <= 0)
+	{
+		cInventory.items.erase(equipped.itemId);
+		equipped.itemId.erase();
+		cInventory.hotbarSlots[equipped.selectedSlot].erase();
+	}
 
 	return true;
 

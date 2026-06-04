@@ -2,6 +2,8 @@
 #include "../components/components.h"
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <iostream>
+#include <memory>
+#include "../constants/gameConstants.h"
 
 AnimationSystem::AnimationSystem()
 {
@@ -29,8 +31,19 @@ void AnimationSystem::update(EntityManager& entityManager, Assets& assets, float
 
 void AnimationSystem::draw(sf::RenderWindow& win, EntityManager& entityManager)
 {
+	std::shared_ptr<Entity> tempPlayer;
 	for (auto& e : entityManager.getEntitiesOfType<CAnimation>())
 	{
+		if (e->type() == entityTypeConstants::PLAYER_ENTITY_TYPE)
+		{
+			tempPlayer = e;
+			continue;
+		}
 		win.draw(e->getComponent<CAnimation>().animation.sprite());
+	}
+
+	if (tempPlayer)
+	{
+		win.draw(tempPlayer->getComponent<CAnimation>().animation.sprite());
 	}
 }
