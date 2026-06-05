@@ -6,6 +6,6 @@
     "growthTier": 1,
     "timePerStage": 10.0,
     "finalStage": 3,
-    "harvestAmount": 1
+    "harvestAmount": 3
   }
 }

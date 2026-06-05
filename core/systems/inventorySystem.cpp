@@ -113,7 +113,7 @@ void InventorySystem::draw(sf::RenderWindow& win, const ItemDefinitionRegistry& 
 					countText.setOutlineThickness(1.f);
 
 					countText.setPosition(
-						x + slotSize - 10.f,
+						x + 1.f,
 						y - 2.f
 					);	
 
