@@ -43,6 +43,7 @@ void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 	e->addComponent<CVelocity>();
 	e->addComponent<CInventory>();
 	e->addComponent<CEquippedItem>();
+	e->addComponent<CInteractionAnimation>();
 }
 
 std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string animationName, const CTransform& transform, const AnimationMode mode)
@@ -125,5 +126,30 @@ void EntityBuilder::buildCrop(const Vector2& position, const std::string& cropId
 		plantDef->finalStage(),
 		plantDef->timePerStage()
 	);
+
+}
+
+
+void EntityBuilder::buildTool(const Vector2& tilePosition, const std::string& itemId, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemReg)
+{
+	const ItemDefinition* toolItemDef = itemReg.definitionFromId(std::stoi(itemId));
+	if (!toolItemDef)
+	{
+		return;
+	}
+
+	auto pos = util::tileToWorldCenter(tilePosition);
+	auto velocity = Vector2(0,0);
+	auto scale = Vector2(1,1);
+	float angle = 0;
+	actor->addComponent<CTransform>(pos, velocity, scale, angle);
+
+	auto animation = this->configureAnimation(toolItemDef->spriteKey(), actor->getComponent<CTransform>(), AnimationMode::LOOPING);
+	actor->addComponent<CAnimation>(*animation, animation->repeat());
+	actor->addComponent<CState>();
+	actor->getComponent<CState>().state = toolItemDef->spriteKey();
+
+	actor->addComponent<CPickup>(std::to_string(toolItemDef->id()),1);
+
 
 }

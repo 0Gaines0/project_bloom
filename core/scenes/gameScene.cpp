@@ -28,8 +28,8 @@ void GameScene::init()
 	this->m_gameData.load();
 	this->configureActions();
 
-	this->tempSeed = this->entityManager().addEntity(entityTypeConstants::SEED_ENTITY_TYPE);
-	this->entityBuilder().buildSeed(this->tempSeed, animationConstants::CARROT_SEED);
+	this->tempTool = this->entityManager().addEntity(entityTypeConstants::TOOL_ENTITY_TYPE);
+	this->entityBuilder().buildTool(Vector2(17,17), itemConstants::HOE_TOOL_ID, this->tempTool, this->m_gameData.items());
 
 }
 
@@ -42,7 +42,7 @@ void GameScene::update(float deltaTime)
 	this->playerControlSystem.update(this->player);
 	this->hotbarSystem.update(this->player->getComponent<CInput>(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
-	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder());
+	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder(), deltaTime);
 	this->movementSystem.update(this->entityManager(), deltaTime);
 	this->plantGrowthSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);

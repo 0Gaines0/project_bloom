@@ -6,10 +6,12 @@ TEXTURE PLAYER_WALK player/player_walk.png
 ANIMATION PLAYER_WALK 3 6 1
 TEXTURE MOUSE_HOVER mouse/mouse_hover.png
 ANIMATION MOUSE_HOVER 4 4 1
-TEXTURE CARROT_GROWTH plants/carrot_growth.png
+TEXTURE CARROT_GROWTH items/carrot_growth.png
 ANIMATION CARROT_GROWTH 5 1 1
-TEXTURE CARROT_SEED plants/carrot_seed.png
+TEXTURE CARROT_SEED items/carrot_seed.png
 ANIMATION CARROT_SEED 1 1 1
-TEXTURE CARROT_CROP plants/carrot_crop.png
+TEXTURE CARROT_CROP items/carrot_crop.png
 ANIMATION CARROT_CROP 1 1 1
 FONT HOTBAR_UI_FONT fonts/pixel_operator.ttf
+TEXTURE HOE_TOOL items/hoe_tool.png
+ANIMATION HOE_TOOL 1 1 1

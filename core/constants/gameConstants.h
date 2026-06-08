@@ -3,6 +3,10 @@
 #include <string>
 #include <vector>
 
+namespace interactionConstants {
+	constexpr float TILLING_DURATION = .1;
+}
+
 namespace movementConstants
 {
 	constexpr float PLAYER_MOVE_SPEED = 140.0f;
@@ -16,6 +20,7 @@ namespace animationConstants
 	const std::string CARROT_GROWTH = "CARROT_GROWTH";
 	const std::string CARROT_SEED = "CARROT_SEED";
 	const std::string CARROT_CROP = "CARROT_CROP";
+	const std::string HOE_TOOL = "HOE_TOOL";
 }
 
 namespace fontContants
@@ -31,13 +36,13 @@ namespace textureConstants {
 
 namespace plantConstants {
 	const std::string CARROT = "CARROT";
-
 	constexpr float Y_COORD_DRAW_OFFSET = -10;
 
 }
 
 namespace itemConstants {
 	const std::string CARROT_SEED_ID = "0";
+	const std::string HOE_TOOL_ID = "2";
 }
 
 namespace hotbarConstants {
@@ -73,6 +78,7 @@ const std::string MOUSE_ENTITY_TYPE = "MOUSE";
 const std::string PLANT_ENTITY_TYPE = "PLANT";
 const std::string SEED_ENTITY_TYPE = "SEED";
 const std::string CROP_ENTITY_TYPE = "CROP";
+const std::string TOOL_ENTITY_TYPE = "TOOL";
 }
 
 namespace sceneConstants {

@@ -6,6 +6,7 @@ enum class ItemType
 {
 	Seed,
 	Crop,
+	Tool,
 	None
 };
 

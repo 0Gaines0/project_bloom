@@ -11,3 +11,4 @@
 #include "cPickup.h"
 #include "cEquippedItem.h"
 #include "cCropGrowth.h"
+#include "cInteractionAnimation.h"

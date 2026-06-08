@@ -13,7 +13,7 @@
 class InteractionSystem
 {
 	private:
-		bool tryTill(const Vector2& selectedTile, World& world);
+		bool tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor);
 		bool tryPickUp(const Vector2& selectedTile, EntityManager& manager, std::shared_ptr<Entity> actor);
 
 		bool tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry, EntityBuilder& builder,  EntityManager& manager);
@@ -21,8 +21,11 @@ class InteractionSystem
 		bool tryHarvest(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, EntityManager& manager, const PlantDefinitionRegistry& plantRegistry);
 
 		void resetInteract(CInput& input);
+
+
+		void tillingAnimation(std::shared_ptr<Entity> actor, const float deltaTime);
 	public:
 		InteractionSystem();
 
-		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder);
+		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime);
 };

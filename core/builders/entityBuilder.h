@@ -25,4 +25,6 @@ class EntityBuilder
 		void buildSeed(std::shared_ptr<Entity> e, const std::string& seedType);
 
 		void buildCrop(const Vector2& position, const std::string& cropId, std::shared_ptr<Entity> e, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry);
+
+		void buildTool(const Vector2& position, const std::string& itemId, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemReg);
 };

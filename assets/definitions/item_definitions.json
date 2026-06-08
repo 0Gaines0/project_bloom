@@ -16,6 +16,15 @@
 		"tilesetIndex": 1,
 		"spriteKey": "CARROT_CROP",
 		"plantId": ""
+	},
+	"2" : {
+		"name": "hoe_tool",
+		"display_name": "Hoe",
+		"type": "tool",
+		"maxStack": 1,
+		"tilesetIndex": 2,
+		"spriteKey": "HOE_TOOL",
+		"plantId": ""
 	}
 
 }

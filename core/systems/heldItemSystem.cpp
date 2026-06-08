@@ -6,6 +6,8 @@
 #include "../constants/gameConstants.h"
 #include "../components/cInventory.h"
 #include <SFML/Graphics/Text.hpp>
+#include "../item/itemConstants.h"
+#include "../components/cInteractionAnimation.h"
 
 HeldItemSystem::HeldItemSystem()
 {}
@@ -40,11 +42,29 @@ void HeldItemSystem::drawHeldItem(sf::RenderWindow& win, const ItemDefinitionReg
 
 	auto bounds = itemSprite.getLocalBounds();
 	itemSprite.setOrigin(bounds.width / 2.f, bounds.height / 2.f);
+	
+	float heldX = 12.f;
+	float heldY = 4.f;
+	float rotation = 0.f;
 
+	if (itemDef->type() == ItemType::Tool)
+	{
+		heldX = 15.f;
+		heldY = 2.f;
+	}
+	auto& cInteractionAnimation = player->getComponent<CInteractionAnimation>();
+	if (cInteractionAnimation.tilling)
+	{
+		heldX = 18.f;
+		heldY = 10.f;
+		rotation = 45.f;
+	}
+
+	itemSprite.setRotation(rotation);
 	itemSprite.setPosition(
-		transform.position.x + 12.f,
-		transform.position.y + 4.f
-	);
+			transform.position.x + heldX,
+			transform.position.y + heldY	
+			);
 
 	win.draw(itemSprite);
 }

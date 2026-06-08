@@ -28,6 +28,7 @@ namespace itemNameConstants
 {
 	const std::string SEED_STR = "seed";
 	const std::string CROP_STR = "crop";
+	const std::string TOOL_STR = "tool";
 
 
 	const std::string CARROT_SEED = "carrot_seed";

@@ -9,12 +9,15 @@
 #include "../components/cInventory.h"
 #include "../components/cEquippedItem.h"
 #include "../components/cCropGrowth.h"
+#include "../components/cInteractionAnimation.h"
 
 InteractionSystem::InteractionSystem()
 {}
 
-void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder)
+void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime)
 {
+	this->tillingAnimation(actor, deltaTime);
+
 	if (!input.interactPressed)
 	{
 		return;
@@ -26,7 +29,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 		return;
 	}
 
-	if (this->tryTill(selectedTile, world))
+	if (this->tryTill(selectedTile, world, actor))
 	{
 		this->resetInteract(input);
 		return;
@@ -46,13 +49,19 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 
 }
 
-bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world)
+bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor)
 {
 	auto* tile = world.tileAt(selectedTile);
 	if (tile && tile->tillable() && !tile->tilled())
 	{
 		tile->setTilled(true);
 		world.refreshTilesArea(selectedTile);
+
+		CInteractionAnimation& interactionAnimation = actor->getComponent<CInteractionAnimation>();
+
+		interactionAnimation.tilling = true;
+		interactionAnimation.tillingElapsedTime = 0.f;
+
 		return true;
 	}
 	return false;
@@ -240,3 +249,19 @@ void InteractionSystem::resetInteract(CInput& input)
 {
 	input.interactPressed = false;
 }
+
+void InteractionSystem::tillingAnimation(std::shared_ptr<Entity> actor, const float deltaTime)
+{
+	CInteractionAnimation& interactAnimation = actor->getComponent<CInteractionAnimation>();
+
+	if (interactAnimation.tilling)
+	{
+		interactAnimation.tillingElapsedTime += deltaTime;
+		if (interactAnimation.tillingElapsedTime >= interactAnimation.tillingDuration)
+		{
+			interactAnimation.tilling = false;
+		}
+	}
+
+}
+
