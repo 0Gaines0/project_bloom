@@ -1,4 +1,5 @@
 #include "interactionSystem.h"
+#include <algorithm>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -106,7 +107,11 @@ bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std:
 	{
 		return false;
 	}
-	if (!tile->tilled() || tile->occupied())
+	if (!tile->tilled())
+	{
+		return false;
+	}
+	if (tile->occupied())
 	{
 		return false;
 	}
@@ -203,31 +208,31 @@ bool InteractionSystem::tryHarvest(const Vector2& selectedTile, World& world, st
 
 	inventory.items[harvestedItemId] += plantDef->harvestAmount();
 
-			bool alreadyInHotbar =
+	bool alreadyInHotbar =
 			std::find(
 				inventory.hotbarSlots.begin(),
 				inventory.hotbarSlots.end(),
 				harvestedItemId
 			) != inventory.hotbarSlots.end();
 
-			if (!alreadyInHotbar)
+	if (!alreadyInHotbar)
+	{
+		for (std::string& slot : inventory.hotbarSlots)
+		{
+			if (slot.empty())
 			{
-				for (std::string& slot : inventory.hotbarSlots)
-				{
-					if (slot.empty())
-					{
-						slot = harvestedItemId;
-						break;
-					}
-				}
+				slot = harvestedItemId;
+				break;
 			}
+		}
+	}
 			
-			crop->deactivate();
+	crop->deactivate();
 
-			tile->setOccupied(false);
-			tile->setOccupyingEntityId(-1);
+	tile->setOccupied(false);
+	tile->setOccupyingEntityId(-1);
 
-			return true;
+	return true;
 }
 
 

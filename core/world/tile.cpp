@@ -101,8 +101,16 @@ const size_t Tile::getOccupyingEntityId() const
 
 void Tile::setOccupyingEntityId(size_t id)
 {
-	this->m_occupyingEntityId = id;
-	this->m_occupied = true;
+	if (id == 18446744073709551615)
+	{
+		this->m_occupied = id;
+		this->m_occupied = false;
+	}
+	else 
+	{
+		this->m_occupyingEntityId = id;
+		this->m_occupied = true;
+	}
 }
 
 void Tile::clearOccupyingEntity()
