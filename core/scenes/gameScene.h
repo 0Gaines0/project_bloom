@@ -20,6 +20,8 @@
 #include "../systems/hotbarSystem.h"
 #include "../systems/heldItemSystem.h"
 #include "../systems/plantGrowthSystem.h"
+#include "../spawners/particleSpawner.h"
+#include "../systems/particleSystem.h"
 
 class GameScene : public Scene
 {
@@ -30,6 +32,7 @@ class GameScene : public Scene
 		std::shared_ptr<Entity> mouse;
 
 		std::shared_ptr<Entity> tempTool;
+		std::shared_ptr<Entity> tempSeed;
 		
 		World m_world;
 		GameData m_gameData;
@@ -50,6 +53,9 @@ class GameScene : public Scene
 		HotbarSystem hotbarSystem;
 		HeldItemSystem heldItemSystem;
 		PlantGrowthSystem plantGrowthSystem;
+		ParticleSystem particleSystem;
+
+		ParticleSpawner particleSpawner;
 
 		void startAction(Action& action);
 		void endAction(Action& action);

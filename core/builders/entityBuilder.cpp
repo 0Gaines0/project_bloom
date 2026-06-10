@@ -74,7 +74,7 @@ void EntityBuilder::buildMouse(std::shared_ptr<Entity> e)
 
 void EntityBuilder::buildSeed(std::shared_ptr<Entity> e, const std::string& seedType)
 {
-	Vector2 plantCoordPos (17,17);
+	Vector2 plantCoordPos (18,18);
 	auto pos = util::tileToWorldCenter(plantCoordPos);
 	auto velocity = Vector2(0,0);
 	auto scale = Vector2(1,1);
@@ -152,4 +152,24 @@ void EntityBuilder::buildTool(const Vector2& tilePosition, const std::string& it
 	actor->addComponent<CPickup>(std::to_string(toolItemDef->id()),1);
 
 
+}
+
+void EntityBuilder::buildParticle(std::shared_ptr<Entity> particle, const Vector2& position, const Vector2& velocity, const std::string& particleStr, float gravity, float lifeTime)
+{
+	auto tilePos = util::worldToTile(position);
+	auto pos = util::tileToWorldCenter(tilePos);
+	auto scale = Vector2(1,1);
+	float angle = 0;
+	particle->addComponent<CTransform>(pos, velocity, scale, angle);
+	
+	particle->addComponent<CParticle>();
+	CParticle& cParticle = particle->getComponent<CParticle>();
+	cParticle.gravity = gravity;
+	cParticle.lifeTime = lifeTime;
+	cParticle.shrink = true;	
+
+	auto animation = this->configureAnimation(particleStr, particle->getComponent<CTransform>(), AnimationMode::LOOPING);
+	particle->addComponent<CAnimation>(*animation, animation->repeat());
+	particle->addComponent<CState>();
+	particle->getComponent<CState>().state = particleStr;
 }

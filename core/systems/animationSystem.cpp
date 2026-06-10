@@ -3,6 +3,7 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <iostream>
 #include <memory>
+#include <ostream>
 #include "../constants/gameConstants.h"
 
 AnimationSystem::AnimationSystem()

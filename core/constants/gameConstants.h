@@ -21,6 +21,7 @@ namespace animationConstants
 	const std::string CARROT_SEED = "CARROT_SEED";
 	const std::string CARROT_CROP = "CARROT_CROP";
 	const std::string HOE_TOOL = "HOE_TOOL";
+	const std::string DIRT_PARTICLE ="DIRT_PARTICLE";
 }
 
 namespace fontContants
@@ -79,6 +80,7 @@ const std::string PLANT_ENTITY_TYPE = "PLANT";
 const std::string SEED_ENTITY_TYPE = "SEED";
 const std::string CROP_ENTITY_TYPE = "CROP";
 const std::string TOOL_ENTITY_TYPE = "TOOL";
+const std::string PARTICLE_ENTITY_TYPE = "PARTICLE";
 }
 
 namespace sceneConstants {

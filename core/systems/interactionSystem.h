@@ -8,12 +8,13 @@
 #include "../item/itemDefinitionRegistry.h"
 #include "../item/plantDefinitionRegistry.h"
 #include "../builders/entityBuilder.h"
+#include "../spawners/particleSpawner.h"
 
 
 class InteractionSystem
 {
 	private:
-		bool tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry);
+		bool tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, ParticleSpawner& particleSpawner, EntityManager& manager, EntityBuilder& builder);
 		bool tryPickUp(const Vector2& selectedTile, EntityManager& manager, std::shared_ptr<Entity> actor);
 
 		bool tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry, EntityBuilder& builder,  EntityManager& manager);
@@ -27,5 +28,5 @@ class InteractionSystem
 	public:
 		InteractionSystem();
 
-		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime);
+		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime, ParticleSpawner& particleSpawner);
 };

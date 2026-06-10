@@ -31,6 +31,9 @@ void GameScene::init()
 	this->tempTool = this->entityManager().addEntity(entityTypeConstants::TOOL_ENTITY_TYPE);
 	this->entityBuilder().buildTool(Vector2(17,17), itemConstants::HOE_TOOL_ID, this->tempTool, this->m_gameData.items());
 
+	this->tempSeed = this->entityManager().addEntity(entityTypeConstants::SEED_ENTITY_TYPE);
+	this->entityBuilder().buildSeed(this->tempSeed, animationConstants::CARROT_SEED);
+
 }
 
 #pragma region "Core Loop"
@@ -42,9 +45,10 @@ void GameScene::update(float deltaTime)
 	this->playerControlSystem.update(this->player);
 	this->hotbarSystem.update(this->player->getComponent<CInput>(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
-	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder(), deltaTime);
+	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder(), deltaTime, this->particleSpawner);
 	this->movementSystem.update(this->entityManager(), deltaTime);
 	this->plantGrowthSystem.update(this->entityManager(), deltaTime);
+	this->particleSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->cameraSystem.update(this->m_cameraView, this->player);
 	this->render();

@@ -12,3 +12,4 @@
 #include "cEquippedItem.h"
 #include "cCropGrowth.h"
 #include "cInteractionAnimation.h"
+#include "cParticle.h"

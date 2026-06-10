@@ -27,4 +27,6 @@ class EntityBuilder
 		void buildCrop(const Vector2& position, const std::string& cropId, std::shared_ptr<Entity> e, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry);
 
 		void buildTool(const Vector2& position, const std::string& itemId, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemReg);
+
+		void buildParticle(std::shared_ptr<Entity> particle, const Vector2& position, const Vector2& velocity, const std::string& particleStr, float gravity, float lifeTime);
 };

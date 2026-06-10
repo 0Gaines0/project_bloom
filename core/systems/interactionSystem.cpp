@@ -14,7 +14,7 @@
 InteractionSystem::InteractionSystem()
 {}
 
-void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime)
+void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime, ParticleSpawner& particleSpawner)
 {
 	this->tillingAnimation(actor, deltaTime);
 
@@ -29,7 +29,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 		return;
 	}
 
-	if (this->tryTill(selectedTile, world, actor, itemRegistry))
+	if (this->tryTill(selectedTile, world, actor, itemRegistry, particleSpawner, manager,builder))
 	{
 		this->resetInteract(input);
 		return;
@@ -49,7 +49,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 
 }
 
-bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry)
+bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, ParticleSpawner& particleSpawner, EntityManager& manager, EntityBuilder& builder)
 {
 	auto* tile = world.tileAt(selectedTile);
 	CEquippedItem& equippedItem = actor->getComponent<CEquippedItem>();
@@ -68,6 +68,8 @@ bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::
 
 		interactionAnimation.tilling = true;
 		interactionAnimation.tillingElapsedTime = 0.f;
+
+		particleSpawner.spawnTillingDirt(util::tileToWorldCenter(selectedTile), manager, builder);
 
 		return true;
 	}
