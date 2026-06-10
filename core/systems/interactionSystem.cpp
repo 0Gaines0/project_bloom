@@ -29,7 +29,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 		return;
 	}
 
-	if (this->tryTill(selectedTile, world, actor))
+	if (this->tryTill(selectedTile, world, actor, itemRegistry))
 	{
 		this->resetInteract(input);
 		return;
@@ -49,9 +49,16 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 
 }
 
-bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor)
+bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry)
 {
 	auto* tile = world.tileAt(selectedTile);
+	CEquippedItem& equippedItem = actor->getComponent<CEquippedItem>();
+
+	if (equippedItem.itemId != itemConstants::HOE_TOOL_ID)
+	{
+		return false;
+	}
+
 	if (tile && tile->tillable() && !tile->tilled())
 	{
 		tile->setTilled(true);
@@ -64,6 +71,7 @@ bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::
 
 		return true;
 	}
+
 	return false;
 }
 

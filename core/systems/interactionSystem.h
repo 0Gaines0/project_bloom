@@ -13,7 +13,7 @@
 class InteractionSystem
 {
 	private:
-		bool tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor);
+		bool tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry);
 		bool tryPickUp(const Vector2& selectedTile, EntityManager& manager, std::shared_ptr<Entity> actor);
 
 		bool tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry, EntityBuilder& builder,  EntityManager& manager);
