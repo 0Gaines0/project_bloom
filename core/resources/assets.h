@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 #include <SFML/Graphics/Font.hpp>
+#include <SFML/Audio/SoundBuffer.hpp>
 
 class Assets
 {
@@ -17,6 +18,7 @@ class Assets
 		std::map<std::string, std::shared_ptr<sf::Texture>> textures;
 		std::map<std::string, std::shared_ptr<Animation>> animations;
 		std::map<std::string, std::shared_ptr<sf::Font>> fonts;
+		std::map<std::string, std::shared_ptr<sf::SoundBuffer>> soundBuffers;
 		std::string basePath;
 		
 		FileIO io;
@@ -40,6 +42,9 @@ class Assets
 
 		void addFont(const std::string& name, const std::string& subPath);
 		std::shared_ptr<sf::Font> getFont(const std::string& name);
+
+		void addSoundBuffer(const std::string& name, const std::string& subPath);
+		std::shared_ptr<sf::SoundBuffer> getSoundBuffer(const std::string& name);
 
 
 

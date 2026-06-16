@@ -8,7 +8,9 @@ PlantDefinition::PlantDefinition(
 	int growthTier,
 	int finalStage,
 	int harvestAmount,
-	float timePerStage
+	float timePerStage,
+	const std::string& seedItemId,
+	int seedReturnAmount
 )
 	:
 	m_id(id),
@@ -18,7 +20,9 @@ PlantDefinition::PlantDefinition(
 	m_growthTier(growthTier),
 	m_finalStage(finalStage),
 	m_harvestAmount(harvestAmount),
-	m_timePerStage(timePerStage)
+	m_timePerStage(timePerStage),
+	m_seedItemId(seedItemId),
+	m_seedReturnAmount(seedReturnAmount)
 {
 }
 
@@ -60,4 +64,14 @@ int PlantDefinition::harvestAmount() const
 float PlantDefinition::timePerStage() const
 {
 	return this->m_timePerStage;
+}
+
+const std::string PlantDefinition::seedItemId() const 
+{
+	return this->m_seedItemId;
+}
+
+int PlantDefinition::seedReturnAmount() const 
+{
+	return this->m_seedReturnAmount;
 }

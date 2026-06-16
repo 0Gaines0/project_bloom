@@ -1,7 +1,7 @@
 #include "particleSystem.h"
 #include "../components/cParticle.h"
 #include "../components/cTransform.h"
-#include <iostream>
+
 ParticleSystem::ParticleSystem()
 {}
 
@@ -18,7 +18,6 @@ void ParticleSystem::update(EntityManager& manager, float deltaTime)
 		cTransform.position.y += cTransform.velocity.y * deltaTime;
 
 		cParticle.elapsedTime += deltaTime;
-
 		if (cParticle.elapsedTime >= cParticle.lifeTime)
 		{
 			particle->deactivate();

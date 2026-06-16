@@ -44,6 +44,10 @@ void EntityBuilder::buildPlayer(std::shared_ptr<Entity> e)
 	e->addComponent<CInventory>();
 	e->addComponent<CEquippedItem>();
 	e->addComponent<CInteractionAnimation>();
+	e->addComponent<CFootStep>();
+	CFootStep& cFootStep = e->getComponent<CFootStep>();
+	cFootStep.stepInterval = .30f;
+	cFootStep.soundKey = sfxConstants::PLAYER_WALK_GRASS;
 }
 
 std::shared_ptr<Animation> EntityBuilder::configureAnimation(const std::string animationName, const CTransform& transform, const AnimationMode mode)

@@ -22,6 +22,8 @@
 #include "../systems/plantGrowthSystem.h"
 #include "../spawners/particleSpawner.h"
 #include "../systems/particleSystem.h"
+#include "../systems/soundSystem.h"
+#include "../systems/footStepSystem.h"
 
 class GameScene : public Scene
 {
@@ -54,6 +56,8 @@ class GameScene : public Scene
 		HeldItemSystem heldItemSystem;
 		PlantGrowthSystem plantGrowthSystem;
 		ParticleSystem particleSystem;
+		SoundSystem soundSystem;
+		FootStepSystem footStepSystem;
 
 		ParticleSpawner particleSpawner;
 

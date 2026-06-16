@@ -11,4 +11,12 @@ class CInteractionAnimation : public IComponent
 		bool tilling;
 		float tillingElapsedTime;
 		float tillingDuration;
+
+		bool harvesting;
+		float harvestingElapsedTime;
+		float harvestingDuration;
+
+		bool planting;
+		float plantingElapsedTime;
+		float plantingDuration;
 };

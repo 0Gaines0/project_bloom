@@ -3,8 +3,15 @@
 #include <string>
 #include <vector>
 
+namespace sfxConstants {
+
+	const std::string PLAYER_WALK_GRASS = "PLAYER_WALK_GRASS";
+}
+
 namespace interactionConstants {
 	constexpr float TILLING_DURATION = .1;
+	constexpr float HARVESTING_DURATION = .2;
+	constexpr float PLANTING_DURATION = .3;
 }
 
 namespace movementConstants
@@ -22,6 +29,8 @@ namespace animationConstants
 	const std::string CARROT_CROP = "CARROT_CROP";
 	const std::string HOE_TOOL = "HOE_TOOL";
 	const std::string DIRT_PARTICLE ="DIRT_PARTICLE";
+	const std::string HARVEST_CARROT_PARTICLE = "HARVEST_CARROT_PARTICLE";
+	const std::string PLANT_PARTICLE = "PLANT_PARTICLE";
 }
 
 namespace fontContants

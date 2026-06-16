@@ -17,6 +17,9 @@ class PlantDefinition
 
 		float m_timePerStage;
 
+		std::string m_seedItemId;
+		int m_seedReturnAmount;
+
 
 	public:
 		PlantDefinition(
@@ -27,7 +30,9 @@ class PlantDefinition
 		int growthTier,
 		int finalStage,
 		int harvestAmount,
-		float timePerStage
+		float timePerStage,
+		const std::string& seedItemId,
+		int seedReturnAmount
 		);
 
 		const std::string& id() const;
@@ -40,6 +45,9 @@ class PlantDefinition
 		int harvestAmount() const;
 
 		float timePerStage() const;
+
+		const std::string seedItemId() const;
+		int seedReturnAmount() const;
 
 
 

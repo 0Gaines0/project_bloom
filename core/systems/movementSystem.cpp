@@ -4,6 +4,7 @@
 #include "../constants/gameConstants.h"
 #include "../components/cAnimationStates.h"
 #include "../components/cState.h"
+#include <cstdlib>
 
 MovementSystem::MovementSystem()
 {

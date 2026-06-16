@@ -7,9 +7,15 @@ class ParticleSpawner
 {
 	private:
 		float randomFloat(const float max, const float min);
+		
+		void spawnParticles(const std::string& particleSpriteStr, int minParticles, int maxParticles, const Vector2& position, EntityManager& manager, EntityBuilder& builder);
 
 	public:
 		ParticleSpawner();
 
-		void spawnTillingDirt(const Vector2& position, EntityManager& manager, EntityBuilder& builder);
+		void spawnTillingParticles(const Vector2& position, EntityManager& manager, EntityBuilder& builder);
+
+		void spawnHarvestingParticles(const std::string& particleSpriteStr,const Vector2& position, EntityManager& manager, EntityBuilder& builder);
+
+		void spawnPlantingParticles(const std::string& particleSpriteStr,const Vector2& position, EntityManager& manager, EntityBuilder& builder);
 };

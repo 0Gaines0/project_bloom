@@ -6,10 +6,25 @@
 ParticleSpawner::ParticleSpawner()
 {}
 
-void ParticleSpawner::spawnTillingDirt(const Vector2& position, EntityManager& manager, EntityBuilder& builder)
+void ParticleSpawner::spawnTillingParticles(const Vector2& position, EntityManager& manager, EntityBuilder& builder)
+{	
+	this->spawnParticles(animationConstants::DIRT_PARTICLE, 6, 12, position, manager, builder);
+}
+
+void ParticleSpawner::spawnHarvestingParticles(const std::string& particleSpriteStr, const Vector2& position, EntityManager& manager, EntityBuilder& builder)
 {
-	const int minNumberOfParticles = 6;
-	const int maxNumberOfParticles = 12;
+	this->spawnParticles(animationConstants::HARVEST_CARROT_PARTICLE, 6, 12, position, manager, builder);
+}
+
+void ParticleSpawner::spawnPlantingParticles(const std::string& particleSpriteStr,const Vector2& position, EntityManager& manager, EntityBuilder& builder)
+{
+	this->spawnParticles(animationConstants::PLANT_PARTICLE, 6, 12, position, manager, builder);
+}
+
+void ParticleSpawner::spawnParticles(const std::string& particleSpriteStr, int minParticles, int maxParticles, const Vector2& position, EntityManager& manager, EntityBuilder& builder)
+{
+	const int minNumberOfParticles = minParticles;
+	const int maxNumberOfParticles = maxParticles;
 	int numberOfParticles = (rand() > RAND_MAX/2) ? minNumberOfParticles : maxNumberOfParticles;
 
 	const float minNumXVelo = -45.f;
@@ -33,9 +48,8 @@ void ParticleSpawner::spawnTillingDirt(const Vector2& position, EntityManager& m
 		float gravity = this->randomFloat(maxGravity, minGravity);
 		float lifeTime = this->randomFloat(maxLifeTime, minLifetime);
 		particlePtr = manager.addEntity(entityTypeConstants::PARTICLE_ENTITY_TYPE);
-		builder.buildParticle(particlePtr, position, Vector2(xVelo, yVelo), animationConstants::DIRT_PARTICLE, gravity, lifeTime);
+		builder.buildParticle(particlePtr, position, Vector2(xVelo, yVelo), particleSpriteStr, gravity, lifeTime);
 	}
-
 }
 
 float ParticleSpawner::randomFloat(const float max, const float min)

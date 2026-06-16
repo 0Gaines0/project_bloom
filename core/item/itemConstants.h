@@ -10,6 +10,8 @@ namespace plantDefinitionKeyConstants
 	const std::string TIME_PER_STAGE = "timePerStage";
 	const std::string HARVEST_ITEM_ID = "harvestItemId";
 	const std::string HARVEST_AMOUNT = "harvestAmount";
+	const std::string SEED_ITEM_ID = "seedItemId";
+	const std::string SEED_RETURN_AMOUNT = "seedReturnAmount";
 }
 
 namespace itemDefinitionKeyConstants

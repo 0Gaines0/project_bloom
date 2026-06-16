@@ -1,5 +1,6 @@
 #include "interactionSystem.h"
 #include <algorithm>
+#include <execution>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -17,6 +18,8 @@ InteractionSystem::InteractionSystem()
 void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime, ParticleSpawner& particleSpawner)
 {
 	this->tillingAnimation(actor, deltaTime);
+	this->harvestingAnimation(actor, deltaTime);
+	this->plantingAnimation(actor, deltaTime);
 
 	if (!input.interactPressed)
 	{
@@ -35,13 +38,13 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 		return;
 	}
 
-	if (this->tryPlant(selectedTile, world, actor, itemRegistry, plantRegistry, builder, manager))
+	if (this->tryPlant(selectedTile, world, actor, itemRegistry, plantRegistry, builder, manager, particleSpawner))
 	{
 		this->resetInteract(input);
 		return;
 	}
 
-	if (this->tryHarvest(selectedTile, world, actor, manager, plantRegistry))
+	if (this->tryHarvest(selectedTile, world, actor, manager, plantRegistry, particleSpawner, builder))
 	{
 		this->resetInteract(input);
 		return;
@@ -69,7 +72,7 @@ bool InteractionSystem::tryTill(const Vector2& selectedTile, World& world, std::
 		interactionAnimation.tilling = true;
 		interactionAnimation.tillingElapsedTime = 0.f;
 
-		particleSpawner.spawnTillingDirt(util::tileToWorldCenter(selectedTile), manager, builder);
+		particleSpawner.spawnTillingParticles(util::tileToWorldCenter(selectedTile), manager, builder);
 
 		return true;
 	}
@@ -119,7 +122,7 @@ bool InteractionSystem::tryPickUp(const Vector2& selectedTile, EntityManager& ma
 }
 
 
-bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, EntityManager& manager)
+bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, EntityManager& manager, ParticleSpawner& particleSpawner)
 {
 	auto* tile = world.tileAt(selectedTile);
 	if (!tile)
@@ -191,11 +194,18 @@ bool InteractionSystem::tryPlant(const Vector2& selectedTile, World& world, std:
 		cInventory.hotbarSlots[equipped.selectedSlot].erase();
 	}
 
+	CInteractionAnimation& interactionAnimation = actor->getComponent<CInteractionAnimation>();
+		interactionAnimation.planting = true;
+		interactionAnimation.plantingElapsedTime = 0.f;
+	 	particleSpawner.spawnPlantingParticles(animationConstants::PLANT_PARTICLE, util::tileToWorldCenter(selectedTile), manager, builder);
+
+
+
 	return true;
 
 }
 
-bool InteractionSystem::tryHarvest(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, EntityManager& manager, const PlantDefinitionRegistry& plantRegistry)
+bool InteractionSystem::tryHarvest(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, EntityManager& manager, const PlantDefinitionRegistry& plantRegistry, ParticleSpawner& particleSpawner, EntityBuilder& builder)
 {
 	auto* tile = world.tileAt(selectedTile);
 	if (!tile || !tile->occupied())
@@ -224,32 +234,27 @@ bool InteractionSystem::tryHarvest(const Vector2& selectedTile, World& world, st
 	CInventory& inventory = actor->getComponent<CInventory>();
 
 	const std::string harvestedItemId = plantDef->harvestItemId();
-
 	inventory.items[harvestedItemId] += plantDef->harvestAmount();
 
-	bool alreadyInHotbar =
-			std::find(
-				inventory.hotbarSlots.begin(),
-				inventory.hotbarSlots.end(),
-				harvestedItemId
-			) != inventory.hotbarSlots.end();
-
-	if (!alreadyInHotbar)
+	const std::string seedItemId = plantDef->seedItemId();
+	if (!seedItemId.empty() && plantDef->seedReturnAmount() > 0)
 	{
-		for (std::string& slot : inventory.hotbarSlots)
-		{
-			if (slot.empty())
-			{
-				slot = harvestedItemId;
-				break;
-			}
-		}
+		inventory.items[seedItemId] += plantDef->seedReturnAmount();
 	}
+
+	this->addItemToHotbarIfMissing(inventory, harvestedItemId);
+	this->addItemToHotbarIfMissing(inventory, seedItemId);
 			
 	crop->deactivate();
 
 	tile->setOccupied(false);
 	tile->setOccupyingEntityId(-1);
+
+	CInteractionAnimation& interactionAnimation = actor->getComponent<CInteractionAnimation>();
+		interactionAnimation.harvesting = true;
+		interactionAnimation.harvestingElapsedTime = 0.f;
+	 	particleSpawner.spawnHarvestingParticles(animationConstants::HARVEST_CARROT_PARTICLE, util::tileToWorldCenter(selectedTile), manager, builder);
+
 
 	return true;
 }
@@ -258,6 +263,35 @@ bool InteractionSystem::tryHarvest(const Vector2& selectedTile, World& world, st
 void InteractionSystem::resetInteract(CInput& input)
 {
 	input.interactPressed = false;
+}
+
+void InteractionSystem::addItemToHotbarIfMissing(CInventory& inventory, const std::string& itemId)
+{
+	if (itemId.empty())
+	{
+		return;
+	}
+
+	bool alreadyInHotbar =
+		std::find(
+			inventory.hotbarSlots.begin(),
+			inventory.hotbarSlots.end(),
+			itemId
+		) != inventory.hotbarSlots.end();
+
+	if (alreadyInHotbar)
+	{
+		return;
+	}
+
+	for (std::string& slot : inventory.hotbarSlots)
+	{
+		if (slot.empty())
+		{
+			slot = itemId;
+			return;
+		}
+	}
 }
 
 void InteractionSystem::tillingAnimation(std::shared_ptr<Entity> actor, const float deltaTime)
@@ -275,3 +309,30 @@ void InteractionSystem::tillingAnimation(std::shared_ptr<Entity> actor, const fl
 
 }
 
+void InteractionSystem::harvestingAnimation(std::shared_ptr<Entity> actor, const float deltaTime)
+{
+	CInteractionAnimation& interactAnimation = actor->getComponent<CInteractionAnimation>();
+
+	if (interactAnimation.harvesting)
+	{
+		interactAnimation.harvestingElapsedTime += deltaTime;
+		if (interactAnimation.harvestingElapsedTime >= interactAnimation.harvestingDuration)
+		{
+			interactAnimation.harvesting = false;
+		}
+	}
+}
+
+void InteractionSystem::plantingAnimation(std::shared_ptr<Entity> actor, const float deltaTime)
+{
+	CInteractionAnimation& interactAnimation = actor->getComponent<CInteractionAnimation>();
+
+	if (interactAnimation.planting)
+	{
+		interactAnimation.plantingElapsedTime += deltaTime;
+		if (interactAnimation.plantingElapsedTime >= interactAnimation.plantingDuration)
+		{
+			interactAnimation.planting = false;
+		}
+	}
+}

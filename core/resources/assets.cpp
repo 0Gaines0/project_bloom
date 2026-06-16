@@ -38,6 +38,10 @@ void Assets::loadAllTextures()
 		{
 			this->addFont(splitVec[1], splitVec[2]);
 		}
+		else if (this->contains(line, "SOUND"))
+		{
+			this->addSoundBuffer(splitVec[1], splitVec[2]);
+		}
 		else 
 		{
 		}
@@ -133,5 +137,47 @@ std::shared_ptr<sf::Font> Assets::getFont(const std::string& name)
 		return nullptr;
 	}
 	
+	return it->second;
+}
+
+void Assets::addSoundBuffer(const std::string& name, const std::string& subPath)
+{
+	auto soundBuffer = std::make_shared<sf::SoundBuffer>();
+
+	if (!soundBuffer->loadFromFile(this->basePath + subPath))
+	{
+		std::cout << "ERROR: Could not load sound: " << name << std::endl;
+		return;
+	}
+
+	std::string upperName = name;
+	std::transform(
+		upperName.begin(),
+		upperName.end(),
+		upperName.begin(),
+		::toupper
+	);
+
+	this->soundBuffers.insert({ upperName, soundBuffer });
+}
+
+std::shared_ptr<sf::SoundBuffer> Assets::getSoundBuffer(const std::string& name)
+{
+	std::string upperName = name;
+	std::transform(
+		upperName.begin(),
+		upperName.end(),
+		upperName.begin(),
+		::toupper
+	);
+
+	auto it = this->soundBuffers.find(upperName);
+
+	if (it == this->soundBuffers.end())
+	{
+		std::cout << "SOUND NOT FOUND: " << name << std::endl;
+		return nullptr;
+	}
+
 	return it->second;
 }

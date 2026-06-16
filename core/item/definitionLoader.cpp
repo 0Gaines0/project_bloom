@@ -108,6 +108,11 @@ void DefinitionLoader::loadPlantDefinitions(PlantDefinitionRegistry& plantDefini
 					plantDefinitionKeyConstants::HARVEST_AMOUNT
 				].get<int>();
 
+			std::string seedItemId = definition[
+				plantDefinitionKeyConstants::SEED_ITEM_ID
+			].get<std::string>();
+			int seedReturnAmount = definition[plantDefinitionKeyConstants::SEED_RETURN_AMOUNT].get<int>();
+
 			PlantDefinition currentPlant(
 				plantId,
 				displayName,
@@ -116,7 +121,9 @@ void DefinitionLoader::loadPlantDefinitions(PlantDefinitionRegistry& plantDefini
 				growthTier,
 				finalStage,
 				harvestAmount,
-				timePerStage
+				timePerStage,
+				seedItemId,
+				seedReturnAmount
 			);
 
 			plantDefinitionRegistry.registerPlantDefinition(

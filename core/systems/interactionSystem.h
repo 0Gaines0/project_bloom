@@ -9,6 +9,7 @@
 #include "../item/plantDefinitionRegistry.h"
 #include "../builders/entityBuilder.h"
 #include "../spawners/particleSpawner.h"
+#include "../components/cInventory.h"
 
 
 class InteractionSystem
@@ -17,14 +18,20 @@ class InteractionSystem
 		bool tryTill(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, ParticleSpawner& particleSpawner, EntityManager& manager, EntityBuilder& builder);
 		bool tryPickUp(const Vector2& selectedTile, EntityManager& manager, std::shared_ptr<Entity> actor);
 
-		bool tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry, EntityBuilder& builder,  EntityManager& manager);
+		bool tryPlant(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry, EntityBuilder& builder,  EntityManager& manager, ParticleSpawner& particleSpawner);
 
-		bool tryHarvest(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, EntityManager& manager, const PlantDefinitionRegistry& plantRegistry);
+		bool tryHarvest(const Vector2& selectedTile, World& world, std::shared_ptr<Entity> actor, EntityManager& manager, const PlantDefinitionRegistry& plantRegistry, ParticleSpawner& particleSpawner, EntityBuilder& builder);
 
 		void resetInteract(CInput& input);
 
 
+		void addItemToHotbarIfMissing(CInventory& inventory, const std::string& itemId);
+
 		void tillingAnimation(std::shared_ptr<Entity> actor, const float deltaTime);
+		void harvestingAnimation(std::shared_ptr<Entity> actor, const float deltaTime);
+		void plantingAnimation(std::shared_ptr<Entity> actor, const float deltaTime);
+
+
 	public:
 		InteractionSystem();
 
