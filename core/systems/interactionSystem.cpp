@@ -37,6 +37,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 
 	if (this->tryTill(selectedTile, world, actor, itemRegistry, particleSpawner, manager,builder))
 	{
+		soundSystem.play(sfxConstants::TILLING_DIRT, assets);
 		this->resetInteract(input);
 		return;
 	}

@@ -23,3 +23,4 @@ TEXTURE PLANT_PARTICLE particles/plant_particle.png
 ANIMATION PLANT_PARTICLE 1 1 1
 SOUND PLAYER_WALK_GRASS sfx/player_walking_grass.wav 15
 SOUND PICK_UP_ITEM sfx/pick_up_item.wav 20 
+SOUND TILLING_DIRT sfx/tilling_dirt.wav 25
