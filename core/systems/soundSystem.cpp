@@ -7,9 +7,9 @@ SoundSystem::SoundSystem()
 
 void SoundSystem::play(const std::string& soundKey, Assets& assets)
 {
-	auto buffer = assets.getSoundBuffer(soundKey);
+	auto sfxSound = assets.getSound(soundKey);
 
-	if (!buffer)
+	if (!sfxSound)
 	{
 		return;
 	}
@@ -17,8 +17,8 @@ void SoundSystem::play(const std::string& soundKey, Assets& assets)
 	this->activeSounds.emplace_back();
 
 	sf::Sound& sound = this->activeSounds.back();
-	sound.setBuffer(*buffer);
-	sound.setVolume(15.f);
+	sound.setBuffer(*sfxSound->soundBuffer());
+	sound.setVolume(sfxSound->volume());
 	sound.play();
 }
 

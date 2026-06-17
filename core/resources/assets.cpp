@@ -1,5 +1,6 @@
 #include "assets.h"
 #include "animation.h"
+#include "sfxSound.h"
 #include <SFML/Graphics/Texture.hpp>
 #include <algorithm>
 #include <cctype>
@@ -40,7 +41,7 @@ void Assets::loadAllTextures()
 		}
 		else if (this->contains(line, "SOUND"))
 		{
-			this->addSoundBuffer(splitVec[1], splitVec[2]);
+			this->addSound(splitVec[1], splitVec[2], std::stof(splitVec[3]));
 		}
 		else 
 		{
@@ -140,9 +141,10 @@ std::shared_ptr<sf::Font> Assets::getFont(const std::string& name)
 	return it->second;
 }
 
-void Assets::addSoundBuffer(const std::string& name, const std::string& subPath)
+void Assets::addSound(const std::string& name, const std::string& subPath, const float volume)
 {
 	auto soundBuffer = std::make_shared<sf::SoundBuffer>();
+	auto sfxSound = std::make_shared<SFXSound>(soundBuffer, volume);
 
 	if (!soundBuffer->loadFromFile(this->basePath + subPath))
 	{
@@ -158,10 +160,10 @@ void Assets::addSoundBuffer(const std::string& name, const std::string& subPath)
 		::toupper
 	);
 
-	this->soundBuffers.insert({ upperName, soundBuffer });
+	this->soundBuffers.insert({ upperName, sfxSound });
 }
 
-std::shared_ptr<sf::SoundBuffer> Assets::getSoundBuffer(const std::string& name)
+std::shared_ptr<SFXSound> Assets::getSound(const std::string& name)
 {
 	std::string upperName = name;
 	std::transform(

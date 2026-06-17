@@ -21,4 +21,4 @@ TEXTURE HARVEST_CARROT_PARTICLE particles/harvest_carrot_particle.png
 ANIMATION HARVEST_CARROT_PARTICLE 1 1 1
 TEXTURE PLANT_PARTICLE particles/plant_particle.png
 ANIMATION PLANT_PARTICLE 1 1 1
-SOUND PLAYER_WALK_GRASS sfx/player_walking_grass.wav
+SOUND PLAYER_WALK_GRASS sfx/player_walking_grass.wav 15
