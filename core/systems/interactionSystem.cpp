@@ -11,11 +11,13 @@
 #include "../components/cEquippedItem.h"
 #include "../components/cCropGrowth.h"
 #include "../components/cInteractionAnimation.h"
+#include "soundSystem.h"
+#include "../constants/gameConstants.h"
 
 InteractionSystem::InteractionSystem()
 {}
 
-void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime, ParticleSpawner& particleSpawner)
+void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime, ParticleSpawner& particleSpawner, SoundSystem& soundSystem, Assets& assets)
 {
 	this->tillingAnimation(actor, deltaTime);
 	this->harvestingAnimation(actor, deltaTime);
@@ -28,6 +30,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 
 	if (this->tryPickUp(selectedTile, manager, actor))
 	{
+		soundSystem.play(sfxConstants::PICK_UP_ITEM, assets);
 		this->resetInteract(input);
 		return;
 	}

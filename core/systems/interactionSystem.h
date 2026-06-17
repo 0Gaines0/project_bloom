@@ -10,6 +10,7 @@
 #include "../builders/entityBuilder.h"
 #include "../spawners/particleSpawner.h"
 #include "../components/cInventory.h"
+#include "../systems/soundSystem.h"
 
 
 class InteractionSystem
@@ -35,5 +36,5 @@ class InteractionSystem
 	public:
 		InteractionSystem();
 
-		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime, ParticleSpawner& particleSpawner);
+		void update(CInput& input, const Vector2& selectedTile, World& world, EntityManager& manager,std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemRegistry, const PlantDefinitionRegistry& plantRegistry,  EntityBuilder& builder, const float deltaTime, ParticleSpawner& particleSpawner, SoundSystem& soundSystem, Assets& assets);
 };
