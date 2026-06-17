@@ -44,6 +44,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 
 	if (this->tryPlant(selectedTile, world, actor, itemRegistry, plantRegistry, builder, manager, particleSpawner))
 	{
+		soundSystem.play(sfxConstants::PLANTING_SEED, assets);
 		this->resetInteract(input);
 		return;
 	}

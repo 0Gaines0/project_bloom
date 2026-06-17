@@ -1,10 +1,12 @@
 #include "assets.h"
 #include "animation.h"
+#include "musicTrack.h"
 #include "sfxSound.h"
 #include <SFML/Graphics/Texture.hpp>
 #include <algorithm>
 #include <cctype>
 #include <iostream>
+#include <map>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -42,6 +44,10 @@ void Assets::loadAllTextures()
 		else if (this->contains(line, "SOUND"))
 		{
 			this->addSound(splitVec[1], splitVec[2], std::stof(splitVec[3]));
+		}
+		else if (this->contains(line, "MUSIC"))
+		{
+			this->addMusicTrack(splitVec[1], splitVec[2], std::stof(splitVec[3]));
 		}
 		else 
 		{
@@ -182,4 +188,47 @@ std::shared_ptr<SFXSound> Assets::getSound(const std::string& name)
 	}
 
 	return it->second;
+}
+
+
+void Assets::addMusicTrack(const std::string& name, const std::string& subPath, const float volume)
+{
+	auto sfxSound = std::make_shared<MusicTrack>(name,this->basePath + subPath,volume);
+
+	std::string upperName = name;
+	std::transform(
+		upperName.begin(),
+		upperName.end(),
+		upperName.begin(),
+		::toupper
+	);
+
+	this->musicTracks.insert({ upperName, sfxSound });
+}
+
+std::shared_ptr<MusicTrack> Assets::getMusicTrack(const std::string& name)
+{
+	std::string upperName = name;
+	std::transform(
+		upperName.begin(),
+		upperName.end(),
+		upperName.begin(),
+		::toupper
+	);
+
+	auto it = this->musicTracks.find(upperName);
+
+	if (it == this->musicTracks.end())
+	{
+		std::cout << "MUSIC NOT FOUND: " << name << std::endl;
+		return nullptr;
+	}
+
+	return it->second;
+}
+
+
+std::map<std::string, std::shared_ptr<MusicTrack>> Assets::getMusicTracks() const
+{
+	return this->musicTracks;
 }

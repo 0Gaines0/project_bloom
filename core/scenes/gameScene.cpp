@@ -27,7 +27,6 @@ void GameScene::init()
 	this->mouseSystem.init(this->entityManager(), this->entityBuilder(), this->mouse);
 	this->m_gameData.load();
 	this->configureActions();
-
 	this->tempTool = this->entityManager().addEntity(entityTypeConstants::TOOL_ENTITY_TYPE);
 	this->entityBuilder().buildTool(Vector2(17,17), itemConstants::HOE_TOOL_ID, this->tempTool, this->m_gameData.items());
 
@@ -48,7 +47,7 @@ void GameScene::update(float deltaTime)
 	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder(), deltaTime, this->particleSpawner, this->soundSystem, this->engine()->getAssets());
 	this->movementSystem.update(this->entityManager(), deltaTime);
 	this->footStepSystem.update(this->entityManager(), this->soundSystem, this->engine()->getAssets(), deltaTime);
-	this->soundSystem.update();
+	this->soundSystem.update(this->engine()->getAssets());
 	this->plantGrowthSystem.update(this->entityManager(), deltaTime);
 	this->particleSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);

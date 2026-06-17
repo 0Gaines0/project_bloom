@@ -11,6 +11,7 @@
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Audio/SoundBuffer.hpp>
 #include "sfxSound.h"
+#include "musicTrack.h"
 
 class Assets
 {
@@ -20,6 +21,7 @@ class Assets
 		std::map<std::string, std::shared_ptr<Animation>> animations;
 		std::map<std::string, std::shared_ptr<sf::Font>> fonts;
 		std::map<std::string, std::shared_ptr<SFXSound>> soundBuffers;
+		std::map<std::string, std::shared_ptr<MusicTrack>> musicTracks;
 		std::string basePath;
 		
 		FileIO io;
@@ -47,8 +49,10 @@ class Assets
 		void addSound(const std::string& name, const std::string& subPath, const float volume);
 		std::shared_ptr<SFXSound> getSound(const std::string& name);
 
+		void addMusicTrack(const std::string& name, const std::string& subPath, const float volume);
+		std::shared_ptr<MusicTrack> getMusicTrack(const std::string& name);
 
-
+		std::map<std::string, std::shared_ptr<MusicTrack>> getMusicTracks() const;
 
 
 

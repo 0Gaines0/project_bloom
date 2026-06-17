@@ -8,6 +8,7 @@ namespace sfxConstants {
 	const std::string PLAYER_WALK_GRASS = "PLAYER_WALK_GRASS";
 	const std::string PICK_UP_ITEM = "PICK_UP_ITEM";
 	const std::string TILLING_DIRT = "TILLING_DIRT";
+	const std::string PLANTING_SEED = "PLANTING_SEED";
 }
 
 namespace interactionConstants {
