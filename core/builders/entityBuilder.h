@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <memory>
 #include "../entity.h"
 #include "../resources/assets.h"
@@ -29,4 +30,10 @@ class EntityBuilder
 		void buildTool(const Vector2& position, const std::string& itemId, std::shared_ptr<Entity> actor, const ItemDefinitionRegistry& itemReg);
 
 		void buildParticle(std::shared_ptr<Entity> particle, const Vector2& position, const Vector2& velocity, const std::string& particleStr, float gravity, float lifeTime);
+
+		void buildTower(std::shared_ptr<Entity> entity, const Vector2& position, const std::string& towerAnimationStr);
+
+		void buildTowerWeapon(std::shared_ptr<Entity> weapon, const Vector2& towerPosition, const std::string& towerWeaponStr, size_t parentTowerId);
+
+		void buildEnemy(std::shared_ptr<Entity> enemy, const Vector2& tilePosition, const std::string& enemyAnimationStr);
 };

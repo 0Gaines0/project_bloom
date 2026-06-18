@@ -140,3 +140,9 @@ void Animation::setFrame(int frameIndex)
 
 	this->m_sprite.setTextureRect(rect);
 }
+
+
+int Animation::getFrameCount() const
+{
+	return this->frameCount;
+}

@@ -7,6 +7,7 @@
 #include <iostream>
 #include "../constants/gameConstants.h"
 #include "../components/cInput.h"
+#include "../components/cTower.h"
 
 GameScene::GameScene(GameEngine* gameEngine, const std::string& chunkPath) : Scene(gameEngine), startChunkPath(chunkPath), worldRenderer(this->m_world)
 {
@@ -27,12 +28,28 @@ void GameScene::init()
 	this->mouseSystem.init(this->entityManager(), this->entityBuilder(), this->mouse);
 	this->m_gameData.load();
 	this->configureActions();
-	this->tempTool = this->entityManager().addEntity(entityTypeConstants::TOOL_ENTITY_TYPE);
+
+	this->entityTestingSetUp(this->entityManager(), this->entityBuilder());
+}
+
+void GameScene::entityTestingSetUp(EntityManager& manager, EntityBuilder& builder)
+{
+this->tempTool = this->entityManager().addEntity(entityTypeConstants::TOOL_ENTITY_TYPE);
 	this->entityBuilder().buildTool(Vector2(17,17), itemConstants::HOE_TOOL_ID, this->tempTool, this->m_gameData.items());
 
 	this->tempSeed = this->entityManager().addEntity(entityTypeConstants::SEED_ENTITY_TYPE);
 	this->entityBuilder().buildSeed(this->tempSeed, animationConstants::CARROT_SEED);
 
+	this->tempTower = this->entityManager().addEntity(entityTypeConstants::TOWER_ENTITY_TYPE);
+	this->entityBuilder().buildTower(this->tempTower, Vector2(20,20), animationConstants::TOWER_BASE);
+
+	this->tempTowerWeapon = this->entityManager().addEntity(entityTypeConstants::TOWER_WEAPON_ENTITY_TYPE);
+	this->entityBuilder().buildTowerWeapon(tempTowerWeapon, this->tempTower->getComponent<CTransform>().position, animationConstants::TOWER_WEAPON, this->tempTower->id());
+
+	this->tempTower->getComponent<CTower>().weaponEntityId = this->tempTowerWeapon->id();
+
+	this->tempEnemy = this->entityManager().addEntity(entityTypeConstants::ENEMY_ENTITY_TYPE);
+	this->entityBuilder().buildEnemy(this->tempEnemy, Vector2(20,10), animationConstants::SLIME_DOWN);
 }
 
 #pragma region "Core Loop"
@@ -46,12 +63,19 @@ void GameScene::update(float deltaTime)
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
 	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder(), deltaTime, this->particleSpawner, this->soundSystem, this->engine()->getAssets());
 	this->movementSystem.update(this->entityManager(), deltaTime);
+	this->towerTargetSystem.update(this->entityManager());
+	this->towerAttackSystem.update(this->entityManager(), deltaTime);
+	this->towerWeaponSystem.update(this->entityManager(), deltaTime);
 	this->footStepSystem.update(this->entityManager(), this->soundSystem, this->engine()->getAssets(), deltaTime);
 	this->soundSystem.update(this->engine()->getAssets());
 	this->plantGrowthSystem.update(this->entityManager(), deltaTime);
 	this->particleSystem.update(this->entityManager(), deltaTime);
 	this->animationSystem.update(this->entityManager(), this->engine()->getAssets(), deltaTime);
 	this->cameraSystem.update(this->m_cameraView, this->player);
+
+	this->tempEnemy->getComponent<CTransform>().position.y += .2;
+
+
 	this->render();
 }
 

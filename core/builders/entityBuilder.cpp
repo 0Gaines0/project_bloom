@@ -2,6 +2,7 @@
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/System/Vector2.hpp>
+#include <cstddef>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -176,4 +177,88 @@ void EntityBuilder::buildParticle(std::shared_ptr<Entity> particle, const Vector
 	particle->addComponent<CAnimation>(*animation, animation->repeat());
 	particle->addComponent<CState>();
 	particle->getComponent<CState>().state = particleStr;
+}
+
+
+void EntityBuilder::buildTower(std::shared_ptr<Entity> entity, const Vector2& position, const std::string& towerAnimationStr)
+{
+	auto pos = util::tileToWorldCenter(position);
+	auto scale = Vector2(1,1);
+	float angle = 0;
+	entity->addComponent<CTransform>(pos, Vector2(0,0), scale, angle);
+
+	auto animation = this->configureAnimation(towerAnimationStr, entity->getComponent<CTransform>(), AnimationMode::LOOPING);
+	entity->addComponent<CAnimation>(*animation, animation->repeat());
+	entity->addComponent<CState>();
+	entity->getComponent<CState>().state = towerAnimationStr;
+
+	entity->addComponent<CTower>(150.f, 1, 1.0f);
+}
+
+
+void EntityBuilder::buildTowerWeapon(std::shared_ptr<Entity> weapon, const Vector2& towerPos, const std::string& towerWeaponStr, size_t parentTowerId)
+{
+	Vector2 tilePos = util::worldToTile(towerPos);
+	Vector2 position = util::tileToWorldCenter(tilePos);
+	position.y += towerConstants::WEAPON_Y_OFFSET;
+	Vector2 velocity(0.f, 0.f);
+	Vector2 scale(1.f, 1.f);
+	float angle = 0.f;
+
+	weapon->addComponent<CTransform>(
+		position,
+		velocity,
+		scale,
+		angle
+	);
+
+	auto animation = this->configureAnimation(
+		towerWeaponStr,
+		weapon->getComponent<CTransform>(),
+		AnimationMode::MANUAL
+	);
+
+	weapon->addComponent<CAnimation>(
+		*animation,
+		animation->repeat()
+	);
+
+	weapon->getComponent<CAnimation>().animation.setFrame(0);
+
+	weapon->addComponent<CState>();
+	weapon->getComponent<CState>().state = towerWeaponStr;
+
+	weapon->addComponent<CTowerWeapon>(
+		parentTowerId
+	);
+}
+
+void EntityBuilder::buildEnemy(std::shared_ptr<Entity> enemy, const Vector2& tilePosition, const std::string& enemyAnimationStr)
+{
+	Vector2 position = util::tileToWorldCenter(tilePosition);
+	Vector2 velocity(0.f, 0.f);
+	Vector2 scale(2.f, 2.f);
+	float angle = 0.f;
+
+	enemy->addComponent<CTransform>(
+		position,
+		velocity,
+		scale,
+		angle
+	);
+
+	auto animation = this->configureAnimation(
+		enemyAnimationStr,
+		enemy->getComponent<CTransform>(),
+		AnimationMode::LOOPING
+	);
+
+	enemy->addComponent<CAnimation>(
+		*animation,
+		animation->repeat()
+	);
+
+	enemy->addComponent<CState>();
+	enemy->getComponent<CState>().state = enemyAnimationStr;
+	enemy->addComponent<CEnemy>();
 }

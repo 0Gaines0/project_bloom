@@ -3,6 +3,13 @@
 #include <string>
 #include <vector>
 
+
+namespace towerConstants {
+	constexpr float WEAPON_Y_OFFSET = -8.f;
+	constexpr float WEAPON_ROTATION_OFFSET = 90.0f;
+}
+
+
 namespace sfxConstants {
 
 	const std::string PLAYER_WALK_GRASS = "PLAYER_WALK_GRASS";
@@ -35,6 +42,9 @@ namespace animationConstants
 	const std::string DIRT_PARTICLE ="DIRT_PARTICLE";
 	const std::string HARVEST_CARROT_PARTICLE = "HARVEST_CARROT_PARTICLE";
 	const std::string PLANT_PARTICLE = "PLANT_PARTICLE";
+	const std::string TOWER_BASE = "TOWER_BASE";
+	const std::string TOWER_WEAPON = "TOWER_WEAPON";
+	const std::string SLIME_DOWN = "SLIME_DOWN";
 }
 
 namespace fontContants
@@ -94,6 +104,9 @@ const std::string SEED_ENTITY_TYPE = "SEED";
 const std::string CROP_ENTITY_TYPE = "CROP";
 const std::string TOOL_ENTITY_TYPE = "TOOL";
 const std::string PARTICLE_ENTITY_TYPE = "PARTICLE";
+const std::string TOWER_ENTITY_TYPE = "TOWER";
+const std::string TOWER_WEAPON_ENTITY_TYPE = "TOWER_WEAPON";
+const std::string ENEMY_ENTITY_TYPE = "ENEMY";
 }
 
 namespace sceneConstants {

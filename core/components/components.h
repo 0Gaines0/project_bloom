@@ -14,3 +14,6 @@
 #include "cInteractionAnimation.h"
 #include "cParticle.h"
 #include "cFootStep.h"
+#include "cTower.h"
+#include "cTowerWeapon.h"
+#include "cEnemy.h"

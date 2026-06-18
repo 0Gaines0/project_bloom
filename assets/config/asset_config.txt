@@ -36,3 +36,9 @@ MUSIC BACKGROUND_MUSIC_07 music/background_music-07.ogg 15
 MUSIC BACKGROUND_MUSIC_08 music/background_music-08.ogg 15
 MUSIC BACKGROUND_MUSIC_09 music/background_music-09.ogg 15
 MUSIC BACKGROUND_MUSIC_10 music/background_music-10.ogg 15
+TEXTURE TOWER_BASE towers/tower_base.png
+ANIMATION TOWER_BASE 1 1 1 
+TEXTURE TOWER_WEAPON towers/tower_weapon.png
+ANIMATION TOWER_WEAPON 6 1 1
+TEXTURE SLIME_DOWN enemy/slime_down.png
+ANIMATION SLIME_DOWN 4 4 1

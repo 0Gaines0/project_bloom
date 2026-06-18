@@ -52,4 +52,6 @@ class Animation
 
 		const AnimationMode mode() const;
 		void setMode(AnimationMode mode);
+
+		int getFrameCount() const;
 };

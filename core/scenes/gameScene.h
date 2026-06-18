@@ -24,6 +24,9 @@
 #include "../systems/particleSystem.h"
 #include "../systems/soundSystem.h"
 #include "../systems/footStepSystem.h"
+#include "../systems/towerAttackSystem.h"
+#include "../systems/towerTargetSystem.h"
+#include "../systems/towerWeaponSystem.h"
 
 class GameScene : public Scene
 {
@@ -35,6 +38,9 @@ class GameScene : public Scene
 
 		std::shared_ptr<Entity> tempTool;
 		std::shared_ptr<Entity> tempSeed;
+		std::shared_ptr<Entity> tempTower;
+		std::shared_ptr<Entity> tempTowerWeapon;
+		std::shared_ptr<Entity> tempEnemy;
 		
 		World m_world;
 		GameData m_gameData;
@@ -58,6 +64,9 @@ class GameScene : public Scene
 		ParticleSystem particleSystem;
 		SoundSystem soundSystem;
 		FootStepSystem footStepSystem;
+		TowerAttackSystem towerAttackSystem;
+		TowerTargetSystem towerTargetSystem;
+		TowerWeaponSystem towerWeaponSystem;
 
 		ParticleSpawner particleSpawner;
 
@@ -66,6 +75,8 @@ class GameScene : public Scene
 		
 		void configureActions();
 	
+		void entityTestingSetUp(EntityManager& manager, EntityBuilder& builder);
+
 	public:
 		GameScene(GameEngine* engine, const std::string& levelPath);
 		~GameScene();
