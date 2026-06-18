@@ -51,6 +51,7 @@ void InteractionSystem::update(CInput& input, const Vector2& selectedTile, World
 
 	if (this->tryHarvest(selectedTile, world, actor, manager, plantRegistry, particleSpawner, builder))
 	{
+		soundSystem.play(sfxConstants::HARVEST_PLANT, assets);
 		this->resetInteract(input);
 		return;
 	}

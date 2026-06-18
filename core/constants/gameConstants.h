@@ -9,6 +9,7 @@ namespace sfxConstants {
 	const std::string PICK_UP_ITEM = "PICK_UP_ITEM";
 	const std::string TILLING_DIRT = "TILLING_DIRT";
 	const std::string PLANTING_SEED = "PLANTING_SEED";
+	const std::string HARVEST_PLANT = "HARVEST_PLANT";
 }
 
 namespace interactionConstants {
