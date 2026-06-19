@@ -192,7 +192,7 @@ void EntityBuilder::buildTower(std::shared_ptr<Entity> entity, const Vector2& po
 	entity->addComponent<CState>();
 	entity->getComponent<CState>().state = towerAnimationStr;
 
-	entity->addComponent<CTower>(150.f, 1, 1.0f);
+	entity->addComponent<CTower>(200.f, 1, 1.0f);
 }
 
 
@@ -261,4 +261,64 @@ void EntityBuilder::buildEnemy(std::shared_ptr<Entity> enemy, const Vector2& til
 	enemy->addComponent<CState>();
 	enemy->getComponent<CState>().state = enemyAnimationStr;
 	enemy->addComponent<CEnemy>();
+}
+
+void EntityBuilder::buildProjectile(std::shared_ptr<Entity> entity, const Vector2& towerWeaponPosition, const Vector2& velocity, const float angle, const std::string& projectileStr, size_t targetEntityId, float damage, float speed)
+{
+	Vector2 scale (1,1);
+
+	entity->addComponent<CTransform>(
+		towerWeaponPosition,
+		velocity,
+		scale,
+		angle
+	);
+
+	auto animation = this->configureAnimation(
+		projectileStr,
+		entity->getComponent<CTransform>(),
+		AnimationMode::LOOPING
+	);
+
+	entity->addComponent<CAnimation>(
+		*animation,
+		animation->repeat()
+	);
+
+	entity->addComponent<CState>();
+	entity->getComponent<CState>().state = projectileStr;
+
+	entity->addComponent<CProjectile>(
+		damage,
+		20.f,
+		speed
+	);
+}
+
+void EntityBuilder::buildProjectileExplosion(std::shared_ptr<Entity> entity, const Vector2& position, float angle, const std::string& explosionStr)
+{
+	Vector2 pos = position;
+	Vector2 velocity(0.f, 0.f);
+	Vector2 scale(1.f, 1.f);
+
+	entity->addComponent<CTransform>(
+		pos,
+		velocity,
+		scale,
+		angle
+	);
+
+	auto animation = this->configureAnimation(
+		explosionStr,
+		entity->getComponent<CTransform>(),
+		AnimationMode::ONESHOT
+	);
+
+	entity->addComponent<CAnimation>(
+		*animation,
+		animation->repeat()
+	);
+
+	entity->addComponent<CState>();
+	entity->getComponent<CState>().state = explosionStr;
 }

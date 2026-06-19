@@ -21,13 +21,23 @@ void AnimationSystem::update(EntityManager& entityManager, Assets& assets, float
 		CAnimation& eAnimation = e->getComponent<CAnimation>();
 		CState& cState = e->getComponent<CState>();
 		CTransform& cTransform = e->getComponent<CTransform>();
+
 		if (eAnimation.animation.name() != cState.state)
 		{
 			eAnimation.setAnimation(*assets.getAnimation(cState.state));
 		}
+
 		eAnimation.transform(cTransform);
-		eAnimation.animation.update(deltaTime);	
-	}	
+		eAnimation.animation.update(deltaTime);
+
+		if (
+			eAnimation.animation.mode() == AnimationMode::ONESHOT &&
+			eAnimation.animation.finished()
+		)
+		{
+			e->deactivate();
+		}
+	}
 }
 
 void AnimationSystem::draw(sf::RenderWindow& win, EntityManager& entityManager)

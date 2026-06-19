@@ -1,4 +1,4 @@
-#include "movementSystem.h"
+#include "characterMovementSystem.h"
 #include "../components/cVelocity.h"
 #include "../components/cTransform.h"
 #include "../constants/gameConstants.h"
@@ -6,11 +6,11 @@
 #include "../components/cState.h"
 #include <cstdlib>
 
-MovementSystem::MovementSystem()
+CharacterMovementSystem::CharacterMovementSystem()
 {
 }
 
-void MovementSystem::update(EntityManager& manager, float deltaTime)
+void CharacterMovementSystem::update(EntityManager& manager, float deltaTime)
 {
 	for (auto& entity : manager.getEntitiesOfType<CVelocity>())
 	{

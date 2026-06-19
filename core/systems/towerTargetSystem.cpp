@@ -50,7 +50,6 @@ void TowerTargetSystem::update(EntityManager& manager)
 
 	if (foundTarget)
 	{
-		std::cout << "Enemy found: " << closestEnemyId << std::endl;
 		cTower.targetEntityId = closestEnemyId;
 	}
 	else

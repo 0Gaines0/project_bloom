@@ -45,6 +45,8 @@ namespace animationConstants
 	const std::string TOWER_BASE = "TOWER_BASE";
 	const std::string TOWER_WEAPON = "TOWER_WEAPON";
 	const std::string SLIME_DOWN = "SLIME_DOWN";
+	const std::string PROJECTILE_IN_MOTION = "PROJECTILE_IN_MOTION";
+	const std::string PROJECTILE_IMPACT = "PROJECTILE_IMPACT";
 }
 
 namespace fontContants
@@ -107,6 +109,8 @@ const std::string PARTICLE_ENTITY_TYPE = "PARTICLE";
 const std::string TOWER_ENTITY_TYPE = "TOWER";
 const std::string TOWER_WEAPON_ENTITY_TYPE = "TOWER_WEAPON";
 const std::string ENEMY_ENTITY_TYPE = "ENEMY";
+const std::string PROJECTILE_ENTITY_TYPE = "PROJECTILE";
+const std::string PROJECTILE_EXPLOSION_ENTITY_TYPE = "PROJECTILE_EXPLOSION";
 }
 
 namespace sceneConstants {

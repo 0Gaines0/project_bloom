@@ -62,10 +62,11 @@ void GameScene::update(float deltaTime)
 	this->hotbarSystem.update(this->player->getComponent<CInput>(), this->player->getComponent<CInventory>(), this->player->getComponent<CEquippedItem>());
 	this->selectionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord());
 	this->interactionSystem.update(this->player->getComponent<CInput>(), this->mouseSystem.hoveredTileCoord(), this->m_world, this->entityManager(), this->player, this->m_gameData.items(), this->m_gameData.plants(), this->entityBuilder(), deltaTime, this->particleSpawner, this->soundSystem, this->engine()->getAssets());
-	this->movementSystem.update(this->entityManager(), deltaTime);
+	this->characterMovementSystem.update(this->entityManager(), deltaTime);
 	this->towerTargetSystem.update(this->entityManager());
-	this->towerAttackSystem.update(this->entityManager(), deltaTime);
+	this->towerAttackSystem.update(this->entityManager(), this->entityBuilder(), deltaTime);
 	this->towerWeaponSystem.update(this->entityManager(), deltaTime);
+	this->projectileSystem.update(this->entityManager(), this->entityBuilder(), deltaTime);
 	this->footStepSystem.update(this->entityManager(), this->soundSystem, this->engine()->getAssets(), deltaTime);
 	this->soundSystem.update(this->engine()->getAssets());
 	this->plantGrowthSystem.update(this->entityManager(), deltaTime);
@@ -74,6 +75,7 @@ void GameScene::update(float deltaTime)
 	this->cameraSystem.update(this->m_cameraView, this->player);
 
 	this->tempEnemy->getComponent<CTransform>().position.y += .2;
+	this->tempEnemy->getComponent<CTransform>().position.x += .002;
 
 
 	this->render();

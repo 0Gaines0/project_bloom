@@ -8,8 +8,8 @@
 #include "../systems/shadowSystem.h"
 #include "../systems/cameraSystem.h"
 #include "../systems/playerControlSystem.h"
-#include "../systems/movementSystem.h"
 #include "../systems/inputSystem.h"
+#include "../systems/characterMovementSystem.h"
 #include "../systems/selectionSystem.h"
 #include <memory>
 #include "SFML/Graphics/View.hpp"
@@ -27,6 +27,8 @@
 #include "../systems/towerAttackSystem.h"
 #include "../systems/towerTargetSystem.h"
 #include "../systems/towerWeaponSystem.h"
+#include "../systems/projectileSystem.h"
+
 
 class GameScene : public Scene
 {
@@ -52,7 +54,7 @@ class GameScene : public Scene
 		ShadowSystem shadowSystem;
 		CameraSystem cameraSystem;
 		PlayerControlSystem playerControlSystem;
-		MovementSystem movementSystem;
+		CharacterMovementSystem characterMovementSystem;
 		InputSystem inputSystem;
 		MouseSystem mouseSystem;
 		SelectionSystem selectionSystem;
@@ -67,6 +69,8 @@ class GameScene : public Scene
 		TowerAttackSystem towerAttackSystem;
 		TowerTargetSystem towerTargetSystem;
 		TowerWeaponSystem towerWeaponSystem;
+		ProjectileSystem projectileSystem;
+		
 
 		ParticleSpawner particleSpawner;
 

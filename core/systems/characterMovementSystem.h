@@ -2,10 +2,10 @@
 
 #include "../managers/entityManager.h"
 
-class MovementSystem
+class CharacterMovementSystem
 {
 	public:
-		MovementSystem();
+		CharacterMovementSystem();
 
 		void update(EntityManager& manager, float deltaTime);
 };

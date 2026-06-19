@@ -36,4 +36,9 @@ class EntityBuilder
 		void buildTowerWeapon(std::shared_ptr<Entity> weapon, const Vector2& towerPosition, const std::string& towerWeaponStr, size_t parentTowerId);
 
 		void buildEnemy(std::shared_ptr<Entity> enemy, const Vector2& tilePosition, const std::string& enemyAnimationStr);
+
+
+		void buildProjectile(std::shared_ptr<Entity> entity, const Vector2& towerWeaponPosition, const Vector2& velocity, const float angle, const std::string& projectileStr, size_t targetEntityId, float damage, float speed);
+
+		void buildProjectileExplosion(std::shared_ptr<Entity> entity, const Vector2& position, float angle, const std::string& explosionStr);
 };

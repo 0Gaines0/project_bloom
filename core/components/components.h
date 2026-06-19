@@ -17,3 +17,4 @@
 #include "cTower.h"
 #include "cTowerWeapon.h"
 #include "cEnemy.h"
+#include "cProjectile.h"
